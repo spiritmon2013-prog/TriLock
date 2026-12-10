@@ -114,13 +114,28 @@ select{background:var(--bg2);color:var(--tx);border:1px solid var(--line);border
 #au img{width:28px;height:28px;border-radius:50%;vertical-align:middle;display:block}
 #au.pic{padding:2px!important;background:var(--bg2);border-color:var(--line)}
 .pf .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #000}
+#v-decks.lock>:not(h1):not(#dklock){display:none}
+#dklock{display:none}#v-decks.lock #dklock{display:block}
+.slots{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.slots button{min-width:52px;padding:6px 8px;border-radius:10px;border:2px solid var(--line);background:var(--bg2);color:var(--tx);cursor:pointer;font:800 15px inherit;text-align:center}
+.slots button small{display:block;font:600 11px inherit;color:var(--mut)}
+.slots button.on{border-color:var(--yel)}
+.dkh{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dkh input{flex:1 1 180px;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit}
+.dkc{font:800 18px inherit}.dkc.ok{color:#3ddc84}
+.dkrow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.dkrow .nm{flex:1;text-align:left;background:none;border:0;color:var(--tx);font:inherit;cursor:pointer;padding:0;text-decoration:underline dotted}
+.dkrow button.q{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--tx);font:800 18px inherit;cursor:pointer}
+.bd{position:absolute;right:4px;top:4px;background:#000c;color:#fff;font:800 12px sans-serif;padding:1px 6px;border-radius:6px}
+.ct .im{position:relative}.ct.dim{opacity:.4}
+#dkx{width:100%;min-height:110px;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:8px;font:13px monospace}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header>
 <a class="logo" href="#home" aria-label="TriLock TCG home"><b>Tri</b><b>Lock</b> <b>TCG</b></a>
-<nav id="nav"><a href="#home">Home</a><a href="#play">Play</a><a href="#packs">Packs</a><a href="#cards">Cards</a><a href="#rules">Rules</a><a href="#news">News</a><a href="#profile">Profile</a></nav>
+<nav id="nav"><a href="#home">Home</a><a href="#play">Play</a><a href="#packs">Packs</a><a href="#cards">Cards</a><a href="#decks">Decks</a><a href="#rules">Rules</a><a href="#news">News</a><a href="#profile">Profile</a></nav>
 <button class="btn p" id="au" hidden style="padding:6px 16px;font-size:14px;border-width:2px">Sign in</button>
 </header>
 <main>
@@ -160,7 +175,7 @@ select{background:var(--bg2);color:var(--tx);border:1px solid var(--line);border
 <p class="lead">Choose how you want to duel.</p>
 <div class="grid">
 <div class="box"><h3>Play vs the computer</h3><p>Practice against the computer.</p><a class="btn p" id="pcpu" href="play.html" style="margin-top:10px">Play now</a></div>
-<div class="box"><h3>Play with a friend</h3><p>Create a room and share the code.</p><span class="tag">Coming soon</span></div>
+<div class="box"><h3>Play with a friend</h3><p>Create a room and share the code. You both need to be signed in.</p><a class="btn p" id="pfr" href="play.html#friends" style="margin-top:10px">Create or join a room</a></div>
 <div class="box"><h3>Starter decks</h3><p>Three ready-to-play decks. You can change them later.</p><span class="tag">Coming soon</span></div>
 </div>
 </section>
@@ -190,6 +205,25 @@ select{background:var(--bg2);color:var(--tx);border:1px solid var(--line);border
 </section>
 <div id="zc" role="dialog" aria-label="Card zoom"><img alt=""><div class="zi"></div></div>
 
+<section class="view" id="v-decks">
+<h1>Decks</h1>
+<div class="box" id="dklock"><h3>Sign in to build decks</h3><p>Your decks are saved to your Google account.</p><p class="row"><button class="btn p" id="gb3">Sign in with Google</button></p><p class="am" role="status" style="color:var(--yel);margin:0"></p></div>
+<p>You have 10 deck slots. A deck has exactly 50 cards, with up to 3 copies of each card, and you can only use cards you own.</p>
+<div class="row" id="dkmode" hidden><span class="seg" role="group" aria-label="Card source"><button id="dm1" class="on">My cards</button><button id="dm2">All cards</button></span><span class="tag" style="margin:0">Testing mode</span></div>
+<div class="slots" id="dks" aria-label="Deck slots"></div>
+<div class="box">
+<div class="dkh"><input id="dkn" maxlength="30" aria-label="Deck name"><span class="dkc" id="dkc">0 / 50</span><span id="dkst" style="color:var(--mut)"></span></div>
+<div id="dkl" style="margin-top:10px"></div>
+<div class="row" style="margin-top:12px"><button class="btn p" id="dksv" style="padding:9px 18px">Save deck</button><button class="btn" id="dkcl" style="padding:9px 18px;background:var(--bg2);color:var(--tx);border-color:var(--line)">Clear</button><select id="dkcp" aria-label="Copy this deck to an empty slot"></select></div>
+</div>
+<h2>Add cards</h2>
+<div class="fl"><input id="dq" placeholder="Search by name" aria-label="Search by name"><select id="da" aria-label="Archetype"><option value="">All archetypes</option><option>Wild</option><option>Sea</option><option>Land</option><option>Sky</option></select><select id="dt" aria-label="Type"><option value="">All Types</option><option value="B">Nila (blue)</option><option value="R">Ralka (red)</option><option value="Y">Hema (yellow)</option><option value="W">Alba (white)</option></select><select id="dr" aria-label="Card kind"><option value="">All kinds</option><option value="c">Creature</option><option value="s">Skill</option><option value="sp">Spell</option><option value="fl">Flip Spell</option><option value="tr">Trait</option><option value="d">Domain</option></select></div>
+<div class="cards" id="dkg"></div>
+<p id="dke" hidden>No cards to show. Open packs to get cards.</p>
+<h2>Export and import</h2>
+<div class="box"><p>Copy a deck as text, or paste a list like "3 Blue Lipar" (one card per line) and press Import.</p><textarea id="dkx" aria-label="Deck as text"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="dkex" style="padding:9px 18px;background:var(--bg2);color:var(--tx);border-color:var(--line)">Export</button><button class="btn" id="dkim" style="padding:9px 18px;background:var(--bg2);color:var(--tx);border-color:var(--line)">Import</button></div></div>
+</section>
+
 <section class="view" id="v-rules">
 <h1>Rules</h1>
 <p class="lead">The basics in one minute. The full guide is coming.</p>
@@ -216,14 +250,15 @@ select{background:var(--bg2);color:var(--tx);border:1px solid var(--line);border
 <h2>Your stats</h2>
 <div class="st"><div class="box"><b id="s1">12 / 295</b>Cards found</div><div class="box"><b id="s2">14</b>Games played</div><div class="box"><b id="s3">8</b>Wins</div><div class="box"><b id="s4">Ready</b>Daily pack</div></div>
 <h2>Profile picture</h2>
-<p>Your picture comes from your Google account. Change it there and it updates here.</p>
+<div class="row"><label class="btn p" for="pf" style="cursor:pointer;padding:9px 18px">Choose a picture</label><input type="file" id="pf" accept="image/*" hidden><button class="btn" id="pg" style="background:var(--bg2);color:var(--tx);border-color:var(--line);padding:9px 18px">Use my Google photo</button></div>
+<p style="margin-top:8px;font-size:14px">Pick any picture you like. It is cropped to a small square and saved to your account. Please keep it friendly.</p>
 <h2>Nickname</h2>
 <div class="row"><select id="n1" aria-label="First word"></select><select id="n2" aria-label="Second word"></select></div>
 <p style="margin-top:8px;font-size:14px">Nicknames are made from word lists, so no typing is needed.</p>
 <h2>Favorite card</h2>
 <div class="cardslot">Pick one from your collection</div>
 <h2>Deck slots</h2>
-<div class="box"><p><b id="dsl">3</b> / 10 slots used. Every account has 10 deck slots in total. The 3 starter decks use the first 3, so you can build 7 more.</p><span class="tag">Deck builder coming soon</span></div>
+<div class="box"><p><b id="dsl">0</b> / 10 slots used. Every account has 10 deck slots in total. The 3 starter decks will use the first 3, so you can build 7 more.</p><a class="btn p" href="#decks" style="padding:8px 16px;margin-top:6px">Open the deck builder</a></div>
 <h2>Friends</h2>
 <div class="box"><p>No friends yet. Add friends to duel them with a room code.</p><span class="tag">Coming soon</span></div>
 <h2>Recent matches</h2>
@@ -232,16 +267,77 @@ select{background:var(--bg2);color:var(--tx);border:1px solid var(--line);border
 </div>
 </section>
 
+<section class="view" id="v-privacy">
+<h1>Privacy</h1>
+<p class="lead">The short version: we save only what the game needs, we don't show ads, and we don't sell anything about you.</p>
+<p>Last updated: 10 December 2026</p>
+<h2>Who we are</h2>
+<p>TriLock TCG is a free online card game run by Rodrigo Sousa Vera-Cruz, based in Spain. You can write to us at <a href="mailto:spiritmon2013@gmail.com">spiritmon2013@gmail.com</a>.</p>
+<h2>Who can use it</h2>
+<p>The game is for people aged 14 or older. If we find an account that belongs to someone younger, we delete it.</p>
+<h2>What we save</h2>
+<ul class="f">
+<li><b>Sign-in:</b> when you sign in with Google, Google tells us your account ID, name, email address and photo link. This sign-in record is kept by Firebase Authentication, a Google service.</li>
+<li><b>Your game data:</b> your nickname, level and XP, games and wins, packs and pack timer, the cards you own, your decks, and the profile picture you choose. It is saved in Firebase Realtime Database, a Google service, on servers in Belgium.</li>
+<li><b>Playing with a friend:</b> a random player ID, your deck name and your game moves are shared with the other player and kept only for a short time, so the match can run. This data has no name, email or picture.</li>
+<li><b>Your profile picture:</b> if you upload one, it is shrunk to a small image and saved in your account. For now only you can see it.</li>
+</ul>
+<p>If you only play the starter decks without signing in, we save nothing about you.</p>
+<h2>Why we save it</h2>
+<p>To run the game: to let you sign in and keep your cards, decks and progress. We don't use your data for ads, we don't sell it, and we don't use analytics or tracking.</p>
+<h2>Cookies and browser storage</h2>
+<p>We don't use advertising or tracking cookies. Your browser's storage is used only to keep you signed in and to make the site work.</p>
+<h2>Who else handles your data</h2>
+<ul class="f">
+<li><b>Google (Firebase):</b> sign-in and saving your game data. Google may process data outside the European Union under its own safeguards.</li>
+<li><b>GitHub Pages:</b> hosts this website. GitHub may log technical data such as your IP address when you visit.</li>
+</ul>
+<h2>How long we keep it</h2>
+<p>Until you ask us to delete it. Email us and we will delete your game data and your sign-in record within 30 days.</p>
+<h2>Your rights</h2>
+<p>You can ask to see, correct or delete your data, to limit how we use it, to object to it, or to get a copy of it. Email us and we will answer. You can also complain to the Spanish data protection authority, the Agencia Espa&ntilde;ola de Protecci&oacute;n de Datos (aepd.es).</p>
+<h2>Changes</h2>
+<p>If we change this page, we will update the date above.</p>
+</section>
+
+<section class="view" id="v-terms">
+<h1>Terms</h1>
+<p class="lead">Be fair, be kind, and have fun.</p>
+<p>Last updated: 10 December 2026</p>
+<h2>About the game</h2>
+<p>TriLock TCG is a free online card game run by Rodrigo Sousa Vera-Cruz. By using the site you agree to these terms. Questions: <a href="mailto:spiritmon2013@gmail.com">spiritmon2013@gmail.com</a>.</p>
+<h2>Who can play</h2>
+<p>You must be at least 14 years old to create an account.</p>
+<h2>Your account</h2>
+<p>You sign in with Google. Keep your account safe and use only one. We can remove accounts that break these terms.</p>
+<h2>Play fair</h2>
+<ul class="f">
+<li>No cheating, hacking, or changing your saved data by hand.</li>
+<li>No offensive nicknames or pictures. Your profile picture must be suitable for all ages.</li>
+<li>No harassment, hate or spam.</li>
+<li>Don't attack or overload the service.</li>
+</ul>
+<h2>Cards and packs</h2>
+<p>Cards and packs are virtual items for playing the game. They have no money value and can't be sold or exchanged for money. We may change cards, rules and balance at any time to keep the game fair.</p>
+<h2>Our content</h2>
+<p>The game, the card art and the names belong to us. Please don't copy them for commercial use. You keep the rights to your own picture, and you let us show it in the game.</p>
+<h2>The service</h2>
+<p>The game is free and offered as it is. We may change it, pause it or stop it, and we will try to warn you first. We are not responsible for losses that we could not reasonably prevent, but nothing here limits your legal rights as a consumer.</p>
+<h2>Changes and law</h2>
+<p>If we change these terms, we will update the date above, and using the site after that means you accept the new terms. These terms follow Spanish law, without limiting the consumer rights you have in your own country.</p>
+</section>
+
 <section class="view" id="v-news">
 <h1>News</h1>
 <div class="box"><h3>Welcome to TriLock TCG</h3><p>The new site is on its way. Follow the news here for launch updates.</p></div>
 </section>
 
 </main>
-<footer>TriLock TCG</footer>
+<div id="tst" role="status" style="display:none;position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#1b2550;border:2px solid var(--yel);color:#fff;padding:10px 16px;border-radius:12px;z-index:60;max-width:90vw;text-align:center"></div>
+<footer>TriLock TCG &nbsp;&middot;&nbsp; <a href="#privacy">Privacy</a> &nbsp;&middot;&nbsp; <a href="#terms">Terms</a> &nbsp;&middot;&nbsp; <a href="mailto:spiritmon2013@gmail.com">Contact</a></footer>
 <script>
 (function(){
-var views=['home','play','packs','cards','rules','news','profile'];
+var views=['home','play','packs','cards','decks','rules','news','profile','privacy','terms'];
 function route(){
   var h=(location.hash||'#home').slice(1);
   if(views.indexOf(h)<0)h='home';
@@ -251,7 +347,7 @@ function route(){
   document.querySelectorAll('#nav a').forEach(function(a){
     if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   });
-  window.scrollTo(0,0);if(h==='cards'&&window.__rd)render();if(h==='profile'&&window.__ui)window.__ui();
+  window.scrollTo(0,0);if(h==='cards'&&window.__rd)render();if(h==='profile'&&window.__ui)window.__ui();if(h==='decks'&&window.__dk)window.__dk();
 }
 window.addEventListener('hashchange',route);route();
 
@@ -324,11 +420,11 @@ document.getElementById('pv').onclick=function(){show(true)};
 document.getElementById('po2').onclick=function(){show(false)};
 
 var GR={"WC/21":"U","WC/22":"U","WC/31":"U","WC/32":"U","WC/34":"U","WC/35":"U","WC/36":"U","WC/37":"R","WC/38":"R","WC/39":"R","WC/40":"R","WC5/B":"R","WC9/A":"U","WC10/A":"U","WC11/A":"U","WC12/A":"U","WC13/A":"U","WC14/A":"U","WC18/A":"U","WC19/A":"U","WC20/A":"U","WSpell/7":"R","LFlipSpell/4":"R","SKdomain/2":"U","SKdomain/4":"U","SKdomain/5":"U","SK.Trait/4":"U","SK.SK/6":"U","SK.SK/5":"U","LFlipSpell/3":"R","LSpell/2":"U","SSpell/3":"U","WSkill/2":"U","WSkill/3":"U","WSkill/4":"U","WSkill/5":"R","WSkill/6":"U","WSkill/7":"U","WSkill/8":"U","WSkill/9":"R","SC/9":"U","SC/21":"U","SC/8":"U","SC/11":"U","SC/12":"U","SC/13":"R","SC/17":"U","SC/18":"U","SC/19":"U","SC/20":"U","SC/22":"R","SC/23":"R","SC/24":"U","SC/25":"U","SC/26":"R","SC/31":"U","SC/32":"R","SC/33":"U","SC/34":"R","SC/35":"R","SC/36":"U","SC/38":"R","SC/37":"R","SC/42":"U","SC/44":"R","SC/45":"U","SC/47":"U","SC/48":"U","SC/49":"R","Sdomain/1":"U","Sdomain/2":"U","Sdomain/4":"U","Sdomain/5":"U","Wdomain/5":"R","Wdomain/1":"U","Wdomain/2":"U","Wdomain/3":"U","Wdomain/4":"R","SSkill/2":"U","SSkill/5":"U","SSkill/6":"R","SSkill/7":"U","SSkill/9":"R","SSkill/10":"U","SC/50":"U","STraiit/3":"R","LC/4":"R","LC/5":"R","LC/6":"U","LC/13":"R","LC/14":"U","LC/15":"U","LC/16":"U","LC/17":"U","LC/18":"U","LC/19":"U","LC/20":"U","LC/21":"U","LC/25":"U","LC/26":"R","LC/27":"U","LC/28":"R","LC/29":"R","LC/30":"U","LC/34":"R","LC/35":"U","LC/36":"U","LC/39":"U","LC/38":"R","LC/42":"U","Ltrait/2":"U","Ldomain/1":"U","Ldomain/5":"U","Lskill/4":"U","Lskill/5":"U","Lskill/6":"U","LC/40":"R","LC/44":"U","LC/46":"U","LC/49":"U","LC/50":"R","LC/37":"U","LC/45":"R","SKC/4":"R","SKC/5":"U","SKC/6":"U","SKC/7":"U","SKC/8":"U","SKC/9":"U","SKC/10":"U","SKC/11":"U","SKC/12":"R","SKC/13":"R","SKC/14":"R","SKC/15":"R","SKC/19":"R","SKC/20":"U","SKC/21":"U","SKC/22":"U","SKC/33":"U","SKC/34":"R","SKC/35":"U","SKC/36":"U","SKC/37":"U","SKC/39":"R","SKC/46":"R","SKC/48":"U","SKC/49":"U","SKC/40":"R","SKC/50":"R","SK.Trait/1":"U","LFlipSpell/1":"U","LFlipSpell/2":"U","SK.Spell/2":"U","Sdomain/6":"R","SKC/43":"U"},BK="data:image/webp;base64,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",H=864e5,MAXP=2;
-var PK={packs:1,next:null,owned:{},opened:0},LIVE=false,USER=null,PROF=null,DBR=null;
+var PK={packs:1,next:null,owned:{},opened:0},LIVE=false,USER=null,PROF=null,DBR=null,RDY=false;
 try{var sv=JSON.parse(localStorage.getItem('tl_pk')||'{}');for(var k in sv)PK[k]=sv[k]}catch(e){}
 function lskey(id){return id.replace(/[^A-Za-z0-9_-]/g,'_')}
 function psave(ch){
-  if(LIVE){if(!USER||!DBR)return;var u={packs:PK.packs,next:PK.next==null?null:PK.next,opened:PK.opened};(ch||[]).forEach(function(id){u['owned/'+lskey(id)]=PK.owned[id]});DBR.update(u).catch(function(){msg('Could not save. Check your connection.')})}
+  if(LIVE){if(!USER||!DBR||!RDY)return;var u={packs:PK.packs,next:PK.next==null?null:PK.next,opened:PK.opened};(ch||[]).forEach(function(id){u['owned/'+lskey(id)]=PK.owned[id]});DBR.update(u).catch(function(){msg('Could not save. Check your connection.')})}
   else{try{localStorage.setItem('tl_pk',JSON.stringify(PK))}catch(e){}}}
 var POOLS={C:[],U:[],R:[]};D.forEach(function(c){POOLS[GR[c[0]]||'C'].push(c[0])});
 var pcn=document.getElementById('pc');
@@ -337,7 +433,7 @@ function rnd(a){return a[Math.floor(Math.random()*a.length)]}
 function gen(){var sl=['C','C','C','U','U','R'];if(Math.random()<0.2)sl[4]='R';var used={},out=[];
   sl.forEach(function(r){var id,g=0;do{id=rnd(POOLS[r])}while(used[id]&&++g<99);used[id]=1;out.push(id)});return out}
 function fmt(ms){var s=Math.max(0,Math.ceil(ms/1e3));return[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(function(x){return String(x).padStart(2,'0')}).join(':')}
-function tick(){if(LIVE&&!USER)return;var n=Date.now(),b4=PK.packs,n4=PK.next;
+function tick(){if(LIVE&&(!USER||!RDY))return;var n=Date.now(),b4=PK.packs,n4=PK.next;
   if(PK.packs>=MAXP)PK.next=null;else{if(!PK.next)PK.next=n+H;while(PK.packs<MAXP&&n>=PK.next){PK.packs++;PK.next+=H}if(PK.packs>=MAXP)PK.next=null}
   if(LIVE&&USER&&(PK.packs!==b4||PK.next!==n4))psave();
   document.getElementById('pkn').textContent=PK.packs;
@@ -360,53 +456,124 @@ document.getElementById('pk2').onclick=function(){if(PK.next)PK.next-=H;psave();
 document.getElementById('pk3').onclick=function(){PK={packs:1,next:null,owned:{},opened:0};psave();pcn.innerHTML='';document.getElementById('pks').textContent='';tick();render()};
 tick();setInterval(tick,1000);window.__rd=1;
 
+var DK={},dslot=1,dsrc='mine',dsv={},CRE=/creator=1/.test(location.search);
+try{DK=JSON.parse(localStorage.getItem('tl_dk')||'{}')}catch(e){DK={}}
+function canAll(){return !LIVE||CRE}
+function avail(id){return(dsrc==='all'&&canAll())?3:Math.min(3,PK.owned[id]||0)}
+function dkNum(d){var n=0;for(var k in d.cards)n+=d.cards[k];return n}
+function dget(){return DK[dslot]||(DK[dslot]={name:'',cards:{}})}
+function nrm(x){return String(x).toLowerCase().replace(/[^a-z0-9]/g,'')}
+var CBYID={},CBYN={};D.forEach(function(c){CBYID[c[0]]=c;CBYN[nrm(c[1])]=c[0]});
+function zoomId(id){var c=CBYID[id];if(!c)return;zc.querySelector('img').src=TH[id];
+  var h='<h3>'+esc(c[1])+'</h3><p>'+esc(c[4]+' \u00b7 '+ROLE[c[2]]+' \u00b7 '+TY[c[3]])+'</p>';
+  if(c[5]!=='')h+='<p>Cost '+esc(c[5])+'</p>';if(c[6]!=null&&c[7]!=null)h+='<p>ST '+esc(c[6])+' / WK '+esc(c[7])+'</p>';if(c[8])h+='<p>'+esc(c[8])+'</p>';
+  zc.querySelector('.zi').innerHTML=h+'<p style="color:#8d9bc7;font-size:13px">Tap anywhere to close</p>';zc.classList.add('on')}
+function used(){return Object.keys(DK).filter(function(k){return dkNum(DK[k])>0}).length}
+function renderDK(){
+  if(!canAll())dsrc='mine';else if(!LIVE&&!window.__dkInit){dsrc='all';window.__dkInit=1}
+  $('dkmode').hidden=!canAll();$('dm1').classList.toggle('on',dsrc==='mine');$('dm2').classList.toggle('on',dsrc==='all');
+  var sh='';for(var i=1;i<=10;i++){var d=DK[i],n=d?dkNum(d):0;sh+='<button data-s="'+i+'" class="'+(i===dslot?'on':'')+'" title="'+esc(d&&d.name||'Empty')+'">'+i+(dsv[i]?'*':'')+'<small>'+n+'/50</small></button>'}
+  $('dks').innerHTML=sh;
+  var d=DK[dslot]||{name:'',cards:{}},n=dkNum(d);
+  var nin=$('dkn');if(document.activeElement!==nin){nin.value=d.name||''}nin.placeholder='Deck '+dslot;
+  var c=$('dkc');c.textContent=n+' / 50';c.className='dkc'+(n===50?' ok':'');
+  $('dkst').textContent=n===50?'Ready to play':'Needs '+(50-n)+' more cards';
+  var ids=Object.keys(d.cards).sort(function(a,b){var x=CBYID[a],y=CBYID[b];return AO[x[4]]-AO[y[4]]||RO[x[2]]-RO[y[2]]||num(a)-num(b)});
+  $('dkl').innerHTML=ids.length?ids.map(function(id){return '<div class="dkrow"><button class="nm" data-z="'+id+'">'+esc(CBYID[id][1])+'</button><span>x'+d.cards[id]+'</span><button class="q" data-m="'+id+'" aria-label="Remove one">-</button><button class="q" data-p="'+id+'" aria-label="Add one">+</button></div>'}).join(''):'<p style="margin:0">This deck is empty. Tap cards below to add them.</p>';
+  var q=$('dq').value.trim().toLowerCase(),fa=$('da').value,ft=$('dt').value,fr=$('dr').value,h='',cnt=0;
+  D.forEach(function(c){var av=avail(c[0]);if(!av)return;if(fa&&c[4]!==fa||ft&&c[3]!==ft||fr&&c[2]!==fr)return;if(q&&c[1].toLowerCase().indexOf(q)<0)return;
+    var inn=d.cards[c[0]]||0;cnt++;
+    h+='<button class="ct'+(inn>=av||n>=50?' dim':'')+'" data-a="'+c[0]+'"><div class="im"><img loading="lazy" alt="'+c[1].replace(/"/g,'')+'" src="'+TH[c[0]]+'"><span class="bd">'+inn+'/'+av+'</span></div><small>'+esc(c[1])+'</small></button>'});
+  $('dkg').innerHTML=h;$('dke').hidden=cnt>0;
+  var cp=$('dkcp'),o='<option value="">Copy to...</option>';for(var j=1;j<=10;j++){if(j!==dslot&&!(DK[j]&&dkNum(DK[j])>0))o+='<option value="'+j+'">Empty slot '+j+'</option>'}cp.innerHTML=o;
+}
+function chg(id,dl){var d=dget(),cur=d.cards[id]||0;
+  if(dl>0){if(cur>=avail(id)){msg(avail(id)>=3?'Max 3 copies of a card.':'You only own '+avail(id)+' of this card.');return}if(dkNum(d)>=50){msg('This deck is full (50 cards).');return}}
+  var nx=cur+dl;if(nx<=0)delete d.cards[id];else d.cards[id]=nx;dsv[dslot]=1;renderDK()}
+$('dks').onclick=function(e){var b=e.target.closest('button[data-s]');if(!b)return;dslot=+b.dataset.s;renderDK()};
+$('dkl').onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.z)zoomId(b.dataset.z);else if(b.dataset.m)chg(b.dataset.m,-1);else if(b.dataset.p)chg(b.dataset.p,1)};
+$('dkg').onclick=function(e){var b=e.target.closest('button[data-a]');if(b)chg(b.dataset.a,1)};
+$('dkn').oninput=function(){dget().name=this.value.slice(0,30);dsv[dslot]=1;var s=$('dks').querySelector('.on');if(s&&s.textContent.indexOf('*')<0)s.firstChild.nodeValue=dslot+'*'};
+['dq','da','dt','dr'].forEach(function(i){$(i).addEventListener('input',renderDK)});
+$('dm1').onclick=function(){dsrc='mine';renderDK()};$('dm2').onclick=function(){dsrc='all';renderDK()};
+$('dkcl').onclick=function(){var d=dget();d.cards={};dsv[dslot]=1;renderDK()};
+$('dkcp').onchange=function(){var t=+this.value;if(!t)return;var d=DK[dslot];if(!d)return;DK[t]={name:d.name,cards:JSON.parse(JSON.stringify(d.cards))};dsv[t]=1;dslot=t;msg('Copied. Press Save deck to keep it.');renderDK()};
+function saveDK(){var d=DK[dslot];if(!d)return;var n=dkNum(d);
+  if(LIVE){if(!USER||!DBR||!RDY){msg('Sign in to save decks.');return}
+    var v=null;if(n>0){var cs={};for(var k in d.cards)cs[lskey(k)]=d.cards[k];v={name:(d.name||'Deck '+dslot).slice(0,30),cards:cs}}
+    var o={};o['decks/'+dslot]=v;
+    DBR.update(o).then(function(){delete dsv[dslot];if(!n)delete DK[dslot];msg('Deck saved.');renderDK()},function(e){msg('Could not save the deck ('+((e&&e.code)||e)+').')})}
+  else{try{localStorage.setItem('tl_dk',JSON.stringify(DK))}catch(e){}delete dsv[dslot];msg('Deck saved (preview).');renderDK()}}
+$('dksv').onclick=saveDK;
+$('dkex').onclick=function(){var d=DK[dslot]||{name:'',cards:{}};var L=['Deck: '+(d.name||'Deck '+dslot)];Object.keys(d.cards).sort(function(a,b){return AO[CBYID[a][4]]-AO[CBYID[b][4]]||num(a)-num(b)}).forEach(function(id){L.push(d.cards[id]+' '+CBYID[id][1])});$('dkx').value=L.join('\n')};
+$('dkim').onclick=function(){var d=dget(),nc={},tot=0,sk=0,un=0;
+  $('dkx').value.split(/\r?\n/).forEach(function(l){l=l.trim();if(!l)return;var m=/^deck\s*:\s*(.+)$/i.exec(l);if(m){d.name=m[1].slice(0,30);return}
+    m=/^(\d+)\s*x?\s+(.+)$/i.exec(l);if(!m)return;var id=CBYN[nrm(m[2])];if(!id){un++;return}
+    var q=Math.min(+m[1],avail(id));if(q<+m[1])sk+=+m[1]-q;q=Math.min(q-(nc[id]||0),50-tot);if(q>0){nc[id]=(nc[id]||0)+q;tot+=q}});
+  d.cards=nc;dsv[dslot]=1;renderDK();msg('Imported '+tot+' cards.'+(un?' '+un+' names not found.':'')+(sk?' '+sk+' copies skipped (not owned or over the limit).':''))};
+window.__dk=renderDK;
+
 var FBC={apiKey:"AIzaSyDjs06rnE6IQg8xmnl6SEZ9942Z0HDfmH4",authDomain:"lockheart-922f8.firebaseapp.com",databaseURL:"https://lockheart-922f8-default-rtdb.europe-west1.firebasedatabase.app",projectId:"lockheart-922f8",storageBucket:"lockheart-922f8.firebasestorage.app",messagingSenderId:"249698478439",appId:"1:249698478439:web:c36494939b14e2ab84a7c2"};
 var K2I={};D.forEach(function(c){K2I[lskey(c[0])]=c[0]});
-function msg(t){document.querySelectorAll('.am').forEach(function(e){e.textContent=t||''})}
+var tt=null;function msg(t){document.querySelectorAll('.am').forEach(function(e){e.textContent=t||''});var T=document.getElementById('tst');T.textContent=t||'';T.style.display=t?'block':'none';clearTimeout(tt);if(t)tt=setTimeout(function(){T.style.display='none'},10000)}
 function $(i){return document.getElementById(i)}
 function blank(){return{packs:0,next:null,owned:{},opened:0}}
 function randName(){return rnd(A)+' '+rnd(B)}
 function signIn(){msg('');var pr=new firebase.auth.GoogleAuthProvider();
   firebase.auth().signInWithPopup(pr).catch(function(e){
     if(e&&(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'))firebase.auth().signInWithRedirect(pr);
-    else if(e&&e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')msg('Sign-in did not finish. Please try again.')})}
+    else if(e&&e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')msg(e.code==='auth/unauthorized-domain'?'This website address is not approved for sign-in in Firebase yet.':'Sign-in problem ('+(e.code||e.message)+'). Please try again.')})}
+function pic(){return(PROF&&PROF.pic)||(USER&&USER.photoURL)||null}
+function imgTag(u,alt,ref){return '<img'+(ref?' referrerpolicy="no-referrer"':'')+' alt="'+alt+'" src="'+esc(u)+'">'}
 function ui(){
   var au=$('au');au.hidden=!LIVE;
   if(LIVE){
-    if(USER){au.className='btn pic';au.setAttribute('aria-label','Open your profile');au.innerHTML=USER.photoURL?'<img referrerpolicy="no-referrer" alt="" src="'+esc(USER.photoURL)+'">':'Profile';au.onclick=function(){location.hash='#profile'}}
+    if(USER){au.className='btn pic';au.setAttribute('aria-label','Open your profile');au.innerHTML=pic()?imgTag(pic(),'',1):'Profile';au.onclick=function(){location.hash='#profile'}}
     else{au.className='btn p';au.removeAttribute('aria-label');au.textContent='Sign in';au.onclick=signIn}
   }
-  $('v-packs').classList.toggle('lock',LIVE&&!USER);
+  $('v-packs').classList.toggle('lock',LIVE&&!USER);$('v-decks').classList.toggle('lock',LIVE&&!USER);$('dsl').textContent=used();
   $('pvt').hidden=LIVE;$('mrow').hidden=LIVE;$('pvr').hidden=LIVE;$('po2').hidden=LIVE;$('so').hidden=!LIVE;
   $('gb').disabled=!LIVE;$('gtag').hidden=LIVE;
   if(LIVE){show(!!USER)}
   if(LIVE&&USER&&PROF){
-    var av=$('pav');av.innerHTML=USER.photoURL?'<img referrerpolicy="no-referrer" alt="Your Google profile picture" src="'+esc(USER.photoURL)+'">':av.innerHTML;
+    var av=$('pav');if(pic())av.innerHTML=imgTag(pic(),'Your profile picture',1);
     pn.textContent=PROF.name;var p=PROF.name.split(' ');if(p.length===2){n1.value=p[0];n2.value=p[1]}
     var lv=Math.floor(PROF.xp/100)+1,xp=PROF.xp%100;$('pl').textContent=lv;
     var bar=document.querySelector('.xp');bar.setAttribute('aria-valuenow',xp);bar.firstChild.style.width=xp+'%';bar.nextElementSibling.textContent=xp+' / 100 XP';
     $('s1').textContent=Object.keys(PK.owned).length+' / '+D.length;$('s2').textContent=PROF.games;$('s3').textContent=PROF.wins;$('s4').textContent=PK.packs>0?'Ready':'Waiting';
   }
-  render();
+  render();renderDK();
 }
 window.__ui=ui;
 function onAuth(u){
   if(u&&!u.isAnonymous){
-    USER=u;DBR=firebase.database().ref('players/'+u.uid);
-    DBR.once('value').then(function(sn){load(sn.val())},function(){DBR=null;PK=blank();ui();msg('Could not load your data. Check your connection and reload.')});
-  }else{USER=null;DBR=null;PROF=null;PK=blank();ui();tick()}
+    USER=u;RDY=false;PK=blank();DBR=firebase.database().ref('players/'+u.uid);
+    pn.textContent='Loading...';['s1','s2','s3','s4'].forEach(function(i){$(i).textContent='-'});ui();
+    DBR.once('value').then(function(sn){load(sn.val())},function(e){DBR=null;ui();msg('Could not load your data ('+((e&&e.code)||e)+'). Reload the page, and tell me this message if it keeps happening.')});
+  }else{USER=null;DBR=null;PROF=null;RDY=false;PK=blank();DK={};dsv={};ui();tick()}
 }
 function load(v){
   if(!v){PROF={name:randName(),level:1,xp:0,games:0,wins:0};PK={packs:1,next:null,owned:{},opened:0};
     DBR.set({name:PROF.name,level:1,xp:0,games:0,wins:0,packs:1,opened:0}).catch(function(){msg('Could not create your account data.')})}
-  else{PROF={name:v.name||randName(),level:v.level||1,xp:v.xp||0,games:v.games||0,wins:v.wins||0};
+  else{PROF={name:v.name||randName(),level:v.level||1,xp:v.xp||0,games:v.games||0,wins:v.wins||0,pic:v.pic||null};
     PK={packs:v.packs||0,next:v.next||null,owned:{},opened:v.opened||0};
-    for(var k in (v.owned||{})){if(K2I[k])PK.owned[K2I[k]]=v.owned[k]}}
-  ui();tick();
+    for(var k in (v.owned||{})){if(K2I[k])PK.owned[K2I[k]]=v.owned[k]}
+    DK={};for(var sl in (v.decks||{})){var dd=v.decks[sl],cc={};for(var ck in (dd.cards||{})){if(K2I[ck])cc[K2I[ck]]=dd.cards[ck]}DK[sl]={name:dd.name||'',cards:cc}}}
+  RDY=true;ui();tick();
 }
-function demo(){LIVE=false;if(!/github\.io$/.test(location.hostname)&&location.hostname!=='localhost')$('pcpu').href='https://claude.ai/artifact/LNjNjZYeTSGeRFEfS9Mkzt';ui()}
+
+function savePic(d){PROF&&(PROF.pic=d);ui();if(LIVE&&USER&&DBR&&RDY)DBR.update({pic:d}).catch(function(e){msg('Could not save the picture ('+((e&&e.code)||e)+').')})}
+$('pf').onchange=function(){var f=this.files[0];this.value='';if(!f)return;
+  if(!/^image\//.test(f.type)){msg('Please choose an image file.');return}
+  var im=new Image,u=URL.createObjectURL(f);
+  im.onload=function(){var S=128,c=document.createElement('canvas');c.width=c.height=S;var x=c.getContext('2d'),m=Math.min(im.width,im.height);
+    x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,S,S);URL.revokeObjectURL(u);var d=c.toDataURL('image/jpeg',0.8);
+    if(LIVE&&USER&&PROF)savePic(d);else{$('pav').innerHTML=imgTag(d,'Your profile picture',0)}};
+  im.onerror=function(){msg('That image could not be read. Try a JPG or PNG.')};im.src=u};
+$('pg').onclick=function(){if(LIVE&&USER&&PROF){PROF.pic=null;ui();if(DBR&&RDY)DBR.update({pic:null}).catch(function(){})}};
+function demo(){LIVE=false;if(/github\.io$/.test(location.hostname))msg('Could not reach the sign-in service. Reload the page, or turn off ad blockers for this site.');if(!/github\.io$/.test(location.hostname)&&location.hostname!=='localhost'){$('pcpu').href='https://claude.ai/artifact/LNjNjZYeTSGeRFEfS9Mkzt';$('pfr').href='https://claude.ai/artifact/LNjNjZYeTSGeRFEfS9Mkzt'}ui()}
 function init(){try{firebase.initializeApp(FBC);LIVE=true;PK=blank();
-  $('gb').onclick=signIn;$('gb2').onclick=signIn;
+  $('gb').onclick=signIn;$('gb2').onclick=signIn;$('gb3').onclick=signIn;DK={};dsv={};
   $('so').onclick=function(){firebase.auth().signOut();location.hash='#home'};
   firebase.auth().onAuthStateChanged(onAuth)}catch(e){demo()}}
 function loadJS(u,ok,no){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)}

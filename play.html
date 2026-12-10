@@ -358,7 +358,7 @@ n name · r role (c creature, s skill, sp spell, fl flip spell, d domain, tr tra
 <div class="w" id="res"><p class="s">No results yet.</p></div>
 <h2>Game log</h2>
 <div id="log">No game played yet.</div>
-</section><section id="t-friends" class="tab"><button id="fX" class="o">Lobby</button><h2>Play with friends</h2><p class="s">Lobby test build. Create a room, share the code, pick decks and ready up. Friends must be signed in to Claude and invited to this artifact with Contributor access. Most card actions, choices, responses and chains work. Not yet: Minotaur's Warcry and Rika's equip prompt.</p><div class="row" style="flex-wrap:wrap;gap:8px"><button id="fC">Create room</button><input id="fJ" placeholder="Room code" maxlength="6" style="width:8em"><button id="fG" class="o">Join</button><label>Deck <select id="fD"></select></label><button id="fR" class="o" disabled>Ready</button><button id="fS" disabled>Start match</button><button id="fB" class="o" hidden>Back to match</button></div><p id="fM" class="s">Not connected.</p><div id="fP"></div><div id="fV" hidden></div></section><section id="t-stats" class="tab">
+</section><section id="t-friends" class="tab"><button id="fX" class="o">Lobby</button><h2>Play with friends</h2><p class="s">Create a room, share the code with your friend, pick decks and ready up. Both of you need to be signed in with Google on the TriLock home page first.</p><div class="row" style="flex-wrap:wrap;gap:8px"><button id="fC">Create room</button><input id="fJ" placeholder="Room code" maxlength="6" style="width:8em"><button id="fG" class="o">Join</button><label>Deck <select id="fD"></select></label><button id="fR" class="o" disabled>Ready</button><button id="fS" disabled>Start match</button><button id="fB" class="o" hidden>Back to match</button></div><p id="fM" class="s">Not connected.</p><div id="fP"></div><div id="fV" hidden></div></section><section id="t-stats" class="tab">
 <h2>Statistics</h2>
 <p class="s">Plays every saved legal deck against every other deck, with an optional random-deck baseline, then shows which decks and cards win more than the rest. Build decks in the deck editor first.</p>
 <div class="g"><div><label for="sn">Games per matchup</label><input id="sn" type="number" min="10" max="5000" value="300"></div><div><label for="sa">AI aggression (0 to 1)</label><input id="sa" type="number" min="0" max="1" step="0.1" value="0.6"></div></div>
@@ -1560,7 +1560,7 @@ const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"
 function fill(){const v=f('fD').value;f('fD').innerHTML='<option value="">Random legal deck</option>'+DECKS.map(d=>'<option value="'+d.id+'">'+E(d.name)+'</option>').join('');f('fD').value=v}
 function pub(){const d=DECKS.find(x=>x.id==f('fD').value);me.d=d?d.name:'Random legal deck';if(rm)rm.presence({ok:me.ok,d:me.d,h:host}).catch(()=>{})}
 function lobbyDraw(){if(!rm)return;const ps=rm.peers().filter(p=>p.kind=='viewer');f('fP').innerHTML='<table>'+ps.map(p=>'<tr><td>'+(p.isMe?'You':'Friend')+(p.presence.h?' (host)':'')+'</td><td>'+E(p.presence.d||'no deck yet')+'</td><td>'+(p.presence.ok?'Ready':'Not ready')+'</td></tr>').join('')+'</table>';f('fS').disabled=!(host&&ps.length==2&&ps.every(p=>p.presence.ok));f('fR').disabled=false}
-async function enter(code,h){fill();try{const r=typeof claude!='undefined'&&await claude.use('room');if(!r){msg('Rooms are not available here. Open this page signed in, as an invited Contributor.');return}
+async function enter(code,h){fill();try{const r=typeof claude!='undefined'&&await claude.use('room');if(!r){msg('Sign in with Google on the TriLock home page first, then come back to play with a friend.');return}
  rm=await r.join('lh-'+code.toLowerCase());host=h;me.ok=0;go=null;rm.onPeers(c=>{lobbyDraw();if(go&&c.left&&c.left.some(p=>!p.isMe))msg('Your friend disconnected. If they rejoin with the room code, the match continues while the host stays.');else if(go&&c.joined&&c.joined.some(p=>!p.isMe))msg('Your friend is connected.')});rm.on('deck',m=>{dk[m.peer]=m.data&&m.data.t});
  rm.on('go',m=>{if(go&&go.seed==m.data.seed)return;go=m.data;msg('Match started: '+(go.first==(host?0:1)?'you go':'your friend goes')+' first.');mpBegin()});await mpWire(code,h);
  pub();lobbyDraw();if(!h)setTimeout(()=>{if(rm)rm.emit('act',{s:1,a:'sync',i:0}).catch(()=>{})},600);msg('Room '+code.toUpperCase()+(h?': share this code with your friend.':': joined.'))}catch(e){msg('Could not join the room: '+(e&&e.message||e))}}
@@ -1645,7 +1645,7 @@ function mpApply(d){if(host||!d||typeof d.h!='string'||d.n<=lastV)return;lastV=d
 function mpIn(d){if(!host||!MG||!d||d.n<=lastA||d.g!==(go?go.seed:''))return;lastA=d.n;const a=String(d.a);if(a=='rm'){mpRematch();return}mpAct(1,a,+d.i);mpPush()}
 function mpSend(a,i){busy=1;setTimeout(()=>{busy=0},2500);wput('a',{n:Date.now()*1000+(AC++%1000),g:curSd,a,i});if(rm)rm.emit('a',{}).catch(()=>{})}
 async function mpWire(code,h){RC=code.toLowerCase();try{vsub&&vsub();asub&&asub()}catch(e){}vsub=asub=null;lastA=lastV=0;
- const DB=await claude.use('db');if(!DB){msg('Shared storage is not available. Sign in to Claude and ask the owner for Contributor access.');return}
+ const DB=await claude.use('db');if(!DB){msg('Sign in with Google on the TriLock home page first, then come back to play with a friend.');return}
  vdoc=DB.doc('lhv/'+RC);adoc=DB.doc('lha/'+RC);const er=e=>msg('Match storage error: '+(e&&e.message||e));
  if(h){vdoc.delete().catch(()=>{});adoc.delete().catch(()=>{});asub=adoc.onSnapshot(s=>{if(s.exists)mpIn(s.data())},er);rm.on('a',()=>adoc.get().then(s=>{if(s.exists)mpIn(s.data())}).catch(()=>{}))}
  else{vsub=vdoc.onSnapshot(s=>{if(s.exists)mpApply(s.data())},er);rm.on('v',()=>vdoc.get().then(s=>{if(s.exists)mpApply(s.data())}).catch(()=>{}))}}
@@ -2092,9 +2092,9 @@ body.play .zmn .mc{width:76px!important;flex:0 0 76px!important;min-width:0}body
 </style>
 <script>function ohr(q){return '<div class="ohr"><b>Opponent\u2019s hand \u00b7 '+q.hand.length+'</b><span>'+q.hand.map(function(){return '<i></i>'}).join('')+'</span></div>'}</script>
 <style>
-nav button:not([data-tab="vs"]),.tabs button:not([data-tab="vs"]){display:none!important}
+nav button:not([data-tab="vs"]):not([data-tab="friends"]),.tabs button:not([data-tab="vs"]):not([data-tab="friends"]){display:none!important}
 </style>
-<script>window.addEventListener('load',function(){var b=document.querySelector('[data-tab="vs"]');if(b)b.click()})</script>
+<script>window.addEventListener('load',function(){var b=document.querySelector('[data-tab="'+(location.hash=='#friends'?'friends':'vs')+'"]');if(b)b.click()})</script>
 
 <style id="land">
 @media (orientation:portrait) and (max-width:760px){
@@ -2102,7 +2102,9 @@ nav button:not([data-tab="vs"]),.tabs button:not([data-tab="vs"]){display:none!i
 }
 @media (orientation:landscape) and (max-height:520px){
  main{padding:0 6px!important;max-width:none!important}
- .tabs,header,h1,.sub{display:none!important}
+ header,h1,.sub{display:none!important}
+ body.play .tabs{display:none!important}
+ .tabs{padding:2px 6px!important;margin:0!important}
  body.play .ar{gap:2px!important;padding:0!important}
  body.play .ar .side{display:grid!important;grid-template-columns:minmax(0,1fr) 200px!important;grid-template-rows:auto!important;gap:2px!important;padding:2px!important;margin:0!important;min-height:0!important}
  body.play .ar .side:first-child .ohr{grid-area:1/1/2/3!important}
@@ -2230,6 +2232,44 @@ document.addEventListener('pointerdown',function(e){
 document.addEventListener('pointermove',function(e){if(t&&(Math.abs(e.clientX-sx)>8||Math.abs(e.clientY-sy)>8)){clearTimeout(t);t=null}},true);
 document.addEventListener('click',function(e){if(block&&!e.target.closest('#zmo')){e.stopPropagation();e.preventDefault()}},true);
 document.addEventListener('contextmenu',function(e){if(isCard(e.target)){e.preventDefault();open(e.target)}},true);
+})();
+</script>
+<script id="fbshim">
+(function(){
+var FBC={apiKey:"AIzaSyDjs06rnE6IQg8xmnl6SEZ9942Z0HDfmH4",authDomain:"lockheart-922f8.firebaseapp.com",databaseURL:"https://lockheart-922f8-default-rtdb.europe-west1.firebasedatabase.app",projectId:"lockheart-922f8",storageBucket:"lockheart-922f8.firebasestorage.app",messagingSenderId:"249698478439",appId:"1:249698478439:web:c36494939b14e2ab84a7c2"};
+var B='https://www.gstatic.com/firebasejs/10.12.5/firebase-',boot=null;
+function load(u){return new Promise(function(ok,no){var x=document.createElement('script');x.src=u;x.onload=ok;x.onerror=no;document.head.appendChild(x)})}
+function ready(){if(boot)return boot;
+  boot=(window.firebase&&window.firebase.apps?Promise.resolve():load(B+'app-compat.js').then(function(){return load(B+'auth-compat.js')}).then(function(){return load(B+'database-compat.js')})).then(function(){
+    if(!firebase.apps.length)firebase.initializeApp(FBC);
+    return new Promise(function(res){var un=firebase.auth().onAuthStateChanged(function(u){un();res(u)})})});
+  return boot}
+function clean(d){return d===undefined?null:JSON.parse(JSON.stringify(d))}
+function join(db,me,name){
+  var base=db.ref('rooms/'+name),pr=base.child('peers'),ev=base.child('events'),hs={},pcb=[],cur={};
+  function norm(v){var o={};for(var k in(v||{})){var x=v[k]||{};o[k]={peer:k,isMe:k===me,kind:'viewer',presence:{ok:!!x.ok,d:x.d||'',h:!!x.h}}}return o}
+  return pr.child(me).set({ok:0,d:'',h:0}).then(function(){
+    pr.child(me).onDisconnect().remove();
+    setTimeout(function(){
+      pr.on('value',function(sn){var n=norm(sn.val()),j=[],l=[],k;for(k in n)if(!cur[k])j.push(n[k]);for(k in cur)if(!n[k])l.push(cur[k]);cur=n;pcb.forEach(function(f){try{f({joined:j,left:l})}catch(e){}})});
+      ev.on('child_added',function(sn){var e=sn.val()||{};if(!e.t)return;if(Date.now()-(e.ts||0)>120000)return;(hs[e.t]||[]).forEach(function(h){try{h({peer:e.p,data:e.d===undefined?null:e.d})}catch(x){}})})
+    },0);
+    return{
+      peers:function(){return Object.keys(cur).map(function(k){return cur[k]})},
+      onPeers:function(f){pcb.push(f)},
+      on:function(t,h){(hs[t]=hs[t]||[]).push(h)},
+      presence:function(o){return pr.child(me).set({ok:o&&o.ok?1:0,d:String(o&&o.d||'').slice(0,90),h:o&&o.h?1:0})},
+      emit:function(t,d){var r=ev.push();return r.set({t:String(t).slice(0,11),p:me,d:clean(d),ts:firebase.database.ServerValue.TIMESTAMP}).then(function(){setTimeout(function(){r.remove().catch(function(){})},30000)})}
+    }})}
+function doc(db,p){var r=db.ref('docs/'+p);
+  function snap(sn){var v=sn.val(),ok=sn.exists()&&v&&typeof v.j==='string';return{exists:!!ok,data:function(){try{return JSON.parse(v.j)}catch(e){return null}}}}
+  return{set:function(o){return r.set({j:JSON.stringify(o)})},get:function(){return r.once('value').then(snap)},delete:function(){return r.remove()},
+    onSnapshot:function(cb,er){var f=function(sn){cb(snap(sn))};r.on('value',f,er||function(){});return function(){r.off('value',f)}}}}
+window.claude={use:function(n){return ready().then(function(u){
+  if(!u||u.isAnonymous)return null;var db=firebase.database();
+  if(n==='room')return{join:function(name){return join(db,u.uid,name)}};
+  if(n==='db')return{doc:function(p){return doc(db,p)}};
+  return null}).catch(function(){return null})}};
 })();
 </script>
 </body></html>
