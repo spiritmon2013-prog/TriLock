@@ -2272,4 +2272,71 @@ window.claude={use:function(n){return ready().then(function(u){
   return null}).catch(function(){return null})}};
 })();
 </script>
+<script id="sitebridge">
+(function(){
+/* LAUNCH = official launch time in ms, e.g. Date.UTC(2027,0,31). null = not launched yet. Before launch only deck slots 1-3 (starters) can be played. */
+var LAUNCH=null,XP_WIN=20,XP_PLAY=10,STARTERS=3;
+function pre(){return LAUNCH===null||Date.now()<LAUNCH}
+function lsk(s){return String(s).replace(/[^A-Za-z0-9_-]/g,'_')}
+function today(){return new Date().toISOString().slice(0,10)}
+function gap(a,b){return Math.round((Date.parse(b)-Date.parse(a))/864e5)}
+var ref=null,armed=true;
+/* public skin: hide simulator controls unless the address has ?dev */
+var DEV=/[?&]dev\b/.test(location.search);
+function skin(){if(DEV)return;var $=function(i){return document.getElementById(i)};
+ try{document.title='TriLock TCG';var h=document.querySelector('h1');if(h){h.textContent='TriLock TCG';var n=h.nextElementSibling;if(n&&n.tagName=='P')n.style.display='none'}
+ document.querySelectorAll('nav.tabs button').forEach(function(b){var t=b.textContent;if(/Play vs CPU/i.test(t))b.textContent='Train vs CPU';else if(/Play with friends/i.test(t))b.textContent='Play against a friend'});
+ var t=document.querySelector('#t-vs');if(t){var h2=t.querySelector('h2');if(h2)h2.textContent='Train against the CPU';var p1=t.querySelector('h2+p');if(p1)p1.textContent='Pick one of your decks and start a practice game.'}
+ var hide=function(e){if(e)e.style.display='none'};
+ hide($('scn'));hide($('vAg')&&$('vAg').closest('label'));hide($('vB')&&$('vB').closest('label'));hide($('vsA')&&$('vsA').closest('label'));
+ var vp=$('vP');if(vp){var L={custom:'Balanced',aggressor:'Aggressive',defender:'Defensive',opportunist:'Opportunist',chaotic:'Chaotic'};Array.prototype.forEach.call(vp.options,function(o){if(L[o.value])o.textContent=L[o.value]});var lb=vp.closest('label');if(lb&&lb.firstChild)lb.firstChild.textContent='CPU style '}
+ var go=$('vsN');if(go)go.textContent='Start game';hide($('vsR'));
+ var pb=$('pB');if(pb){pb.dataset.v='';pb.value=''}}catch(e){}}
+skin();
+
+function note(t){var e=document.getElementById('siteNote');if(!e){var b=document.getElementById('vsN');if(!b)return;e=document.createElement('p');e.id='siteNote';e.className='s';b.parentNode.insertBefore(e,b)}e.textContent=t}
+function importDecks(v){
+  var K={};POOL.forEach(function(c){if(c.id)K[lsk(c.id)]=c.n});
+  var dd=(v&&v.decks)||{},add=[],locked=0;
+  Object.keys(dd).sort(function(a,b){return a-b}).forEach(function(s){var d=dd[s]||{},c={},n=0;
+    for(var k in (d.cards||{}))if(K[k]){c[K[k]]=d.cards[k];n+=d.cards[k]}
+    if(!n)return;if(pre()&&+s>STARTERS){locked++;return}
+    add.push({id:'site-'+s,name:d.name||('Deck '+s),cards:c})});
+  var lk=locked?locked+' of your decks unlock at the official launch.':'';
+  if(!add.length){if(lk)note(lk);return}
+  try{var bg=document.getElementById('rBig'),bn=document.getElementById('rBigN');if(bg&&bn){bg.checked=true;bn.value=50}}catch(e){}
+  var qd=(location.search.match(/[?&]deck=(\d+)/)||[])[1],ch=add.filter(function(x){return x.id==='site-'+qd})[0]||add[0];DECKS=add;dcur=ch.id;var pa=document.getElementById('pA');if(pa)pa.dataset.v=ch.id;
+  try{renderDeck()}catch(e){}
+  try{var a=document.getElementById('vA'),b=document.getElementById('pA');if(a&&b){a.innerHTML=b.innerHTML;a.value=b.dataset.v||b.value}}catch(e){}
+  note('Playing with your saved decks. '+lk)}
+function record(win,mode){
+  if(!ref)return;
+  ref.once('value').then(function(sn){var p=sn.val()||{},t=today(),xp=win?XP_WIN:XP_PLAY,ex={};
+    if(mode==='cpu'){if(p.cpuDay===t)xp=0;else ex.cpuDay=t}
+    var games=(p.games||0)+1,nx=(p.xp||0)+xp;
+    var core={games:games,wins:(p.wins||0)+(win?1:0),xp:nx,level:Math.floor(nx/100)+1};
+    var g=p.lastPlay?gap(p.lastPlay,t):99;if(g>0){ex.streak=g<=2?(p.streak||0)+1:1;ex.lastPlay=t}
+    ex.seen=games;
+    return ref.update(core).then(function(){return ref.update(ex)}).catch(function(){})}).catch(function(){})}
+function poll(){
+  var b=document.querySelector('.banner.over b,#fV .pn b');
+  if(!b){armed=true;return}
+  if(!armed||!ref)return;armed=false;
+  var t=b.textContent||'';
+  record(/you win/i.test(t),document.body.classList.contains('fr')?'friend':'cpu')}
+function autoRoom(){var m=location.search.match(/[?&]room=([a-z0-9]{3,6})/i),r=location.search.match(/[?&]role=(host|join)/);
+  if(!m||!r)return;var q=(location.search.match(/[?&]deck=(\d+)/)||[])[1];
+  location.hash='#friends';window.dispatchEvent(new Event('hashchange'));
+  setTimeout(function(){var j=document.getElementById('fJ'),c=document.getElementById(r[1]==='host'?'fC':'fG'),d=document.getElementById('fD');
+    if(!j||!c)return;if(d&&q&&Array.prototype.some.call(d.options,function(o){return o.value==='site-'+q}))d.value='site-'+q;
+    j.value=m[1].toLowerCase();c.click()},600)}
+function boot(){
+  if(typeof claude==='undefined'||typeof POOL==='undefined'||!POOL.length){return setTimeout(boot,500)}
+  claude.use('db').then(function(db){
+    if(!db||!window.firebase)return;var u=firebase.auth().currentUser;if(!u||u.isAnonymous)return;
+    ref=firebase.database().ref('players/'+u.uid);
+    ref.once('value').then(function(sn){importDecks(sn.val())}).catch(function(){}).then(autoRoom);
+    setInterval(poll,800)}).catch(function(){})}
+if(document.readyState==='complete')boot();else window.addEventListener('load',boot)})();
+</script>
 </body></html>

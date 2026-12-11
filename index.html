@@ -18,6 +18,17 @@ header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 .logo b:nth-child(1){color:var(--blue)}.logo b:nth-child(2){color:var(--red)}.logo b:nth-child(3){color:var(--yel)}
 nav{display:flex;gap:4px;overflow-x:auto;max-width:100%}
 nav a{padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--mut);font-weight:700;white-space:nowrap}
+nav a#pkic{position:relative;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;margin-left:4px;border-radius:50%;background:var(--bg2);box-shadow:inset 0 0 0 2px var(--line);flex:0 0 auto}
+nav a#pkic:hover,nav a#pkic[aria-current=page]{box-shadow:inset 0 0 0 2px var(--yel)}
+#pkb{position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;border-radius:99px;background:var(--red);color:#fff;font:800 11px/18px sans-serif;text-align:center;padding:0 4px;border:1px solid #000}
+#pkb[hidden]{display:none}
+.pdk{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}.pdk label{font-weight:800}.pdk select{min-width:220px}
+.nw2{margin:0 0 14px}.nw2 time{color:var(--mut);font-size:13px;font-weight:700}.nw2 h3{margin:2px 0 6px}
+.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}.rg .box h3{color:var(--yel)}
+.fr-code{font:900 26px/1 "Arial Black",sans-serif;letter-spacing:3px;color:var(--yel)}
+.fr-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.fr-row:last-child{border-bottom:0}
+.fr-row b{flex:1 1 120px}.fr-row .btn{padding:6px 12px;font-size:13px;border-width:2px;background:var(--bg2);color:var(--tx);border-color:var(--line)}.fr-row .btn.p{background:var(--yel);color:#111;border-color:#000}
+.fr-add{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.fr-add input{flex:1 1 140px;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:8px;font:700 16px inherit;text-transform:uppercase;letter-spacing:2px}
 nav a[aria-current=page]{background:var(--bg2);color:var(--tx);box-shadow:inset 0 0 0 1px var(--line)}
 main{max-width:1000px;margin:0 auto;padding:36px max(20px,4vw) 60px}
 .view{display:none}.view.on{display:block}
@@ -135,7 +146,7 @@ select{background:var(--bg2);color:var(--tx);border:1px solid var(--line);border
 <body>
 <header>
 <a class="logo" href="#home" aria-label="TriLock TCG home"><b>Tri</b><b>Lock</b> <b>TCG</b></a>
-<nav id="nav"><a href="#home">Home</a><a href="#play">Play</a><a href="#packs">Packs</a><a href="#cards">Cards</a><a href="#decks">Decks</a><a href="#rules">Rules</a><a href="#news">News</a><a href="#profile">Profile</a></nav>
+<nav id="nav"><a href="#play">Play</a><a href="#packs" id="pkic" aria-label="Packs" title="Packs"><svg viewBox="0 0 24 30" width="20" height="25" aria-hidden="true"><path d="M4 3h16l1.5 3-1.5 3v15l1.5 3H2.5L4 24V9L2.5 6z" fill="#3d7bff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 11l1.6 3.4 3.7.4-2.8 2.5.8 3.7-3.3-1.9-3.3 1.9.8-3.7-2.8-2.5 3.7-.4z" fill="#ffd23f" stroke="#000" stroke-width="1" stroke-linejoin="round"/></svg><span id="pkb" hidden>0</span></a><a href="#cards">Cards</a><a href="#decks">Decks</a><a href="#rules">Rules</a><a href="#news">News</a><a href="#profile">Profile</a></nav>
 <button class="btn p" id="au" hidden style="padding:6px 16px;font-size:14px;border-width:2px">Sign in</button>
 </header>
 <main>
@@ -173,10 +184,12 @@ select{background:var(--bg2);color:var(--tx);border:1px solid var(--line);border
 <section class="view" id="v-play">
 <h1>Play</h1>
 <p class="lead">Choose how you want to duel.</p>
+<div class="pdk"><label for="pdk">Your deck</label><select id="pdk"><option value="">Default deck</option></select><small id="pdn" style="color:var(--mut)"></small></div>
 <div class="grid">
-<div class="box"><h3>Play vs the computer</h3><p>Practice against the computer.</p><a class="btn p" id="pcpu" href="play.html" style="margin-top:10px">Play now</a></div>
-<div class="box"><h3>Play with a friend</h3><p>Create a room and share the code. You both need to be signed in.</p><a class="btn p" id="pfr" href="play.html#friends" style="margin-top:10px">Create or join a room</a></div>
-<div class="box"><h3>Starter decks</h3><p>Three ready-to-play decks. You can change them later.</p><span class="tag">Coming soon</span></div>
+<div class="box"><h3>Train vs the CPU</h3><p>Practice against the computer with your decks.</p><a class="btn p" id="pcpu" href="play.html" style="margin-top:10px">Play now</a></div>
+<div class="box"><h3>Play against a friend</h3><p>Create a room and share the code. You both need to be signed in.</p><a class="btn p" id="pfr" href="play.html#friends" style="margin-top:10px">Create or join a room</a></div>
+<div class="box"><h3>Casual play</h3><p>Find a random opponent for a relaxed match. Nothing is at stake.</p><span class="tag">Coming soon</span></div>
+<div class="box"><h3>Ranked play</h3><p>Climb the ranks against other players.</p><span class="tag">Coming soon</span></div>
 </div>
 </section>
 
@@ -229,15 +242,28 @@ select{background:var(--bg2);color:var(--tx);border:1px solid var(--line);border
 <section class="view" id="v-rules">
 <h1>Rules</h1>
 <p class="lead">The basics in one minute. The full guide is coming.</p>
+<div class="rg">
+<div class="box"><h3>Goal</h3><p>Each player starts with 3000 LP. Reduce your opponent to 0 LP to win. If you run out of cards to draw, you lose.</p></div>
+<div class="box"><h3>Your deck</h3><p>50 cards, with up to 3 copies of each card. You start with 5 cards in your hand.</p></div>
+<div class="box"><h3>Types</h3><p>There are three Types that beat each other like rock, paper, scissors: Nila beats Ralka, Ralka beats Hema, Hema beats Nila. Alba is neutral.</p></div>
+<div class="box"><h3>Fighting</h3><p>A creature with Advantage uses its Strong stat and the other uses its Weak stat. The higher Power wins.</p></div>
+</div>
+<h2>A turn</h2>
 <ul class="f">
-<li><b>Deck:</b> 50 cards, up to 3 copies of each card.</li>
-<li><b>Life:</b> each player starts with 3000 LP. Reduce your opponent to 0 to win.</li>
-<li><b>Types:</b> Nila beats Ralka, Ralka beats Hema, Hema beats Nila. Alba is neutral.</li>
-<li><b>Fighting:</b> a creature with Advantage uses its Strong stat, the other uses its Weak stat. The higher Power wins.</li>
-<li><b>Attacking:</b> a creature can’t attack the turn it is summoned, and an attacker that loses is destroyed.</li>
-<li><b>Limits:</b> 5 creatures on your Field, 10 cards in your Mana Zone, 2 Domains.</li>
-<li><b>Turn:</b> Refresh, Draw 2, Main, Battle, End.</li>
+<li><b>Refresh</b>, then <b>Draw 2</b> cards.</li>
+<li><b>Main:</b> summon creatures and play your cards.</li>
+<li><b>Battle:</b> attack with your creatures.</li>
+<li><b>End:</b> your turn finishes.</li>
 </ul>
+<h2>Important rules</h2>
+<ul class="f">
+<li>A creature can’t attack the turn it is summoned.</li>
+<li>An attacker that loses the fight is destroyed.</li>
+<li>Limits: 5 creatures on your Field, 10 cards in your Mana Zone, and 2 Domains (they can have the same name).</li>
+</ul>
+<h2>Card types</h2>
+<p>Creatures, Skills, Spells, Flip Spells, Traits and Domains. Creatures fight for you, Traits make them stronger, and Domains change the battlefield.</p>
+<p>Want to learn by playing? Start with a <a href="#play" style="color:var(--yel)">training game</a> against the CPU.</p>
 </section>
 
 <section class="view" id="v-profile">
@@ -262,7 +288,7 @@ select{background:var(--bg2);color:var(--tx);border:1px solid var(--line);border
 <h2>Deck slots</h2>
 <div class="box"><p><b id="dsl">0</b> / 10 slots used. Every account has 10 deck slots in total. The 3 starter decks will use the first 3, so you can build 7 more.</p><a class="btn p" href="#decks" style="padding:8px 16px;margin-top:6px">Open the deck builder</a></div>
 <h2>Friends</h2>
-<div class="box"><p>No friends yet. Add friends to duel them with a room code.</p><span class="tag">Coming soon</span></div>
+<div class="box" id="frs"><p>Friends work on the live site once you are signed in.</p></div>
 <h2>Recent matches</h2>
 <div class="box"><p>Your last games will show here.</p></div>
 <p style="margin-top:24px"><button class="btn" id="so" hidden style="background:var(--bg2);color:var(--tx);border-color:var(--line)">Sign out</button> <button class="btn" id="po2" style="background:var(--bg2);color:var(--tx);border-color:var(--line)">Back to sign in preview</button></p>
@@ -331,7 +357,7 @@ select{background:var(--bg2);color:var(--tx);border:1px solid var(--line);border
 
 <section class="view" id="v-news">
 <h1>News</h1>
-<div class="box"><h3>Welcome to TriLock TCG</h3><p>The new site is on its way. Follow the news here for launch updates.</p></div>
+<div id="nws"></div>
 </section>
 
 </main>
@@ -451,7 +477,7 @@ function fmt(ms){var s=Math.max(0,Math.ceil(ms/1e3));return[Math.floor(s/3600),M
 function tick(){if(LIVE&&(!USER||!RDY))return;var n=Date.now(),b4=PK.packs,n4=PK.next;
   if(PK.packs>=MAXP)PK.next=null;else{if(!PK.next)PK.next=n+H;while(PK.packs<MAXP&&n>=PK.next){PK.packs++;PK.next+=H}if(PK.packs>=MAXP)PK.next=null}
   if(LIVE&&USER&&(PK.packs!==b4||PK.next!==n4))psave();
-  document.getElementById('pkn').textContent=PK.packs;
+  document.getElementById('pkn').textContent=PK.packs;{var pb=document.getElementById('pkb');if(pb){pb.textContent=PK.packs;pb.hidden=!(PK.packs>0)}}
   document.getElementById('pkt').textContent=PK.next?'Next free pack in '+fmt(PK.next-n):'Storage full ('+MAXP+' max)';
   if(LIVE&&USER&&PK.opened===0&&PK.packs>0){var pt=document.getElementById('pkt');pt.textContent='Welcome! Your first pack is ready. '+pt.textContent}
   document.getElementById('pko').disabled=PK.packs<1;
@@ -540,6 +566,77 @@ function signIn(){msg('');var pr=new firebase.auth.GoogleAuthProvider();
     else if(e&&e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')msg(e.code==='auth/unauthorized-domain'?'This website address is not approved for sign-in in Firebase yet.':'Sign-in problem ('+(e.code||e.message)+'). Please try again.')})}
 function pic(){return(PROF&&PROF.pic)||(USER&&USER.photoURL)||null}
 function imgTag(u,alt,ref){return '<img'+(ref?' referrerpolicy="no-referrer"':'')+' alt="'+alt+'" src="'+esc(u)+'">'}
+function fillPD(){var s=$('pdk');if(!s)return;var v=s.value,o='',first='',lk=0;
+  for(var i=1;i<=10;i++){var d=DK[i];if(!d||!dkNum(d))continue;var off=PRELAUNCH&&i>3;if(off)lk++;if(!off&&!first)first=String(i);o+='<option value="'+i+'"'+(off?' disabled':'')+'>'+esc(d.name||('Deck '+i))+(off?' (unlocks at launch)':'')+'</option>'}
+  if(!o)o='<option value="">Default deck</option>';s.innerHTML=o;var ok=Array.prototype.some.call(s.options,function(x){return x.value===v&&!x.disabled});s.value=ok?v:first;
+  var pd=$('pdn');if(pd)pd.textContent=lk?lk+' deck'+(lk>1?'s':'')+' unlock'+(lk>1?'':'s')+' at launch.':'';syncPD()}
+function syncPD(){var s=$('pdk'),q=s&&s.value?'?deck='+s.value:'',a=$('pcpu'),b=$('pfr');if(a)a.href='play.html'+q;if(b)b.href='play.html'+q+'#friends'}
+{var _s=document.getElementById('pdk');if(_s)_s.onchange=syncPD}
+var FS={f:{},i:{},b:{},c:{},n:{},code:'',uid:null,on:[]},FRMSG='';
+function frR(){return firebase.database().ref()}
+function frDeck(){var s=$('pdk');return s&&s.value?'deck='+s.value+'&':''}
+function frMsg(t){FRMSG=t||'';frRender()}
+function frStop(){FS.on.forEach(function(x){try{x[0].off('value',x[1])}catch(e){}});FS.on=[];FS.f={};FS.i={};FS.b={};FS.c={};FS.code='';FS.uid=null}
+function frListen(path,key){var r=frR().child(path),h=r.on('value',function(sn){FS[key]=sn.val()||{};frRender()},function(){FRMSG='Friends are not available yet.';frRender()});FS.on.push([r,h])}
+function frStart(){
+  if(!(LIVE&&USER&&PROF&&RDY)){if(FS.uid)frStop();return}
+  if(FS.uid===USER.uid)return;frStop();FS.uid=USER.uid;var me=USER.uid,pr=frR().child('profiles/'+me);
+  var go=function(c){FS.code=c;frRender()};
+  pr.once('value').then(function(sn){var v=sn.val()||{};
+    if(v.code){if(v.name!==PROF.name)pr.update({name:PROF.name});return go(v.code)}
+    var AL='ABCDEFGHJKMNPQRSTUVWXYZ23456789',tries=0;
+    (function mk(){var c='';for(var i=0;i<6;i++)c+=AL[Math.random()*AL.length|0];
+      frR().child('codes/'+c).transaction(function(cur){return cur===null?me:undefined},function(err,ok){
+        if(err||!ok){if(++tries<6)mk();else frMsg('Could not create your friend code. Try again later.');return}
+        pr.set({name:PROF.name,code:c}).then(function(){go(c)},function(){frMsg('Could not save your friend code.')})})})()
+  }).catch(function(){frMsg('Friends are not available yet.')});
+  frListen('friends/'+me,'f');frListen('inbox/'+me,'i');frListen('blocked/'+me,'b');frListen('challenges/'+me,'c')}
+function frRender(){var el=$('frs');if(!el)return;
+  if(!LIVE){el.innerHTML='<p>Friends work on the live site once you are signed in.</p>';return}
+  if(!(USER&&PROF)){el.innerHTML='<p>Sign in to add friends.</p>';return}
+  var fk=Object.keys(FS.f),ik=Object.keys(FS.i),bk=Object.keys(FS.b),now=Date.now(),h='';
+  if(FRMSG)h+='<p style="color:var(--yel)">'+esc(FRMSG)+'</p>';
+  h+='<p style="margin:0">Your friend code</p><p class="fr-code">'+(FS.code?esc(FS.code):'...')+'</p><p style="font-size:14px">Share it with a friend. They type it below to send you a request.</p>';
+  h+='<div class="fr-add"><input id="frin" maxlength="6" placeholder="FRIEND CODE" aria-label="Friend code" autocomplete="off"><button class="btn p" data-a="add" style="padding:8px 16px">Add friend</button></div>';
+  Object.keys(FS.c).forEach(function(u){var c=FS.c[u];if(!c||!c.room||now-(c.ts||0)>600000)return;
+    h+='<div class="fr-row"><b>'+esc(c.name||'A friend')+' challenged you!</b><a class="btn p" href="play.html?'+frDeck()+'room='+encodeURIComponent(c.room)+'&role=join#friends" style="text-decoration:none">Accept</a><button class="btn" data-a="dismiss" data-u="'+u+'">Dismiss</button></div>'});
+  if(ik.length){h+='<h3 style="margin:14px 0 4px">Friend requests</h3>';ik.forEach(function(u){h+='<div class="fr-row"><b>'+esc((FS.i[u]||{}).name||'Player')+'</b><button class="btn p" data-a="accept" data-u="'+u+'">Accept</button><button class="btn" data-a="decline" data-u="'+u+'">Decline</button><button class="btn" data-a="block" data-u="'+u+'">Block</button></div>'})}
+  h+='<h3 style="margin:14px 0 4px">Your friends ('+fk.length+' / 50)</h3>';
+  if(!fk.length)h+='<p style="margin:0">No friends yet. Add one with their friend code.</p>';
+  fk.forEach(function(u){h+='<div class="fr-row"><b>'+esc((FS.n[u])||(FS.f[u]||{}).name||'Player')+'</b><button class="btn p" data-a="challenge" data-u="'+u+'">Challenge</button><button class="btn" data-a="remove" data-u="'+u+'">Remove</button><button class="btn" data-a="block" data-u="'+u+'">Block</button><button class="btn" data-a="report" data-u="'+u+'">Report</button></div>'});
+  if(bk.length){h+='<h3 style="margin:14px 0 4px">Blocked</h3>';bk.forEach(function(u){h+='<div class="fr-row"><b>'+esc(FS.n[u]||'Blocked player')+'</b><button class="btn" data-a="unblock" data-u="'+u+'">Unblock</button></div>'})}
+  var keep=$('frin')&&$('frin').value,act=document.activeElement&&document.activeElement.id==='frin';
+  el.innerHTML=h;if(keep){$('frin').value=keep;if(act)$('frin').focus()}
+  fk.concat(bk).forEach(function(u){if(FS.n[u]!==undefined)return;FS.n[u]=null;frR().child('profiles/'+u+'/name').once('value').then(function(sn){if(sn.val()){FS.n[u]=sn.val();frRender()}}).catch(function(){})})}
+function frAccept(u,nm){var me=USER.uid,o={},t=firebase.database.ServerValue.TIMESTAMP;
+  o['friends/'+me+'/'+u]={name:(nm||'Player').slice(0,30),ts:t};o['friends/'+u+'/'+me]={name:PROF.name,ts:t};o['inbox/'+me+'/'+u]=null;
+  frR().update(o).then(function(){frMsg('Friend added!')},function(){frMsg('Could not add the friend. One of you may already have 50 friends.')})}
+function frAdd(){var me=USER.uid,c=(($('frin')||{}).value||'').trim().toUpperCase();
+  if(!/^[A-Z0-9]{6}$/.test(c)){frMsg('Type the 6-character friend code.');return}
+  if(c===FS.code){frMsg('That is your own code.');return}
+  if(Object.keys(FS.f).length>=50){frMsg('You already have 50 friends.');return}
+  frR().child('codes/'+c).once('value').then(function(sn){var u=sn.val();
+    if(!u){frMsg('No player has that code.');return}
+    if(FS.f[u]){frMsg('You are already friends.');return}
+    if(FS.b[u]){frMsg('You blocked this player. Unblock them first.');return}
+    if(FS.i[u]){frAccept(u,FS.i[u].name);return}
+    frR().child('inbox/'+u+'/'+me).set({name:PROF.name,ts:firebase.database.ServerValue.TIMESTAMP}).then(function(){$('frin').value='';frMsg('Request sent!')},function(){frMsg('Could not send the request. This player may not accept requests.')})
+  }).catch(function(){frMsg('Could not look up that code.')})}
+function frAct(a,u){var me=USER.uid,o={};
+  if(a==='add')return frAdd();
+  if(a==='accept')return frAccept(u,(FS.i[u]||{}).name);
+  if(a==='decline'){frR().child('inbox/'+me+'/'+u).remove();return}
+  if(a==='dismiss'){frR().child('challenges/'+me+'/'+u).remove();return}
+  if(a==='remove'){if(!confirm('Remove this friend?'))return;o['friends/'+me+'/'+u]=null;o['friends/'+u+'/'+me]=null;frR().update(o).then(function(){frMsg('Friend removed.')},function(){frMsg('Could not remove the friend.')});return}
+  if(a==='block'){if(!confirm('Block this player? They will be removed from your friends and cannot send you requests.'))return;
+    o['blocked/'+me+'/'+u]=true;o['inbox/'+me+'/'+u]=null;if(FS.f[u]){o['friends/'+me+'/'+u]=null;o['friends/'+u+'/'+me]=null}
+    frR().update(o).then(function(){frMsg('Player blocked.')},function(){frMsg('Could not block the player.')});return}
+  if(a==='unblock'){frR().child('blocked/'+me+'/'+u).remove().then(function(){frMsg('Player unblocked.')});return}
+  if(a==='report'){if(!confirm('Report this player? We will take a look.'))return;
+    frR().child('reports').push({from:me,target:u,ts:firebase.database.ServerValue.TIMESTAMP}).then(function(){frMsg('Report sent. Thank you.')},function(){frMsg('Could not send the report.')});return}
+  if(a==='challenge'){var AL='abcdefghjkmnpqrstuvwxyz23456789',rc='';for(var i=0;i<5;i++)rc+=AL[Math.random()*AL.length|0];
+    frR().child('challenges/'+u+'/'+me).set({room:rc,name:PROF.name,ts:firebase.database.ServerValue.TIMESTAMP}).then(function(){location.href='play.html?'+frDeck()+'room='+rc+'&role=host#friends'},function(){frMsg('Could not send the challenge.')})}}
+{var _f=document.getElementById('frs');if(_f){_f.addEventListener('click',function(e){var b=e.target.closest('button[data-a]');if(b)frAct(b.dataset.a,b.dataset.u)});_f.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='frin'){e.preventDefault();frAdd()}})}}
 function ui(){
   var au=$('au');au.hidden=!LIVE;
   if(LIVE){
@@ -557,7 +654,7 @@ function ui(){
     var bar=document.querySelector('.xp');bar.setAttribute('aria-valuenow',xp);bar.firstChild.style.width=xp+'%';bar.nextElementSibling.textContent=xp+' / 100 XP';
     $('s1').textContent=Object.keys(PK.owned).length+' / '+D.length;$('s2').textContent=PROF.games;$('s3').textContent=PROF.wins;$('s4').textContent=PK.packs>0?'Ready':'Waiting';renderStreak();
   }
-  render();renderDK();
+  render();renderDK();fillPD();frStart();frRender();
 }
 window.__ui=ui;
 function onAuth(u){
@@ -565,7 +662,7 @@ function onAuth(u){
     USER=u;RDY=false;PK=blank();DBR=firebase.database().ref('players/'+u.uid);
     pn.textContent='Loading...';['s1','s2','s3','s4'].forEach(function(i){$(i).textContent='-'});ui();
     DBR.once('value').then(function(sn){load(sn.val())},function(e){DBR=null;ui();msg('Could not load your data ('+((e&&e.code)||e)+'). Reload the page, and tell me this message if it keeps happening.')});
-  }else{USER=null;DBR=null;PROF=null;RDY=false;PK=blank();DK={};dsv={};ui();tick()}
+  }else{USER=null;DBR=null;PROF=null;RDY=false;PK=blank();DK={};dsv={};frStop();frRender();ui();tick()}
 }
 function load(v){
   if(!v){PROF={name:randName(),level:1,xp:0,games:0,wins:0,streak:0,lastPlay:null,seen:0};PK={packs:1,next:null,owned:{},opened:0};
@@ -594,6 +691,21 @@ function init(){try{firebase.initializeApp(FBC);LIVE=true;PK=blank();
 function loadJS(u,ok,no){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)}
 var FB='https://www.gstatic.com/firebasejs/10.12.5/firebase-';
 loadJS(FB+'app-compat.js',function(){loadJS(FB+'auth-compat.js',function(){loadJS(FB+'database-compat.js',init,demo)},demo)},demo);
+})();
+</script>
+<script>
+(function(){
+/* Add new posts at the TOP of this list. Format: ['YYYY-MM-DD','Title','Text'] */
+var NEWS=[
+['2026-12-11','Friends are coming','You will be able to add friends with a friend code and challenge them to a duel. Find it on your Profile page.'],
+['2026-12-11','Daily streak and Special Art cards','Play one game a day, against a player or the CPU, to build a streak. Each pack has a 5% chance of an extra Special Art card, and a long streak raises that chance up to 15%.'],
+['2026-12-11','Early access starts in January','In January you will be able to play with the starter decks, open packs and unlock cards. Decks built from your new cards can be played from the official launch.'],
+['2026-12-11','Welcome to TriLock TCG','The new site is on its way. Follow the news here for launch updates.']
+];
+var el=document.getElementById('nws');if(!el)return;
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+el.innerHTML=NEWS.map(function(n){var d=new Date(n[0]+'T12:00:00');var t=isNaN(d)?n[0]:d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+ return '<div class="box nw2"><time datetime="'+esc(n[0])+'">'+esc(t)+'</time><h3>'+esc(n[1])+'</h3><p>'+esc(n[2])+'</p></div>'}).join('');
 })();
 </script>
 </body>
