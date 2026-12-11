@@ -184,6 +184,8 @@ select{background:var(--bg2);color:var(--tx);border:1px solid var(--line);border
 <h1>Packs</h1>
 <div class="box" id="pklock"><h3>Sign in to open packs</h3><p>Packs and your collection are saved to your Google account.</p><p class="row"><button class="btn p" id="gb2">Sign in with Google</button></p><p class="am" role="status" style="color:var(--yel);margin:0"></p></div>
 <p>Open one free pack every day. Each pack has 6 cards and at least one Rare. You can store up to 2 packs.</p>
+<div class="box" id="pre"><h3>Pre-launch access</h3><p>You can open packs and unlock cards now, but the decks you build with them can only be played after the official launch. Until then you can play with the starter decks.</p></div>
+<p id="stk" style="color:var(--yel)"></p>
 <div class="pk"><div class="stack" aria-hidden="true"><i></i><i></i><i></i></div>
 <div><div style="font:800 28px/1.1 sans-serif"><span id="pkn">0</span> pack(s) ready</div><p id="pkt" style="margin:6px 0 10px"></p>
 <div class="row"><button class="btn p" id="pko">Open a pack</button><button class="btn" id="pka" style="background:var(--bg2);color:var(--tx);border-color:var(--line)">Reveal all</button></div></div>
@@ -426,6 +428,19 @@ function lskey(id){return id.replace(/[^A-Za-z0-9_-]/g,'_')}
 function psave(ch){
   if(LIVE){if(!USER||!DBR||!RDY)return;var u={packs:PK.packs,next:PK.next==null?null:PK.next,opened:PK.opened};(ch||[]).forEach(function(id){u['owned/'+lskey(id)]=PK.owned[id]});DBR.update(u).catch(function(){msg('Could not save. Check your connection.')})}
   else{try{localStorage.setItem('tl_pk',JSON.stringify(PK))}catch(e){}}}
+GR={};('WC9/A WC10/A WC11/A WC12/A WC13/A WC14/A WC18/A WC19/A WC20/A WC/21 WC/22 WC/31 WC/32 WC/34 WC/35 WC/36 WSkill/6 WSkill/7 WSkill/8 WSpell/2 Wdomain/1 Wdomain/2 Wdomain/3 SC/8 SC/9 SC/11 SC/12 SC/17 SC/18 SC/19 SC/20 SC/21 SC/24 SC/25 SC/31 SC/33 SC/36 SC/42 SC/45 SC/47 SC/48 SC/50 SSkill/2 SSkill/5 SSkill/7 SSkill/10 SSpell/3 Sdomain/1 Sdomain/2 Sdomain/4 Sdomain/5 LC/6 LC/14 LC/15 LC/16 LC/17 LC/18 LC/19 LC/20 LC/21 LC/25 LC/27 LC/30 LC/35 LC/36 LC/37 LC/39 LC/42 LC/44 LC/46 LC/49 Lskill/4 Lskill/5 Lskill/6 LSpell/2 LFlipSpell/1 LFlipSpell/2 Ltrait/2 Ldomain/1 Ldomain/5 SKC/5 SKC/6 SKC/7 SKC/8 SKC/9 SKC/10 SKC/11 SKC/20 SKC/21 SKC/22 SKC/33 SKC/35 SKC/36 SKC/37 SKC/43 SKC/48 SKC/49 SKdomain/2 SKdomain/4 SKdomain/5 SK.Trait/4 SK.Trait/1 SK.SK/6 SK.SK/5 SK.Spell/2').split(' ').forEach(function(i){GR[i]='U'});
+('WC5/B WC/37 WC/38 WC/39 WC/40 WSkill/5 WSkill/9 WSpell/7 Wdomain/4 Wdomain/5 SC/13 SC/22 SC/23 SC/26 SC/32 SC/34 SC/35 SC/37 SC/38 SC/44 SC/49 SSkill/6 SSkill/9 STraiit/3 Sdomain/6 LC/4 LC/5 LC/13 LC/26 LC/28 LC/29 LC/34 LC/38 LC/40 LC/45 LC/50 LFlipSpell/3 LFlipSpell/4 SKC/4 SKC/12 SKC/13 SKC/14 SKC/15 SKC/19 SKC/34 SKC/39 SKC/40 SKC/46 SKC/50').split(' ').forEach(function(i){GR[i]='R'});
+var ALT={},PRELAUNCH=true;
+function today(){return new Date().toISOString().slice(0,10)}
+function dayGap(a,b){return Math.round((Date.parse(b)-Date.parse(a))/864e5)}
+function effStreak(){if(!PROF||!PROF.lastPlay)return 0;return dayGap(PROF.lastPlay,today())<=2?PROF.streak:0}
+function altChance(){return Math.min(0.15,0.05+0.01*effStreak())}
+function renderStreak(){var e=document.getElementById('stk');if(!e)return;if(!(LIVE&&USER&&PROF)){e.textContent='Sign in to build a daily play streak. Play one game a day (against a player or the CPU) to raise your Special Art chance from 5% up to 15%.';return}
+  var s=effStreak(),g=PROF.lastPlay?dayGap(PROF.lastPlay,today()):99,t=g===0?'You played today, come back tomorrow.':s>0?(g===2?'Your streak is at risk. Play a game today to keep it!':'Play a game today to keep your streak.'):'Play a game today to start a streak.';
+  e.textContent='Daily streak: '+s+' day'+(s===1?'':'s')+'. Special Art chance per pack: '+Math.round(altChance()*100)+'%. '+t}
+function playedToday(){if(!(LIVE&&USER&&PROF&&DBR&&RDY))return;var t=today(),g=PROF.lastPlay?dayGap(PROF.lastPlay,t):99;if(g===0)return;
+  PROF.streak=g<=2?(PROF.streak||0)+1:1;PROF.lastPlay=t;PROF.seen=PROF.games;DBR.update({streak:PROF.streak,lastPlay:t,seen:PROF.seen}).catch(function(){msg('Could not save your streak.')});renderStreak()}
+window.TLPlayed=playedToday;
 var POOLS={C:[],U:[],R:[]};D.forEach(function(c){POOLS[GR[c[0]]||'C'].push(c[0])});
 var pcn=document.getElementById('pc');
 document.querySelectorAll('.stack i').forEach(function(i){i.style.backgroundImage='url('+BK+')'});
@@ -540,7 +555,7 @@ function ui(){
     pn.textContent=PROF.name;var p=PROF.name.split(' ');if(p.length===2){n1.value=p[0];n2.value=p[1]}
     var lv=Math.floor(PROF.xp/100)+1,xp=PROF.xp%100;$('pl').textContent=lv;
     var bar=document.querySelector('.xp');bar.setAttribute('aria-valuenow',xp);bar.firstChild.style.width=xp+'%';bar.nextElementSibling.textContent=xp+' / 100 XP';
-    $('s1').textContent=Object.keys(PK.owned).length+' / '+D.length;$('s2').textContent=PROF.games;$('s3').textContent=PROF.wins;$('s4').textContent=PK.packs>0?'Ready':'Waiting';
+    $('s1').textContent=Object.keys(PK.owned).length+' / '+D.length;$('s2').textContent=PROF.games;$('s3').textContent=PROF.wins;$('s4').textContent=PK.packs>0?'Ready':'Waiting';renderStreak();
   }
   render();renderDK();
 }
@@ -553,13 +568,13 @@ function onAuth(u){
   }else{USER=null;DBR=null;PROF=null;RDY=false;PK=blank();DK={};dsv={};ui();tick()}
 }
 function load(v){
-  if(!v){PROF={name:randName(),level:1,xp:0,games:0,wins:0};PK={packs:1,next:null,owned:{},opened:0};
+  if(!v){PROF={name:randName(),level:1,xp:0,games:0,wins:0,streak:0,lastPlay:null,seen:0};PK={packs:1,next:null,owned:{},opened:0};
     DBR.set({name:PROF.name,level:1,xp:0,games:0,wins:0,packs:1,opened:0}).catch(function(){msg('Could not create your account data.')})}
-  else{PROF={name:v.name||randName(),level:v.level||1,xp:v.xp||0,games:v.games||0,wins:v.wins||0,pic:v.pic||null};
+  else{PROF={name:v.name||randName(),level:v.level||1,xp:v.xp||0,games:v.games||0,wins:v.wins||0,pic:v.pic||null,streak:v.streak||0,lastPlay:v.lastPlay||null,seen:v.seen||0};
     PK={packs:v.packs||0,next:v.next||null,owned:{},opened:v.opened||0};
     for(var k in (v.owned||{})){if(K2I[k])PK.owned[K2I[k]]=v.owned[k]}
     DK={};for(var sl in (v.decks||{})){var dd=v.decks[sl],cc={};for(var ck in (dd.cards||{})){if(K2I[ck])cc[K2I[ck]]=dd.cards[ck]}DK[sl]={name:dd.name||'',cards:cc}}}
-  RDY=true;ui();tick();
+  RDY=true;if(PROF.games>PROF.seen&&PROF.games>0)playedToday();ui();tick();
 }
 
 function savePic(d){PROF&&(PROF.pic=d);ui();if(LIVE&&USER&&DBR&&RDY)DBR.update({pic:d}).catch(function(e){msg('Could not save the picture ('+((e&&e.code)||e)+').')})}
