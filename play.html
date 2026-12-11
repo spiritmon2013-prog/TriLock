@@ -358,7 +358,7 @@ n name · r role (c creature, s skill, sp spell, fl flip spell, d domain, tr tra
 <div class="w" id="res"><p class="s">No results yet.</p></div>
 <h2>Game log</h2>
 <div id="log">No game played yet.</div>
-</section><section id="t-friends" class="tab"><button id="fX" class="o">Lobby</button><h2>Play with friends</h2><p class="s">Create a room, share the code with your friend, pick decks and ready up. Both of you need to be signed in with Google on the TriLock home page first.</p><div class="row" style="flex-wrap:wrap;gap:8px"><button id="fC">Create room</button><input id="fJ" placeholder="Room code" maxlength="6" style="width:8em"><button id="fG" class="o">Join</button><label>Deck <select id="fD"></select></label><button id="fR" class="o" disabled>Ready</button><button id="fS" disabled>Start match</button><button id="fB" class="o" hidden>Back to match</button></div><p id="fM" class="s">Not connected.</p><div id="fP"></div><div id="fV" hidden></div></section><section id="t-stats" class="tab">
+</section><section id="t-friends" class="tab"><button id="fX" class="o">Lobby</button><h2>Play with friends</h2><p class="s">Create a room, share the code with your friend, pick decks and ready up. Both of you need to be signed in with Google on the TriLock home page first.</p><div class="row" style="flex-wrap:wrap;gap:8px"><button id="fC">Create room</button><input id="fJ" placeholder="Room code" maxlength="6" style="width:8em"><button id="fG" class="o">Join</button><label>Deck <select id="fD"></select></label><label><input type="checkbox" id="fSh"> Share this deck with my friend (this room only)</label><button id="fR" class="o" disabled>Ready</button><button id="fS" disabled>Start match</button><button id="fB" class="o" hidden>Back to match</button></div><p id="fM" class="s">Not connected.</p><p id="fBL" class="s" hidden></p><div id="fP"></div><div id="fV" hidden></div></section><section id="t-stats" class="tab">
 <h2>Statistics</h2>
 <p class="s">Plays every saved legal deck against every other deck, with an optional random-deck baseline, then shows which decks and cards win more than the rest. Build decks in the deck editor first.</p>
 <div class="g"><div><label for="sn">Games per matchup</label><input id="sn" type="number" min="10" max="5000" value="300"></div><div><label for="sa">AI aggression (0 to 1)</label><input id="sa" type="number" min="0" max="1" step="0.1" value="0.6"></div></div>
@@ -1344,7 +1344,7 @@ PW=cr=>{const q=pw(g,cr),k=kws(cr),m=q.st!=cr.c.st||q.wk!=cr.c.wk,uw=AT&&AT!==cr
    return '<div class="slot">'+(cr?FC(cr,btns):'<span class="s">empty</span>')+'</div>'}).join('')+'</div>',
  MC=(m,i,own)=>{const c=m.c,vis=own||!m.down,t=m.down?'G':c.t,u=own&&my&&us(m)&&(g.ph=='m'||((c.fe&&m.down)?(c.fe.spd||2)>=2:c.ms?c.ms.spd>=2:spdOf(c)>=2));let eff='';
   if(vis){const E=c.ms?c.ms:(c.fe&&m.down)?c.fe:(c.r=='sp'||c.r=='fl')?c:null;if(E&&E.ops)eff=(c.r=='fl'?'Flip Spell: ':(c.fe&&m.down)?'Flip Spell: ':'Spell: ')+E.ops.map(od).join(', ')+(us(m)?'':m.rest?' (rested)':(m.down&&c.r!='fl'&&!c.fe)?' (needs face-up)':(m.down&&(c.r=='fl'||c.fe))?' (flips automatically in response when its condition is met)':'')}
-  return '<div class="mc'+(m.rest?' r':'')+(m.down?' fd':'')+'" style="--tc:'+(TC[t]||'#8b90a0')+'">'+(m.down?'<div class="fdb">\u25bc FACE-DOWN</div>':'')+(vis&&IMG[norm(c.n)]?'<img alt="" src="'+IMG[norm(c.n)]+'">':'<div class="back">\u25bc</div>')+'<b>'+(vis?esc(c.n):'Face-down card')+'</b><div class="s">'+(m.down?'Face-down':'Face-up')+' \u00b7 '+(m.rest?'Rested':'Active')+'</div>'+(eff?'<div class="s">'+esc(eff)+'</div>':'')+(own&&m.down&&c.sponge?B('spg',i,m.off?'Flip: OFF':'Flip: ON',1):'')+(u?B('mana',i,'Use spell'):'')+(own&&my&&g.ph=='m'&&!m.rest&&c.r=='c'&&p.domains.some(d=>!d.rest&&d.c.dom&&d.c.dom.spsum&&(d.c.dom.spsum=='*'||(c.a||[]).includes(d.c.dom.spsum)))?B('msum',i,'Summon',1):'')+'</div>'},
+  return '<div class="mc'+(m.rest?' r':'')+(m.down?' fd':'')+'" style="--tc:'+(TC[t]||'#8b90a0')+'">'+(m.down?'<div class="fdb">\u25bc FACE-DOWN</div>':'')+(vis&&IMG[norm(c.n)]?'<img alt="" src="'+IMG[norm(c.n)]+'">':'<div class="back">\u25bc</div>')+'<b>'+(vis?esc(c.n):'Face-down card')+'</b><div class="s">'+(m.down?'Face-down':'Face-up')+' \u00b7 '+(m.rest?'Rested':'Active')+'</div>'+(eff?'<div class="s">'+esc(eff)+'</div>':'')+'<div class="mab">'+(own&&m.down&&c.sponge?B('spg',i,m.off?'Flip: OFF':'Flip: ON',1):'')+(u?B('mana',i,'Use spell'):'')+(own&&my&&g.ph=='m'&&!m.rest&&c.r=='c'&&p.domains.some(d=>!d.rest&&d.c.dom&&d.c.dom.spsum&&(d.c.dom.spsum=='*'||(c.a||[]).includes(d.c.dom.spsum)))?B('msum',i,'Summon',1):'')+'</div></div>'},
  manaZ=(q,own)=>ZN('zmn','Mana Zone','Cards Set here pay costs. A face-up card with a spell effect can be Used (it is then discarded).',
    (()=>{const gs={};q.mana.forEach((m,i)=>{const k=(own||!m.down)?m.c.t:'G';(gs[k]=gs[k]||[]).push({h:MC(m,i,own),a:(own||!m.down)?((m.c.a||[]).join(' \u00b7 ')||'No archetype'):'Hidden'})});const ks=['B','R','Y','W','G'].filter(k=>gs[k]);return ks.length?'<div class="mrow">'+ks.map(k=>'<div class="mg" style="--tc:'+(TC[k]||'#8b90a0')+'"><i>'+(k=='G'?'\u25bc':(SH[k]||'?'))+'</i>'+(()=>{const mm={};gs[k].forEach(x=>(mm[x.a]=mm[x.a]||[]).push(x.h));return Object.keys(mm).sort().map(a=>'<div class="ma"><small>'+AIC(a)+'</small>'+mm[a].join('')+'</div>').join('')})()+'</div>').join('')+'</div>':'<div class="mrow"><span class="s">Empty'+(own?'. Use Set on a hand card to put it here.':'.')+'</span></div>'})(),q.mana.length+'/10'),
  xm=q=>q.reserve.length?q.reserve.map(chip).join(''):'<span class="s">none</span>',
@@ -1352,7 +1352,9 @@ PW=cr=>{const q=pw(g,cr),k=kws(cr),m=q.st!=cr.c.st||q.wk!=cr.c.wk,uw=AT&&AT!==cr
  dc=q=>{const qi=q===p?0:1;return q.discard.length?'<details data-dv="'+qi+'"'+(g.dopen&&g.dopen[qi]?' open':'')+'><summary class="dsum" title="'+(qi?'Opponent':'Your')+' Discard pile: click to see every card">'+dpTop(q)+'</summary><div class="dgrid"><div class="dh"><b>'+(qi?'Opponent':'Your')+' Discard pile</b>'+B('dclose',qi,'Close',1)+'</div><div class="dl">'+q.discard.map((c,k)=>'<div class="dtile" style="--tc:'+(TC[c.t]||'#8b90a0')+'">'+art(c)+'<div class="s">'+esc(c.n)+'</div>'+(my&&qi==0&&c.ghost?B('ghost',k,'Ghost trigger ('+esc(c.ghost.cost||'0')+')'):'')+(my&&qi==1&&p.field.some(x=>x.c.rika&&!strip(x))?(g.dd||[]).map((d,j)=>d.c===c?B('rika',j,'Rika eats (2)',1):'').join(''):'')+'</div>').join('')+'</div></div></details>':dpTop(q)},
  dmz=q=>{const n=Math.min(4,Math.max(RULES.dom||2,q.domains.length)),e=[];for(let k=q.domains.length;k<n;k++)e.push('<div class="dm empty">Domain<br>slot</div>');return '<div class="dmr">'+q.domains.map((d,k)=>'<div class="dm'+(d.rest?' r':'')+'" style="--tc:'+(TC[d.c.t]||'#8b90a0')+'" title="'+esc(d.c.n+': '+desc(d.c))+'">'+art(d.c)+'<i class="lb">'+(d.rest?'Rested':'Domain')+'</i>'+(my&&q===p&&d.c.dskill&&(g.ph=='m'||d.c.dskill.spd>=2)?'<div class="ab">'+B('dsk',k,'Trigger ('+esc(d.c.dskill.cost)+')')+'</div>':'')+'</div>').join('')+e.join('')+'</div>'},
  info=(q,mine)=>'<div class="zrow">'+ZN('zdk','Deck','','<b class="big">'+q.deck.length+'</b>')+ZN('zhn','Hand','','<b class="big">'+q.hand.length+'</b>')+(mine?'':ZN('zdc','Discard pile','',dc(q)))+ZN('zex','Extra Mana','Spent first, any time costs are paid.',xm(q),q.reserve.length+'/3')+(mine?'':ZN('zdm','Domains','',dmz(q),q.domains.length+'/'+RULES.dom))+'</div>',
- fieldZ=(q,me,title)=>ZN('zfd',title,me?'Attack, use skills or Tribute from here.':'',lane(q,me),q.field.length+'/5');
+ fieldZ=(q,me,title)=>ZN('zfd',title,me?'Attack, use skills or Tribute from here.':'',lane(q,me),q.field.length+'/5'),
+ pile=q=>'<div class="pile2"><div class="pk deck" title="Deck: '+q.deck.length+' cards"><i>DECK</i><b>'+q.deck.length+'</b></div><div class="pk dis">'+dc(q)+'</div></div>',
+ xmB=q=>'<div class="xm" title="Extra mana reserve"><i>EXTRA</i><span>'+[0,1,2].map(k=>q.reserve[k]?chip(q.reserve[k]):'<em class="xs"></em>').join('')+'</span></div>';
  let pn='';
 
  if(g.gpend)pn='<div class="pn"><b>'+esc(g.gpend.att.c.n)+' attacks '+esc(g.gpend.def.c.n)+'. Guardian: you may choose another defender.</b><br>'+g.gpend.gs.map((c,i)=>'<div class="mur">'+B('gd',i,esc(c.c.n)+' (Guardian)')+muH(g,g.gpend.att,c)+'</div>').join('')+B('gd',-1,'Keep '+esc(g.gpend.def.c.n),1)+'</div>';else if(g.pend)pn='<div class="pn"><b>'+esc(g.pend.a.c.n)+' attacks. Choose a defender:</b><br>'+g.pend.op.map((c,i)=>'<div class="mur">'+B('df',i,esc(c.c.n))+muH(g,g.pend.a,c)+'</div>').join('')+B('df',-1,'No defender',1)+'</div>';
@@ -1370,12 +1372,12 @@ PW=cr=>{const q=pw(g,cr),k=kws(cr),m=q.st!=cr.c.st||q.wk!=cr.c.wk,uw=AT&&AT!==cr
  track=g.over?'':'<div class="phases">'+[['m','Main'],['b','Battle'],['e','End']].map(x=>'<span class="ph'+(x[0]==cur?' on':'')+'">'+x[1]+'</span>').join('\u203a')+'</div>',
  hint=g.over?'':cpuT?'Your opponent is playing their turn. You may be asked to respond.':g.disc?'End Phase: your hand is over '+RULES.hmax+' cards. Discard down to '+RULES.hmax+'.':ph=='m'?'Main Phase: Summon creatures, Set one card per turn, use skills, Tribute and Mana Zone effects.'+(RULES.sick?' Creatures summoned this turn cannot attack (marked on the card).':'')+((g.turn<2&&!RULES.t1)?' No attacks on the first turn.':' When you are ready, go to the Battle Phase.'):'Battle Phase: press Attack on an Active creature, then pick Direct attack or a Rested creature. Hunter creatures may pick any defender; otherwise your opponent chooses their defender.',
  nav=my?(ph=='m'&&(g.turn>=2||RULES.t1)?B('bp',0,'Go to Battle Phase'):'')+(ph=='m'?p.discard.map((c,i)=>c.ghost&&gOK(p,c)&&p.field.length<5?B('gh',i,'Ghost Trigger: '+esc(c.n),1):'').join(''):'')+B('end',0,'End turn',ph=='m'&&(g.turn>=2||RULES.t1)?1:0):'';
- return '<div class="ar '+(cpuT?'tc':'tm')+'">'
-  +'<div class="side"><div class="who'+(cpuT?' on':'')+'">Opponent'+(cpuT?' \u00b7 playing':'')+'</div>'+ohr(o)+info(o)+manaZ(o,0)+fieldZ(o,0,'Opponent Field')+'</div>'
-  +'<div class="mid2">'+turnB+track+'<div class="mid">'+bar('You',p.lp)+bar('Opponent',o.lp)+'</div><div class="visrow"><span>You</span>'+visor(p,1)+'<span>Opponent</span>'+visor(o,0)+'</div><p class="s" style="text-align:center;margin:4px 0">'+hint+'</p><p style="text-align:center;margin:0">'+nav+'</p>'+pn+rkP+(g.msg?'<p class="er">'+esc(g.msg)+'</p>':'')+'</div>'
-  +'<div class="side"><div class="who'+(cpuT||g.over?'':' on')+'">You'+(cpuT||g.over?'':' \u00b7 your turn')+'</div>'+fieldZ(p,1,'Your Field')+manaZ(p,1)+info(p,1)+'</div></div>'
+ return '<div class="ar mat '+(cpuT?'tc':'tm')+'">'
+  +'<div class="g-ohr">'+ohr(o)+'</div>'+'<div class="g-oxl">'+xmB(o)+'</div><div class="g-omn">'+manaZ(o,0)+'</div>'+'<div class="g-odk">'+pile(o)+'</div><div class="g-ofd">'+fieldZ(o,0,'Opponent Field')+'</div><div class="g-odm">'+dmz(o)+'</div>'
+  +'<div class="mid2 g-mid">'+turnB+track+'<div class="mid">'+bar('You',p.lp)+bar('Opponent',o.lp)+'</div><div class="visrow"><span>You</span>'+visor(p,1)+'<span>Opponent</span>'+visor(o,0)+'</div><p class="s" style="text-align:center;margin:4px 0">'+hint+'</p><p style="text-align:center;margin:0">'+nav+'</p>'+pn+rkP+(g.msg?'<p class="er">'+esc(g.msg)+'</p>':'')+'</div>'
+  +'<div class="g-mdm">'+dmz(p)+'</div><div class="g-mfd">'+fieldZ(p,1,'Your Field')+'</div><div class="g-mdk">'+pile(p)+'</div>'+'<div class="g-mxl">'+xmB(p)+'</div><div class="g-mmn">'+manaZ(p,1)+'</div></div>'
   +ZN('zhn','Your Hand','Summon creatures and play other cards. Set puts a card in your Mana Zone: face-up for most cards, face-down for Flip Spells.',
-    '<div class="hbar">'+ZN('zdc','Discard','',dc(p),p.discard.length)+'<div class="hand">'+(g.fresh&&g.fresh.length&&setTimeout(()=>{g.fresh=null},80)?'':'')+p.hand.map((c,i)=>'<div class="hc'+((g.fresh||[]).includes(c)?' dw':'')+'" style="--dl:'+Math.max(0,(g.fresh||[]).indexOf(c))*180+'ms;--tc:'+(TC[c.t]||'#8b90a0')+'">'+art(c)+'<div class="s">'+RI(c.r)+' \u00b7 cost '+ci(c.cost||'0')+'</div>'+(c.ms?'<div class="s">\u2605 Spell: Set it face-up, then Use it from the Mana Zone.</div>':'')+'<div class="ab">'+(g.disc?B('dc',i,'Discard'):my&&g.ph=='m'?(c.r!='sp'&&c.r!='fl'?B('play',i,c.r=='c'?'Summon':'Play'):'')+(c.sym?B('equip',i,'Equip',1):'')+(c.alt?B('alt',i,c.alt.opp?'Free':'Sac',1):'')+B('setu',i,'Set',1)+B('setd',i,'Set \u25bc',1):'')+'</div></div>').join('')+'</div>'+ZN('zdm','Domains','',dmz(p),p.domains.length+'/'+RULES.dom)+'</div>',p.hand.length+'/'+RULES.hmax)
+    '<div class="hbar"><div class="hand">'+(g.fresh&&g.fresh.length&&setTimeout(()=>{g.fresh=null},80)?'':'')+p.hand.map((c,i)=>'<div class="hc'+((g.fresh||[]).includes(c)?' dw':'')+'" style="--dl:'+Math.max(0,(g.fresh||[]).indexOf(c))*180+'ms;--tc:'+(TC[c.t]||'#8b90a0')+'">'+art(c)+'<div class="s">'+RI(c.r)+' \u00b7 cost '+ci(c.cost||'0')+'</div>'+(c.ms?'<div class="s">\u2605 Spell: Set it face-up, then Use it from the Mana Zone.</div>':'')+'<div class="ab">'+(g.disc?B('dc',i,'Discard'):my&&g.ph=='m'?(c.r!='sp'&&c.r!='fl'?B('play',i,c.r=='c'?'Summon':'Play'):'')+(c.sym?B('equip',i,'Equip',1):'')+(c.alt?B('alt',i,c.alt.opp?'Free':'Sac',1):'')+B('setu',i,'Set',1)+B('setd',i,'Set \u25bc',1):'')+'</div></div>').join('')+'</div>'+'</div>',p.hand.length+'/'+RULES.hmax)
   +'<details><summary>Log</summary><div class="pl" style="padding:8px;white-space:pre-wrap;font:12px ui-monospace,Menlo,Consolas,monospace">'+esc(g.log.slice(-40).join('\n'))+'</div></details>'}
 function mpArena(g,s){g.bz=!!(g.pay||g.tq||g.sq||g.tsel||g.resp||g.pend||g.gpend||g.wcq||g.act);const L0=g.log;g.log=L0.map(l=>s===0?l.replace(/\bCPU\b/g,'Opponent'):l.replace(/\bYOU\b/g,'@@').replace(/\bCPU\b/g,'You').replace(/@@/g,'Opponent'));const sv={},keep={pay:g.pseat===s,tq:g.pseat===s,sq:g.pseat===s,tsel:g.pseat===s,resp:!!(g.resp&&g.resp.seat===s),pend:!!(g.pend&&g.pend.seat===s),gpend:!!(g.gpend&&g.gpend.seat===s),disc:g.cur===s};
  for(const k in keep)if(!keep[k]){sv[k]=g[k];g[k]=null}
@@ -1521,7 +1523,7 @@ PW=cr=>{const q=pw(g,cr),k=kws(cr),m=q.st!=cr.c.st||q.wk!=cr.c.wk,uw=AT&&AT!==cr
    return '<div class="slot">'+(cr?FC(cr,btns):'<span class="s">empty</span>')+'</div>'}).join('')+'</div>',
  MC=(m,i,own)=>{const c=m.c,vis=own||!m.down,t=m.down?'G':c.t,u=own&&my&&us(m)&&(g.ph=='m'||((c.fe&&m.down)?(c.fe.spd||2)>=2:c.ms?c.ms.spd>=2:spdOf(c)>=2));let eff='';
   if(vis){const E=c.ms?c.ms:(c.fe&&m.down)?c.fe:(c.r=='sp'||c.r=='fl')?c:null;if(E&&E.ops)eff=(c.r=='fl'?'Flip Spell: ':(c.fe&&m.down)?'Flip Spell: ':'Spell: ')+E.ops.map(od).join(', ')+(us(m)?'':m.rest?' (rested)':(m.down&&c.r!='fl'&&!c.fe)?' (needs face-up)':(m.down&&(c.r=='fl'||c.fe))?' (flips automatically in response when its condition is met)':'')}
-  return '<div class="mc'+(m.rest?' r':'')+(m.down?' fd':'')+'" style="--tc:'+(TC[t]||'#8b90a0')+'">'+(m.down?'<div class="fdb">\u25bc FACE-DOWN</div>':'')+(vis&&IMG[norm(c.n)]?'<img alt="" src="'+IMG[norm(c.n)]+'">':'<div class="back">\u25bc</div>')+'<b>'+(vis?esc(c.n):'Face-down card')+'</b><div class="s">'+(m.down?'Face-down':'Face-up')+' \u00b7 '+(m.rest?'Rested':'Active')+'</div>'+(eff?'<div class="s">'+esc(eff)+'</div>':'')+(own&&m.down&&c.sponge?B('spg',i,m.off?'Flip: OFF':'Flip: ON',1):'')+(u?B('mana',i,'Use spell'):'')+(own&&my&&g.ph=='m'&&!m.rest&&c.r=='c'&&p.domains.some(d=>!d.rest&&d.c.dom&&d.c.dom.spsum&&(d.c.dom.spsum=='*'||(c.a||[]).includes(d.c.dom.spsum)))?B('msum',i,'Summon',1):'')+'</div>'},
+  return '<div class="mc'+(m.rest?' r':'')+(m.down?' fd':'')+'" style="--tc:'+(TC[t]||'#8b90a0')+'">'+(m.down?'<div class="fdb">\u25bc FACE-DOWN</div>':'')+(vis&&IMG[norm(c.n)]?'<img alt="" src="'+IMG[norm(c.n)]+'">':'<div class="back">\u25bc</div>')+'<b>'+(vis?esc(c.n):'Face-down card')+'</b><div class="s">'+(m.down?'Face-down':'Face-up')+' \u00b7 '+(m.rest?'Rested':'Active')+'</div>'+(eff?'<div class="s">'+esc(eff)+'</div>':'')+'<div class="mab">'+(own&&m.down&&c.sponge?B('spg',i,m.off?'Flip: OFF':'Flip: ON',1):'')+(u?B('mana',i,'Use spell'):'')+(own&&my&&g.ph=='m'&&!m.rest&&c.r=='c'&&p.domains.some(d=>!d.rest&&d.c.dom&&d.c.dom.spsum&&(d.c.dom.spsum=='*'||(c.a||[]).includes(d.c.dom.spsum)))?B('msum',i,'Summon',1):'')+'</div></div>'},
  manaZ=(q,own)=>ZN('zmn','Mana Zone','Cards Set here pay costs. A face-up card with a spell effect can be Used (it is then discarded).',
    (()=>{const gs={};q.mana.forEach((m,i)=>{const k=(own||!m.down)?m.c.t:'G';(gs[k]=gs[k]||[]).push({h:MC(m,i,own),a:(own||!m.down)?((m.c.a||[]).join(' \u00b7 ')||'No archetype'):'Hidden'})});const ks=['B','R','Y','W','G'].filter(k=>gs[k]);return ks.length?'<div class="mrow">'+ks.map(k=>'<div class="mg" style="--tc:'+(TC[k]||'#8b90a0')+'"><i>'+(k=='G'?'\u25bc':(SH[k]||'?'))+'</i>'+(()=>{const mm={};gs[k].forEach(x=>(mm[x.a]=mm[x.a]||[]).push(x.h));return Object.keys(mm).sort().map(a=>'<div class="ma"><small>'+AIC(a)+'</small>'+mm[a].join('')+'</div>').join('')})()+'</div>').join('')+'</div>':'<div class="mrow"><span class="s">Empty'+(own?'. Use Set on a hand card to put it here.':'.')+'</span></div>'})(),q.mana.length+'/10'),
  xm=q=>q.reserve.length?q.reserve.map(chip).join(''):'<span class="s">none</span>',
@@ -1529,7 +1531,9 @@ PW=cr=>{const q=pw(g,cr),k=kws(cr),m=q.st!=cr.c.st||q.wk!=cr.c.wk,uw=AT&&AT!==cr
  dc=q=>{const qi=q===p?0:1;return q.discard.length?'<details data-dv="'+qi+'"'+(g.dopen&&g.dopen[qi]?' open':'')+'><summary class="dsum" title="'+(qi?'CPU':'Your')+' Discard pile: click to see every card">'+dpTop(q)+'</summary><div class="dgrid"><div class="dh"><b>'+(qi?'CPU':'Your')+' Discard pile</b>'+B('dclose',qi,'Close',1)+'</div><div class="dl">'+q.discard.map((c,k)=>'<div class="dtile" style="--tc:'+(TC[c.t]||'#8b90a0')+'">'+art(c)+'<div class="s">'+esc(c.n)+'</div>'+(my&&qi==0&&c.ghost?B('ghost',k,'Ghost trigger ('+esc(c.ghost.cost||'0')+')'):'')+(my&&qi==1&&p.field.some(x=>x.c.rika&&!strip(x))?(g.dd||[]).map((d,j)=>d.c===c?B('rika',j,'Rika eats (2)',1):'').join(''):'')+'</div>').join('')+'</div></div></details>':dpTop(q)},
  dmz=q=>{const n=Math.min(4,Math.max(RULES.dom||2,q.domains.length)),e=[];for(let k=q.domains.length;k<n;k++)e.push('<div class="dm empty">Domain<br>slot</div>');return '<div class="dmr">'+q.domains.map((d,k)=>'<div class="dm'+(d.rest?' r':'')+'" style="--tc:'+(TC[d.c.t]||'#8b90a0')+'" title="'+esc(d.c.n+': '+desc(d.c))+'">'+art(d.c)+'<i class="lb">'+(d.rest?'Rested':'Domain')+'</i>'+(my&&q===p&&d.c.dskill&&(g.ph=='m'||d.c.dskill.spd>=2)?'<div class="ab">'+B('dsk',k,'Trigger ('+esc(d.c.dskill.cost)+')')+'</div>':'')+'</div>').join('')+e.join('')+'</div>'},
  info=(q,mine)=>'<div class="zrow">'+ZN('zdk','Deck','','<b class="big">'+q.deck.length+'</b>')+ZN('zhn','Hand','','<b class="big">'+q.hand.length+'</b>')+(mine?'':ZN('zdc','Discard pile','',dc(q)))+ZN('zex','Extra Mana','Spent first, any time costs are paid.',xm(q),q.reserve.length+'/3')+(mine?'':ZN('zdm','Domains','',dmz(q),q.domains.length+'/'+RULES.dom))+'</div>',
- fieldZ=(q,me,title)=>ZN('zfd',title,me?'Attack, use skills or Tribute from here.':'',lane(q,me),q.field.length+'/5');
+ fieldZ=(q,me,title)=>ZN('zfd',title,me?'Attack, use skills or Tribute from here.':'',lane(q,me),q.field.length+'/5'),
+ pile=q=>'<div class="pile2"><div class="pk deck" title="Deck: '+q.deck.length+' cards"><i>DECK</i><b>'+q.deck.length+'</b></div><div class="pk dis">'+dc(q)+'</div></div>',
+ xmB=q=>'<div class="xm" title="Extra mana reserve"><i>EXTRA</i><span>'+[0,1,2].map(k=>q.reserve[k]?chip(q.reserve[k]):'<em class="xs"></em>').join('')+'</span></div>';
  let pn='';
 
  if(g.gpend)pn='<div class="pn"><b>'+esc(g.gpend.att.c.n)+' attacks '+esc(g.gpend.def.c.n)+'. Guardian: you may choose another defender.</b><br>'+g.gpend.gs.map((c,i)=>'<div class="mur">'+B('gd',i,esc(c.c.n)+' (Guardian)')+muH(g,g.gpend.att,c)+'</div>').join('')+B('gd',-1,'Keep '+esc(g.gpend.def.c.n),1)+'</div>';else if(g.pend)pn='<div class="pn"><b>'+esc(g.pend.a.c.n)+' attacks. Choose a defender:</b><br>'+g.pend.op.map((c,i)=>'<div class="mur">'+B('df',i,esc(c.c.n))+muH(g,g.pend.a,c)+'</div>').join('')+B('df',-1,'No defender',1)+'</div>';
@@ -1547,34 +1551,44 @@ PW=cr=>{const q=pw(g,cr),k=kws(cr),m=q.st!=cr.c.st||q.wk!=cr.c.wk,uw=AT&&AT!==cr
  track=g.over?'':'<div class="phases">'+[['m','Main'],['b','Battle'],['e','End']].map(x=>'<span class="ph'+(x[0]==cur?' on':'')+'">'+x[1]+'</span>').join('\u203a')+'</div>',
  hint=g.over?'':cpuT?'The CPU is playing its turn. You may be asked to respond.':g.disc?'End Phase: your hand is over '+RULES.hmax+' cards. Discard down to '+RULES.hmax+'.':ph=='m'?'Main Phase: Summon creatures, Set one card per turn, use skills, Tribute and Mana Zone effects.'+(RULES.sick?' Creatures summoned this turn cannot attack (marked on the card).':'')+((g.turn<2&&!RULES.t1)?' No attacks on the first turn.':' When you are ready, go to the Battle Phase.'):'Battle Phase: press Attack on an Active creature, then pick Direct attack or a Rested creature. Hunter creatures may pick any defender; otherwise the CPU chooses its own defender.',
  nav=my?(ph=='m'&&(g.turn>=2||RULES.t1)?B('bp',0,'Go to Battle Phase'):'')+(ph=='m'?p.discard.map((c,i)=>c.ghost&&gOK(p,c)&&p.field.length<5?B('gh',i,'Ghost Trigger: '+esc(c.n),1):'').join(''):'')+B('end',0,'End turn',ph=='m'&&(g.turn>=2||RULES.t1)?1:0):'';
- box.innerHTML='<div class="ar '+(cpuT?'tc':'tm')+'">'
-  +'<div class="side"><div class="who'+(cpuT?' on':'')+'">CPU'+(cpuT?' \u00b7 playing':'')+'</div>'+ohr(o)+info(o)+manaZ(o,0)+fieldZ(o,0,'CPU Field')+'</div>'
-  +'<div class="mid2">'+turnB+track+'<div class="mid">'+bar('You',p.lp)+bar('CPU',o.lp)+'</div><div class="visrow"><span>You</span>'+visor(p,1)+'<span>CPU</span>'+visor(o,0)+'</div><p class="s" style="text-align:center;margin:4px 0">'+hint+'</p><p style="text-align:center;margin:0">'+nav+'</p>'+pn+rkP+(g.msg?'<p class="er">'+esc(g.msg)+'</p>':'')+'</div>'
-  +'<div class="side"><div class="who'+(cpuT||g.over?'':' on')+'">You'+(cpuT||g.over?'':' \u00b7 your turn')+'</div>'+fieldZ(p,1,'Your Field')+manaZ(p,1)+info(p,1)+'</div></div>'
+ box.innerHTML='<div class="ar mat '+(cpuT?'tc':'tm')+'">'
+  +'<div class="g-ohr">'+ohr(o)+'</div>'+'<div class="g-oxl">'+xmB(o)+'</div><div class="g-omn">'+manaZ(o,0)+'</div>'+'<div class="g-odk">'+pile(o)+'</div><div class="g-ofd">'+fieldZ(o,0,'CPU Field')+'</div><div class="g-odm">'+dmz(o)+'</div>'
+  +'<div class="mid2 g-mid">'+turnB+track+'<div class="mid">'+bar('You',p.lp)+bar('CPU',o.lp)+'</div><div class="visrow"><span>You</span>'+visor(p,1)+'<span>CPU</span>'+visor(o,0)+'</div><p class="s" style="text-align:center;margin:4px 0">'+hint+'</p><p style="text-align:center;margin:0">'+nav+'</p>'+pn+rkP+(g.msg?'<p class="er">'+esc(g.msg)+'</p>':'')+'</div>'
+  +'<div class="g-mdm">'+dmz(p)+'</div><div class="g-mfd">'+fieldZ(p,1,'Your Field')+'</div><div class="g-mdk">'+pile(p)+'</div>'+'<div class="g-mxl">'+xmB(p)+'</div><div class="g-mmn">'+manaZ(p,1)+'</div></div>'
   +ZN('zhn','Your Hand','Summon creatures and play other cards. Set puts a card in your Mana Zone: face-up for most cards, face-down for Flip Spells.',
-    '<div class="hbar">'+ZN('zdc','Discard','',dc(p),p.discard.length)+'<div class="hand">'+(g.fresh&&g.fresh.length&&setTimeout(()=>{g.fresh=null},80)?'':'')+p.hand.map((c,i)=>'<div class="hc'+((g.fresh||[]).includes(c)?' dw':'')+'" style="--dl:'+Math.max(0,(g.fresh||[]).indexOf(c))*180+'ms;--tc:'+(TC[c.t]||'#8b90a0')+'">'+art(c)+'<div class="s">'+RI(c.r)+' \u00b7 cost '+ci(c.cost||'0')+'</div>'+(c.ms?'<div class="s">\u2605 Spell: Set it face-up, then Use it from the Mana Zone.</div>':'')+'<div class="ab">'+(g.disc?B('dc',i,'Discard'):my&&g.ph=='m'?(c.r!='sp'&&c.r!='fl'?B('play',i,c.r=='c'?'Summon':'Play'):'')+(c.sym?B('equip',i,'Equip',1):'')+(c.alt?B('alt',i,c.alt.opp?'Free':'Sac',1):'')+B('setu',i,'Set',1)+B('setd',i,'Set \u25bc',1):'')+'</div></div>').join('')+'</div>'+ZN('zdm','Domains','',dmz(p),p.domains.length+'/'+RULES.dom)+'</div>',p.hand.length+'/'+RULES.hmax)
+    '<div class="hbar"><div class="hand">'+(g.fresh&&g.fresh.length&&setTimeout(()=>{g.fresh=null},80)?'':'')+p.hand.map((c,i)=>'<div class="hc'+((g.fresh||[]).includes(c)?' dw':'')+'" style="--dl:'+Math.max(0,(g.fresh||[]).indexOf(c))*180+'ms;--tc:'+(TC[c.t]||'#8b90a0')+'">'+art(c)+'<div class="s">'+RI(c.r)+' \u00b7 cost '+ci(c.cost||'0')+'</div>'+(c.ms?'<div class="s">\u2605 Spell: Set it face-up, then Use it from the Mana Zone.</div>':'')+'<div class="ab">'+(g.disc?B('dc',i,'Discard'):my&&g.ph=='m'?(c.r!='sp'&&c.r!='fl'?B('play',i,c.r=='c'?'Summon':'Play'):'')+(c.sym?B('equip',i,'Equip',1):'')+(c.alt?B('alt',i,c.alt.opp?'Free':'Sac',1):'')+B('setu',i,'Set',1)+B('setd',i,'Set \u25bc',1):'')+'</div></div>').join('')+'</div>'+'</div>',p.hand.length+'/'+RULES.hmax)
   +'<details><summary>Log</summary><div class="pl" style="padding:8px;white-space:pre-wrap;font:12px ui-monospace,Menlo,Consolas,monospace">'+esc(g.log.slice(-40).join('\n'))+'</div></details>'}
 const TABS=['simulate','vs','friends','stats','gallery','decks','cards'];
 (function(){const f=id=>document.getElementById(id);let rm=null,host=0,me={ok:0,d:''},go=null,dk={};
 const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));const msg=t=>{f('fM').textContent=t};
-function fill(){const v=f('fD').value;f('fD').innerHTML='<option value="">Random legal deck</option>'+DECKS.map(d=>'<option value="'+d.id+'">'+E(d.name)+'</option>').join('');f('fD').value=v}
-function pub(){const d=DECKS.find(x=>x.id==f('fD').value);me.d=d?d.name:'Random legal deck';if(rm)rm.presence({ok:me.ok,d:me.d,h:host}).catch(()=>{})}
+let bor=null;
+function fill(){const v=f('fD').value;f('fD').innerHTML='<option value="">Random legal deck</option>'+DECKS.map(d=>'<option value="'+d.id+'">'+E(d.name)+'</option>').join('')+(bor?'<option value="borrow">Friend\u2019s shared deck: '+E(bor.n)+'</option>':'');f('fD').value=v;if(f('fD').value!==v)f('fD').value='';blShow()}
+function blShow(){const e=f('fBL');if(!e)return;if(f('fD').value==='borrow'&&bor){const m={};bor.t.split('\n').forEach(l=>{l=l.trim();if(l)m[l]=1});e.hidden=false;e.innerHTML='<b>'+E(bor.n)+'</b> (borrowed, only for this room):<br>'+bor.t.split('\n').filter(Boolean).map(E).join(', ')}else e.hidden=true}
+function myDeck(){const v=f('fD').value;if(v==='borrow')return bor?bor.t:'';const d=DECKS.find(x=>x.id==v);return d?txt(d.id):''}
+function shOk(){const v=f('fD').value;return !!v&&v!=='borrow'&&DECKS.some(x=>x.id==v)}
+function shEmit(){if(!rm)return;const on=f('fSh').checked&&shOk(),d=DECKS.find(x=>x.id==f('fD').value);rm.emit('share',{t:on?txt(d.id):'',n:on?d.name:''}).catch(()=>{})}
+function shSync(){if(f('fSh').checked&&!shOk()){f('fSh').checked=false;msg('Sharing stopped: pick one of your own decks to share it.')}shEmit()}
+function shRe(){if(f('fSh').checked)shEmit()}
+f('fSh').onchange=()=>{if(f('fSh').checked&&!shOk()){f('fSh').checked=false;msg('Pick one of your own decks in the Deck menu first, then switch sharing on.');return}shEmit();if(f('fSh').checked)msg('Sharing "'+(DECKS.find(x=>x.id==f('fD').value)||{}).name+'" with your friend until you leave this room.')}
+function pub(){const d=DECKS.find(x=>x.id==f('fD').value);me.d=f('fD').value==='borrow'&&bor?'Borrowed: '+bor.n:d?d.name:'Random legal deck';if(rm)rm.presence({ok:me.ok,d:me.d,h:host}).catch(()=>{})}
 function lobbyDraw(){if(!rm)return;const ps=rm.peers().filter(p=>p.kind=='viewer');f('fP').innerHTML='<table>'+ps.map(p=>'<tr><td>'+(p.isMe?'You':'Friend')+(p.presence.h?' (host)':'')+'</td><td>'+E(p.presence.d||'no deck yet')+'</td><td>'+(p.presence.ok?'Ready':'Not ready')+'</td></tr>').join('')+'</table>';f('fS').disabled=!(host&&ps.length==2&&ps.every(p=>p.presence.ok));f('fR').disabled=false}
-async function enter(code,h){fill();try{const r=typeof claude!='undefined'&&await claude.use('room');if(!r){msg('Sign in with Google on the TriLock home page first, then come back to play with a friend.');return}
- rm=await r.join('lh-'+code.toLowerCase());host=h;me.ok=0;go=null;rm.onPeers(c=>{lobbyDraw();if(go&&c.left&&c.left.some(p=>!p.isMe))msg('Your friend disconnected. If they rejoin with the room code, the match continues while the host stays.');else if(go&&c.joined&&c.joined.some(p=>!p.isMe))msg('Your friend is connected.')});rm.on('deck',m=>{dk[m.peer]=m.data&&m.data.t});
+async function enter(code,h){bor=null;f('fSh').checked=false;fill();try{const r=typeof claude!='undefined'&&await claude.use('room');if(!r){msg('Sign in with Google on the TriLock home page first, then come back to play with a friend.');return}
+ rm=await r.join('lh-'+code.toLowerCase());host=h;me.ok=0;go=null;rm.onPeers(c=>{lobbyDraw();if(c.joined&&c.joined.length)shRe();if(c.left&&c.left.some(p=>!p.isMe)&&bor){const was=f('fD').value==='borrow';bor=null;fill();if(was){me.ok=0;f('fR').textContent='Ready';msg('Your friend left, so the shared deck is no longer available.');pub()}}if(go&&c.left&&c.left.some(p=>!p.isMe)){msg('Your friend left. The match ends in 15 seconds if they do not come back.');clearTimeout(lvT);lvT=setTimeout(oppGone,15000)}else if(go&&c.joined&&c.joined.some(p=>!p.isMe)){clearTimeout(lvT);msg('Your friend is connected.')}});rm.on('deck',m=>{dk[m.peer]=m.data&&m.data.t});rm.on('share',m=>{if(rm.peers().some(p=>p.isMe&&p.peer===m.peer))return;const was=f('fD').value==='borrow';if(m.data&&m.data.t){bor={t:String(m.data.t),n:String(m.data.n||'Shared deck').slice(0,30)};fill();msg('Your friend shared a deck: "'+bor.n+'". Pick it in the Deck menu to use it in this room.')}else{bor=null;fill();if(was){me.ok=0;f('fR').textContent='Ready';pub();msg('Your friend stopped sharing their deck.')}}});
  rm.on('go',m=>{if(go&&go.seed==m.data.seed)return;go=m.data;msg('Match started: '+(go.first==(host?0:1)?'you go':'your friend goes')+' first.');mpBegin()});await mpWire(code,h);
  pub();lobbyDraw();if(!h)setTimeout(()=>{if(rm)rm.emit('act',{s:1,a:'sync',i:0}).catch(()=>{})},600);msg('Room '+code.toUpperCase()+(h?': share this code with your friend.':': joined.'))}catch(e){msg('Could not join the room: '+(e&&e.message||e))}}
 f('fC').onclick=()=>{const c=f('fJ').value.trim();enter(/^[a-z0-9]{3,6}$/i.test(c)?c:Array.from({length:5},()=>'abcdefghjkmnpqrstuvwxyz23456789'[Math.random()*31|0]).join(''),1)};
 f('fG').onclick=()=>{const c=f('fJ').value.trim();if(/^[a-z0-9]{3,6}$/i.test(c))enter(c,0);else msg('Enter the room code your friend shared.')};
-f('fD').onchange=pub;f('fR').onclick=()=>{me.ok=me.ok?0:1;f('fR').textContent=me.ok?'Not ready':'Ready';if(me.ok&&rm){const d=DECKS.find(x=>x.id==f('fD').value);rm.emit('deck',{t:d?txt(d.id):''}).catch(()=>{})}pub()};
+f('fD').onchange=()=>{shSync();blShow();pub()};f('fR').onclick=()=>{me.ok=me.ok?0:1;f('fR').textContent=me.ok?'Not ready':'Ready';if(me.ok&&rm){rm.emit('deck',{t:myDeck()}).catch(()=>{})}pub()};
 f('fS').onclick=()=>{if(rm)rm.emit('go',{seed:Math.random().toString(36).slice(2,8),first:Math.random()<.5?0:1}).catch(e=>msg('Could not start: '+(e&&e.message||e)))};
+let lvT=null;function oppGone(){if(!go)return;if(rm&&rm.peers().some(p=>!p.isMe&&p.kind=='viewer'))return;msg('Your friend left, so you win.');if(host){if(MG&&!MG.over){MG.over={w:0,why:'opponent left'};mpPush()}}else if(!document.querySelector('#fV .pn b')){mpShow('<div class="pn"><b>You win! (your opponent left)</b></div>')}}
+window.__giveMp=()=>{if(host){if(MG&&!MG.over){MG.over={w:1,why:'you gave up'};mpPush()}}else mpSend('giveup',0)};window.__mpLeave=()=>{away=1;document.body.classList.remove('play','fr')};
 let MG=null,MS=-1,vdoc=null,adoc=null,RC='',lastA=0,lastV=0,VC=0,AC=0,busy=0,away=0,curSd='',vsub=null,asub=null,wv=null,wa=null,wvB=0,waB=0;
 const AM={play:'pl',setu:'su',setd:'sd',atk:'at',tgt:'tg',end:'en',bskill:'bs',skill:'sk',trib:'tr',dsk:'dk',dskt:'dt',equip:'eq',msum:'ms',mana:'mu',ghost:'gh'};
 function mpNew(t0,t1,first){RULES=RL();const mk=t=>{const d=t?parseDeck(t):null;return d?d.slice():randDeck()};
  const g={p:[t0,t1].map(t=>({lp:RULES.lp,deck:shuf(mk(t)),hand:[],mana:[],reserve:[],field:[],domains:[],discard:[]})),turn:1,cur:first,dead:[0,0],ai:[+$('aA').value||1,+$('aB').value||1],pers:[],log:[],over:null,pl:[{},{}],st:[{},{}],hum:first,mp:1,msg:'',t0,t1,f0:first};
  g.p.forEach((p,i)=>{p.orig=p.deck.slice();draw(g,i,RULES.hand)});mpTurn(g);return g}
 function mpTurn(g){g.hum=g.cur;g.resp=g.pend=g.gpend=g.wcq=null;g.act=null;g.pay=g.tq=g.sq=g.tsel=null;g.set=0;g.setx=1;g.sel=null;g.disc=0;g.ph='m';lg(g,'=== Turn '+g.turn+': Player '+(g.cur+1)+' ===');startTurn(g)}
-function mpAct(s,a,i){a=AM[a]||a;const g=MG;if(!g||g.over)return;const bz=g.pay||g.tq||g.sq||g.tsel;const idle=!bz&&!g.pend&&!g.gpend&&!g.resp&&!g.wcq&&!g.act;if(s!==(bz?g.pseat:g.pend?g.pend.seat:g.gpend?g.gpend.seat:g.wcq?g.wcq.seat:g.resp?g.resp.seat:g.cur)&&!(idle&&(a=='rika'||a=='rkskip')))return;PS=s;g.pseat=s;const p=g.p[s],o=g.p[1-s],c=p.hand[i],cr=p.field[i],gp=(parts,skip,fn)=>vsPayThen(g,parts,skip,fn),pw2=(cc,m,eq)=>mpGo(playW(g,cc,m,eq));g.msg='';
+function mpAct(s,a,i){a=AM[a]||a;const g=MG;if(!g||g.over)return;if(a=='giveup'){g.over={w:1-s,why:'gave up'};return}const bz=g.pay||g.tq||g.sq||g.tsel;const idle=!bz&&!g.pend&&!g.gpend&&!g.resp&&!g.wcq&&!g.act;if(s!==(bz?g.pseat:g.pend?g.pend.seat:g.gpend?g.gpend.seat:g.wcq?g.wcq.seat:g.resp?g.resp.seat:g.cur)&&!(idle&&(a=='rika'||a=='rkskip')))return;PS=s;g.pseat=s;const p=g.p[s],o=g.p[1-s],c=p.hand[i],cr=p.field[i],gp=(parts,skip,fn)=>vsPayThen(g,parts,skip,fn),pw2=(cc,m,eq)=>mpGo(playW(g,cc,m,eq));g.msg='';
  try{if(g.pay){const P=g.pay;if(a=='pm')P.sm.has(i)?P.sm.delete(i):P.sm.add(i);else if(a=='px')P.sx.has(i)?P.sx.delete(i):P.sx.add(i);else if(a=='pa'){const pl=plan(p,P.parts,P.skip);if(!pl)g.msg='You cannot pay this cost.';else{g.pay=null;P.fn(pl)}}else if(a=='po'){const pl=vsPayOk(g);if(!pl)g.msg='That selection does not pay the cost exactly.';else{g.pay=null;P.fn(pl)}}else if(a=='pc')g.pay=null}
  else if(g.tq){const Q=g.tq;if(a=='qt'){const t=Q.st[Q.i];Q.out[t.k][t.f]=t.l[i];if(++Q.i>=Q.st.length){g.tq=null;Q.fn(Q.out)}}else if(a=='qc')g.tq=null}
  else if(g.sq){const Q=g.sq;if(a=='sq')Q.s.has(i)?Q.s.delete(i):Q.s.add(i);else if(a=='sc')g.sq=null;else if(a=='so'){const S=[...Q.s].map(k=>Q.l[k]);if(p.field.length-S.length>=5)g.msg='Your Field would still be full. Sacrifice at least '+(p.field.length-4)+'.';else{g.sq=null;const k=Q.c;vsTargets(g,k.on,ops=>gp(reduced(g,s,k,S.length),null,pay=>{g.fp=pay;g.fo=ops;g.fs=S;pw2(k,'Cannot play '+k.n+'.')}))}}}
@@ -1650,7 +1664,7 @@ async function mpWire(code,h){RC=code.toLowerCase();try{vsub&&vsub();asub&&asub(
  if(h){vdoc.delete().catch(()=>{});adoc.delete().catch(()=>{});asub=adoc.onSnapshot(s=>{if(s.exists)mpIn(s.data())},er);rm.on('a',()=>adoc.get().then(s=>{if(s.exists)mpIn(s.data())}).catch(()=>{}))}
  else{vsub=vdoc.onSnapshot(s=>{if(s.exists)mpApply(s.data())},er);rm.on('v',()=>vdoc.get().then(s=>{if(s.exists)mpApply(s.data())}).catch(()=>{}))}}
 function mpBegin(){MS=host?0:1;f('fV').hidden=false;lastA=0;if(!host){mpShow('<p class="s">Waiting for the host\u2019s first update\u2026</p>');return}
- const q=rm.peers().find(p=>!p.isMe&&p.kind=='viewer'),d=DECKS.find(x=>x.id==f('fD').value);MG=mpNew(d?txt(d.id):'',(q&&dk[q.peer])||'',go.first);mpPush();rm.onPeers(c=>{if(MG&&c.joined.length){setTimeout(mpPush,400);setTimeout(mpPush,1600)}})}
+ const q=rm.peers().find(p=>!p.isMe&&p.kind=='viewer');MG=mpNew(myDeck(),(q&&dk[q.peer])||'',go.first);mpPush();rm.onPeers(c=>{if(MG&&c.joined.length){setTimeout(mpPush,400);setTimeout(mpPush,1600)}})}
 function mpRematch(){const o=MG;if(!o||!o.over)return;MG=mpNew(o.t0,o.t1,1-o.f0);mpPush()}
 f('fV').addEventListener('click',e=>{const b=e.target.closest('button[data-v],button[data-m]');if(!b||!rm)return;const a=b.dataset.v||b.dataset.m,i=+b.dataset.i;if(a=='dclose'){const d=b.closest('details');if(d)d.open=false;return}if(host){if(a=='rm')mpRematch();else{mpAct(0,a,i);mpPush()}}else if(!busy)mpSend(a,i)});
 f('fX').onclick=()=>{away=1;document.body.classList.remove('play','fr')};f('fB').onclick=()=>{away=0;document.body.classList.add('play','fr')};
@@ -2291,6 +2305,12 @@ function skin(){if(DEV)return;var $=function(i){return document.getElementById(i
  hide($('scn'));hide($('vAg')&&$('vAg').closest('label'));hide($('vB')&&$('vB').closest('label'));hide($('vsA')&&$('vsA').closest('label'));
  var vp=$('vP');if(vp){var L={custom:'Balanced',aggressor:'Aggressive',defender:'Defensive',opportunist:'Opportunist',chaotic:'Chaotic'};Array.prototype.forEach.call(vp.options,function(o){if(L[o.value])o.textContent=L[o.value]});var lb=vp.closest('label');if(lb&&lb.firstChild)lb.firstChild.textContent='CPU style '}
  var go=$('vsN');if(go)go.textContent='Start game';hide($('vsR'));
+ var vm=$('vsM');if(vm){vm.onclick=function(){var fr=document.body.classList.contains('fr');
+   var over=fr?!!document.querySelector('#fV .pn b'):(function(){try{return !!(G&&G.over)}catch(e){return false}})();
+   if(!over){if(!confirm('Give up this game? It counts as a loss.'))return;
+     if(fr){if(window.__giveMp)window.__giveMp()}else{try{if(G&&!G.over){G.over={w:1,why:'you gave up'};vsRender()}}catch(e){}}return}
+   if(fr){if(window.__mpLeave)window.__mpLeave()}else document.body.classList.remove('play')};
+   setInterval(function(){var fr=document.body.classList.contains('fr'),over=fr?!!document.querySelector('#fV .pn b'):(function(){try{return !!(G&&G.over)}catch(e){return false}})();vm.textContent=over?'Leave':'Give up'},500)}
  var pb=$('pB');if(pb){pb.dataset.v='';pb.value=''}}catch(e){}}
 skin();
 
@@ -2339,4 +2359,153 @@ function boot(){
     setInterval(poll,800)}).catch(function(){})}
 if(document.readyState==='complete')boot();else window.addEventListener('load',boot)})();
 </script>
+<style id="cardfix">
+/* MTG-style hand: big cards fanned along the bottom, raised when tapped */
+body.play{--hh:min(30dvh,270px)}
+html body.play .hand{position:fixed!important;left:80px!important;right:112px!important;bottom:0!important;height:var(--hh)!important;display:flex!important;justify-content:center!important;align-items:flex-end!important;overflow:visible!important;padding:0!important;gap:0!important;pointer-events:none;z-index:35;background:none!important;border:0!important}
+html body.play .hand .hc,html body.play .hand .hc.dw{display:block!important;position:relative;width:calc(var(--hh)*.726)!important;min-width:0!important;max-width:none!important;height:var(--hh)!important;flex:0 0 auto!important;padding:0!important;margin:0 0 0 calc(var(--ov,10px)*-1)!important;border:2px solid var(--tc)!important;border-radius:10px;pointer-events:auto;cursor:pointer;animation:none!important;transform-origin:50% 140%;transform:translateY(calc(40% + var(--dy,0px))) rotate(var(--rot,0deg));transition:transform .18s,box-shadow .18s;box-shadow:0 -2px 12px #000a;background:#0b1230}
+html body.play .hand .hc:first-child{margin-left:0!important}
+html body.play .hand .hc img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:8px}
+html body.play .hand .hc .s{display:none!important}
+html body.play .hand .hc .ab{display:none!important}
+@media (hover:hover){html body.play .hand .hc:hover{transform:translateY(-6%) rotate(0deg) scale(1.1);z-index:70;box-shadow:0 0 22px 4px #ffd23fcc}}
+html body.play .hand .hc.open{transform:translateY(-8%) rotate(0deg) scale(1.1);z-index:80;box-shadow:0 0 24px 5px #ffd23f}
+html body.play .hand .hc.open .ab{display:flex!important;position:absolute!important;left:50%!important;bottom:auto!important;top:-34px!important;right:auto!important;width:max-content!important;transform:translateX(-50%)!important;flex-direction:row!important;gap:5px!important;margin-bottom:8px;padding:4px!important;white-space:nowrap;background:#000d!important;border-radius:8px}
+html body.play .hand .hc.open .ab button{font-size:12px!important;font-weight:800!important;height:auto!important;padding:5px 10px!important}
+html body.play #vs,html body.play #fV{padding-bottom:calc(var(--hh)*.6 + 2px)!important}
+</style>
+<script id="cardfixjs">
+document.addEventListener('click',function(e){if(!document.body.classList.contains('play'))return;var b=e.target.closest('button');if(b&&b.closest('.hc'))return;var c=e.target.closest('.hc');document.querySelectorAll('.hc.open').forEach(function(x){if(x!==c)x.classList.remove('open')});if(c)c.classList.toggle('open')},true);
+(function(){var q=0;function fan(){q=0;document.querySelectorAll('body.play .hand').forEach(function(h){var c=h.querySelectorAll('.hc'),n=c.length;if(n<2){h.style.removeProperty('--ov');c.forEach(function(x){x.style.setProperty('--rot','0deg');x.style.setProperty('--dy','0px')});return}var w=c[0].offsetWidth||80,W=h.clientWidth||600,ov=Math.max(10,(n*w-W)/(n-1));h.style.setProperty('--ov',ov+'px');var sp=Math.min(5,40/n);c.forEach(function(x,i){var t=i-(n-1)/2;x.style.setProperty('--rot',(t*sp).toFixed(2)+'deg');x.style.setProperty('--dy',(t*t*Math.max(1.2,6/n*1.4)).toFixed(1)+'px')})})}
+new MutationObserver(function(){if(!q){q=1;requestAnimationFrame(fan)}}).observe(document.body,{childList:true,subtree:true});window.addEventListener('resize',fan);fan()})();
+</script>
+<style id="matcss">
+html body .ar.mat{--hh:min(30dvh,270px);--H:clamp(56px,min(calc((100dvh - 78px - var(--hh)*.95)/3.55),calc((100vw - 60px)/7.4)),260px);--W:calc(var(--H)*.726);--mh:calc(var(--H)*.74);--pw:calc(var(--W)*2 + 14px);
+ display:grid!important;grid-template-columns:var(--pw) var(--LW) var(--pw)!important;grid-template-rows:auto var(--mh) var(--H) auto var(--H) var(--mh)!important;
+ gap:3px 8px!important;padding:8px 10px 6px!important;margin:calc(var(--hh)*.32 + 4px) auto 0!important;width:max-content!important;align-self:center!important;flex:none!important;justify-content:center!important;align-content:start!important;border-width:3px!important;border-style:solid!important;border-radius:18px!important;box-sizing:border-box;background:radial-gradient(ellipse at center,#16256e,#0a1233)!important}
+.mat .g-ohr{grid-area:1/1/2/4}.mat .g-oxl{grid-area:2/1}.mat .g-omn{grid-area:2/2}.mat .g-odk{grid-area:3/1}.mat .g-ofd{grid-area:3/2}.mat .g-odm{grid-area:3/3}
+.mat .g-mid{grid-area:4/1/5/4}.mat .g-mdm{grid-area:5/1}.mat .g-mfd{grid-area:5/2}.mat .g-mdk{grid-area:5/3}.mat .g-mxl{grid-area:6/1}.mat .g-mmn{grid-area:6/2}
+.mat>div{min-width:0;min-height:0}
+.mat .g-ohr .ohr{margin:0;height:20px}
+.mat .zfd{height:auto!important;min-height:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+.mat .zfd h4,.mat .zfd .zh{display:none!important}
+html body .mat .zfd .lane{height:var(--H)!important;min-height:0!important;gap:6px!important;margin:0!important}
+html body .mat .zfd .slot{height:var(--H)!important;min-height:0!important;padding:0!important;display:flex;align-items:center;justify-content:center;border-radius:8px;overflow:visible}
+html body .mat .zfd .fc{height:var(--H)!important;width:100%!important;display:flex!important;flex-direction:row!important;align-items:flex-start!important;justify-content:center!important;gap:3px!important;padding:0!important;margin:0!important;border:0!important;background:none!important;overflow:visible}
+html body .mat .zfd .fc img{height:var(--H)!important;width:var(--W)!important;flex:0 0 var(--W)!important;object-fit:cover!important;border-radius:6px}
+html body .mat .zfd .fc .ab{display:flex!important;flex-direction:column!important;gap:2px!important}
+html body .mat .zfd .fc .ab button{font-size:clamp(9px,calc(var(--H)*.15),13px)!important;height:auto!important;padding:3px 5px!important;min-height:0!important}
+.mat .pile2,.mat .dmr{display:flex;gap:6px;height:var(--H)}
+.mat .g-odk .pile2,.mat .g-odm .dmr{justify-content:flex-start}
+.mat .g-mdk .pile2,.mat .g-mdm .dmr{justify-content:flex-start}
+.mat .pk,.mat .dmr .dm{width:var(--W)!important;height:var(--H)!important;box-sizing:border-box;border-radius:7px;position:relative;margin:0!important;padding:0!important;min-width:0!important;flex:0 0 var(--W)}
+.mat .pk.deck{background:repeating-linear-gradient(45deg,#16256e 0 6px,#1f3aa8 6px 12px);border:2px solid #ffd23f;box-shadow:2px 2px 0 #0a1233,4px 4px 0 #0a1233;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+.mat .pk.deck i{font-style:normal;font-size:clamp(8px,calc(var(--H)*.12),12px);letter-spacing:.12em;color:#ffd23f;font-weight:800}
+.mat .pk.deck b{font-size:calc(var(--H)*.32);text-shadow:0 1px 4px #000}
+.mat .pk.dis details,.mat .pk.dis summary{display:block;width:100%;height:100%;padding:0;margin:0;list-style:none}
+.mat .pk.dis summary::-webkit-details-marker{display:none}
+html body .mat .dthumb{width:100%!important;height:100%!important;position:relative;border-radius:7px;overflow:hidden;display:block;border:2px solid var(--tc,#8b9bd8)}
+.mat .dthumb img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.mat .dthumb b{position:absolute;right:3px;bottom:3px;background:#000c;color:#fff;border-radius:6px;padding:0 5px;font-size:clamp(10px,calc(var(--H)*.18),16px)}
+.mat .dthumb .lb{display:none}
+.mat .dthumb.empty,.mat .dm.empty{display:flex!important;align-items:center;justify-content:center;text-align:center;border:2px dashed #8b9bd8aa!important;color:#aab4e8;font-size:clamp(8px,calc(var(--H)*.13),12px);background:#ffffff08}
+.mat .dm img{width:100%;height:100%;object-fit:cover;border-radius:5px}
+.mat .dm .lb{position:absolute;left:0;right:0;bottom:0;background:#000b;color:#fff;font-size:9px;text-align:center;font-style:normal}
+.mat .zmn{height:var(--mh)!important;min-height:0!important;max-height:none!important;padding:0 4px!important;border:1px solid #38b6ffaa!important;border-radius:8px!important;background:#0a1550aa!important;overflow:visible!important;position:relative;display:block!important;margin:0!important;width:auto!important}
+.mat .zmn h4{display:flex!important;position:absolute;left:6px;top:-7px;background:#0a1550;border-radius:6px;padding:0 5px;margin:0!important;font-size:9px!important;gap:5px;color:#7fdcff;z-index:2}
+.mat .zmn .zh{display:none!important}
+.mat .zmn .mrow{display:flex!important;flex-wrap:nowrap!important;gap:4px!important;height:100%;align-items:center;overflow:visible}
+.mat .zmn .mg{display:flex;gap:3px;align-items:center;padding:0!important;border:0!important;background:none!important}
+.mat .zmn .mg>i,.mat .zmn .ma small{display:none!important}
+.mat .zmn .ma{display:flex;gap:3px;padding:0!important;border:0!important}
+html body .mat .zmn .mc{width:calc((var(--mh) - 8px)*.726)!important;height:calc(var(--mh) - 8px)!important;flex:0 1 auto!important;min-width:20px!important;padding:0!important;position:relative;border:2px solid var(--tc,#8b90a0)!important;border-radius:5px;overflow:visible}
+.mat .zmn .mc img,.mat .zmn .mc .back{width:100%!important;height:100%!important;object-fit:cover;border-radius:3px;display:flex;align-items:center;justify-content:center}
+.mat .zmn .mc>b,.mat .zmn .mc>.s,.mat .zmn .mc .fdb{display:none!important}
+.mat .zmn .mc.fd{border-style:dashed!important}
+.mat .zmn .mc.r{opacity:.55}
+.mat .zmn .mrow>.s{font-size:11px;color:#aab4e8}
+.mat .mab{display:none}
+.mat .mc.open{z-index:60}
+.mat .mc.open .mab,.mat .dm.open .ab{display:flex!important;flex-direction:column;gap:3px;position:absolute;left:50%;transform:translateX(-50%);bottom:100%;margin-bottom:4px;background:#000d;padding:4px;border-radius:8px;white-space:nowrap;z-index:70}
+.mat .g-mmn .mc.open .mab{bottom:auto;top:auto}
+.mat .xm{display:flex;flex-direction:column;justify-content:center;height:100%;font-size:9px;color:#ffd23f;line-height:1.15}
+.mat .xm i{font-style:normal;font-weight:800;letter-spacing:.06em}
+.mat .xm span{display:flex;gap:2px;flex-wrap:wrap;color:#cfd6ff}
+html body.play .z.zhn,html body.play #vs>.z.zhn,html body .z.zhn>.hbar{height:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:visible!important}
+html body.play .hand{left:8px!important;right:8px!important}
+html body.play #vs>.z.zhn>h4{display:none!important}
+html body .mat .zmn{box-sizing:border-box!important;height:var(--mh)!important}
+html body .mat .zfd .fc{display:grid!important;grid-template-columns:var(--W) auto!important;grid-template-rows:var(--H)!important;justify-content:center!important;align-items:start!important;column-gap:3px!important;position:relative}
+html body .mat .zfd .fc>img,html body .mat .zfd .fc>.noimg{grid-area:1/1;width:var(--W)!important;height:var(--H)!important;overflow:hidden;font-size:7px}
+html body .mat .zfd .fc .pw{grid-area:1/1;align-self:end;position:static!important;transform:none!important;margin:0!important;width:var(--W)!important;box-sizing:border-box;background:#000c;color:#fff;text-align:center;font-size:clamp(7px,calc(var(--H)*.11),12px)!important;line-height:1.2!important;white-space:nowrap;padding:1px 0!important;border-radius:0 0 6px 6px;z-index:2}
+html body .mat .zfd .fc .s{display:none!important}
+html body .mat .zfd .fc .ab{grid-area:1/2;align-self:center}
+html body .mat .zfd .fc .ab:empty{display:none!important}
+html body .mat .zfd .fc .atb{position:absolute!important;top:2px!important;left:2px!important;transform:none!important;font-size:0!important;padding:0!important;background:none!important;border:0!important;width:auto!important}
+html body .mat .zfd .fc .atb::after{content:"\23F3";font-size:clamp(11px,calc(var(--H)*.16),18px)}
+html body .mat .zfd .fc .tag{position:absolute!important;top:50%!important;left:0!important;width:var(--W);transform:translateY(-50%)!important;text-align:center;font-size:clamp(8px,calc(var(--H)*.12),12px)!important;background:#000b!important;color:#ffd23f;padding:1px 0!important}
+html body .mat .zfd .fc .sk{display:none!important}
+html body .mat .zfd .fc .ab button{white-space:nowrap!important;writing-mode:horizontal-tb!important}
+html body .mat .zfd .fc .ab{min-width:0;white-space:nowrap}
+html body .mat .dthumb b{position:absolute!important;top:auto!important;left:auto!important;right:3px!important;bottom:3px!important;width:auto!important;height:auto!important;min-width:0!important;writing-mode:horizontal-tb!important;background:#000c!important;border-radius:6px;padding:0 5px!important;line-height:1.3}
+html body.play .g-ohr{height:0!important;overflow:visible!important}html body.play .g-ohr .ohr{display:none!important}
+.ohand{display:none}
+body.play .ohand{display:flex;position:fixed;left:8px;right:8px;top:0;height:var(--hh);justify-content:center;align-items:flex-start;pointer-events:none;z-index:20}
+body.play .ohand .ob{display:block;flex:0 0 auto;width:calc(var(--hh)*.726);height:var(--hh);margin-left:calc(var(--ov,0px)*-1);border:2px solid #ffd23f;border-radius:10px;box-sizing:border-box;background:repeating-linear-gradient(45deg,#16256e 0 6px,#1f3aa8 6px 12px);box-shadow:0 2px 12px #000a;transform-origin:50% -40%;transform:translateY(calc(-68% - var(--dy,0px))) rotate(calc(var(--rot,0deg)*-1))}
+body.play .ohand .ob:first-child{margin-left:0}
+body.play #vsBar{flex-direction:column;align-items:flex-end;top:4px;right:6px;z-index:90}
+body.play #vsBar>button:not(#mnT){display:none!important}
+body.play #vsBar.mnopen>button:not(#mnT){display:block!important;width:200px;text-align:left;font-size:13px!important;padding:7px 10px!important;background:#0a1233!important;box-shadow:0 2px 10px #000}
+body.play #vsBar{gap:4px}
+body.play #vs>details>summary,body.play #fV>details>summary{display:none}
+body.play #vs>details:not([open]),body.play #fV>details:not([open]){display:none}
+body.play #vs>details[open],body.play #fV>details[open]{top:40px;right:6px;z-index:85}
+html body .ar.mat{--g:calc(var(--W)*.3);--LW:calc(var(--W)*5 + var(--g)*4)}
+html body .mat .zfd .lane{grid-template-columns:repeat(5,var(--W))!important;gap:var(--g)!important;justify-content:center!important;width:var(--LW)!important;margin:0 auto!important}
+html body .mat .zfd .slot{width:var(--W)!important}
+html body .mat .zfd .fc{grid-template-columns:var(--W)!important}
+html body .mat .zfd .fc .ab{display:none!important}
+html body .mat .zfd .fc.open{z-index:60}
+html body .mat .zfd .fc.open .ab:not(:empty){display:flex!important;flex-direction:column;gap:3px!important;position:absolute!important;left:50%;transform:translateX(-50%);bottom:100%;margin-bottom:4px;background:#000e;padding:5px;border-radius:8px;z-index:70}
+html body .mat .zfd .fc:has(.ab button){outline:2px solid #ffd23faa;outline-offset:1px;border-radius:7px}
+html body .mat .zmn{width:var(--LW)!important;margin:0 auto!important}
+.mat .xm{flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#0a1550aa;border:1px solid #ffd23f99;border-radius:10px;padding:5px 6px;height:auto;align-self:center;justify-self:center;width:max-content;max-width:100%}
+.mat .xm i{font-size:clamp(8px,calc(var(--H)*.11),11px)}
+.mat .xm span{display:flex;gap:5px;flex-wrap:nowrap}
+.mat .xm .xs{display:block;width:clamp(16px,calc(var(--H)*.22),30px);height:clamp(16px,calc(var(--H)*.22),30px);border:2px dashed #ffd23f88;border-radius:50%;box-sizing:border-box}
+.mat .xm .chip{width:clamp(16px,calc(var(--H)*.22),30px);height:clamp(16px,calc(var(--H)*.22),30px);display:inline-flex;align-items:center;justify-content:center;font-size:clamp(11px,calc(var(--H)*.15),20px)}
+body.play #vsBar #mnT{font-size:17px!important;padding:11px 18px!important;border-radius:12px!important}
+body.play #vsBar.mnopen>button:not(#mnT){width:260px!important;font-size:17px!important;padding:12px 14px!important}
+body.play #vs>details[open],body.play #fV>details[open]{top:64px!important}
+html body .mat .g-mid{width:100%!important;margin:0!important;display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:8px;padding:0 2px!important;box-sizing:border-box;min-width:0;height:auto!important;min-height:22px;font-size:clamp(9px,calc(var(--H)*.13),14px)}
+html body .mat .g-mid .mid{flex:1 1 auto;min-width:0}
+html body .mat .g-mid .banner,html body .mat .g-mid .phases{flex:none;white-space:nowrap}
+.mat .g-oxl,.mat .g-mxl{justify-self:end!important;width:var(--W)}
+html body .mat .xm{width:var(--W)!important;height:100%!important;box-sizing:border-box;flex-direction:column;justify-content:space-evenly;align-items:center;padding:3px 0!important;position:relative;max-width:none;align-self:stretch}
+html body .mat .xm i{position:absolute;left:4px;top:-7px;background:#0a1233;border-radius:5px;padding:0 4px;font-size:9px;line-height:1.2;z-index:2}
+html body .mat .xm span{flex-direction:column!important;gap:3px!important;align-items:center}
+html body .mat .xm .xs,html body .mat .xm .chip{width:clamp(10px,calc((var(--mh) - 14px)/3),28px)!important;height:clamp(10px,calc((var(--mh) - 14px)/3),28px)!important;font-size:clamp(8px,calc((var(--mh) - 14px)/3*.7),18px)!important}
+html body .mat .g-mid .mid{gap:6px}
+html body .mat .g-mid .lp{min-width:40px}
+@media (max-width:1000px){html body .mat .g-mid .phases{display:none!important}}
+html body .ar.mat{--R:clamp(60px,min(calc((100dvh - 78px - var(--hh)*.95)/3.55),calc((100vw - 60px)/7.4)),260px);--H:calc(var(--R)*.82);--mh:calc(var(--R)*.74);
+ grid-template-columns:var(--pw) minmax(0,1fr) var(--pw)!important;grid-template-rows:auto var(--mh) var(--R) auto var(--R) var(--mh)!important;justify-content:stretch!important;width:min(calc(100vw - 20px),calc(var(--R)*14.5))!important}
+html body .mat .zfd .lane{width:100%!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important;height:var(--R)!important;margin:0!important}
+html body .mat .zfd .slot{width:auto!important;height:var(--R)!important}
+html body .mat .zmn{width:100%!important;margin:0!important}
+.mat .g-odk,.mat .g-odm,.mat .g-mdk,.mat .g-mdm{display:flex;align-items:center}
+html body .mat .zfd .fc{width:var(--W)!important}
+</style>
+<script id="matjs">document.addEventListener("click",function(e){var c=e.target.closest(".mat .mc,.mat .dm,.mat .fc");if(!c||e.target.closest("button"))return;var was=c.classList.contains("open");document.querySelectorAll(".mat .open").forEach(function(x){x.classList.remove("open")});if(!was&&c.querySelector("button"))c.classList.add("open")});</script>
+<script id="menujs">(function(){function go(){var bar=document.getElementById('vsBar');if(!bar||document.getElementById('mnT'))return;
+var t=document.createElement('button');t.id='mnT';t.className='sm';t.innerHTML='&#9776; Menu';bar.insertBefore(t,bar.firstChild);
+var lg=document.createElement('button');lg.className='o sm';lg.id='mnLog';lg.textContent='Game log';bar.insertBefore(lg,document.getElementById('vsM'));
+t.onclick=function(e){e.stopPropagation();bar.classList.toggle('mnopen')};
+var fs=document.createElement('button');fs.className='o sm';fs.id='mnFs';fs.textContent='Full screen';bar.insertBefore(fs,lg);fs.onclick=function(){var d=document,e=d.documentElement;try{if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else if(e.requestFullscreen||e.webkitRequestFullscreen){(e.requestFullscreen||e.webkitRequestFullscreen).call(e)}else alert('Your browser does not allow full screen here. On iPhone: Share, then Add to Home Screen, and open it from there.')}catch(x){}};
+lg.onclick=function(){var d=document.querySelector('#vs>details,#fV>details');if(d)d.open=!d.open};
+document.addEventListener('click',function(e){if(e.target.closest('#mnT'))return;if(!bar.contains(e.target)||e.target.closest('button'))setTimeout(function(){bar.classList.remove('mnopen')},0)})}
+if(document.readyState!='loading')go();else document.addEventListener('DOMContentLoaded',go)})();
+function ohr(q){var n=q.hand.length,hh=Math.min(innerHeight*.3,270),w=hh*.726,area=innerWidth-16,ov=n>1?Math.max(10,(n*w-area)/(n-1)):0,sp=Math.min(5,40/Math.max(n,1));
+var c=q.hand.map(function(_,i){var t=i-(n-1)/2;return '<i class="ob" style="--rot:'+(t*sp).toFixed(2)+'deg;--dy:'+(t*t*Math.max(1.2,8.4/n)).toFixed(1)+'px"></i>'}).join('');
+return '<div class="ohr"><b>Opponent\u2019s hand \u00b7 '+n+'</b><span>'+q.hand.map(function(){return '<i></i>'}).join('')+'</span></div><div class="ohand" style="--ov:'+ov.toFixed(0)+'px">'+c+'</div>'}</script>
 </body></html>
