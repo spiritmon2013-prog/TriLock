@@ -469,7 +469,7 @@ C('Rock Fish','c','B','2[Sea]',{id:'SC/4',a:['Sea','Fish'],st:200,wk:100,kw:['hu
 C('Gothis','c','B','1',{id:'SC/5',a:['Sea','Fish'],st:100,wk:100,cond:{when:'destroyed',ops:[{op:'draw',n:1}]},ghost:{cost:'3[Sea]'}}),
 C('Heart Fish','c','Y','1',{id:'SC/6',a:['Sea','Fish'],st:100,wk:100,skill:{cost:'0',spd:1,sac:1,ops:[{op:'retsea'}]}}),
 C('Fruit Fish','c','R','2',{id:'SC/7',a:['Sea','Fish'],st:200,wk:0,on:[{op:'look3'}]}),
-C('Torpedo Fish','c','Y','2[Sea]+1',{id:'SC/8',a:['Sea','Fish'],st:400,wk:0,sa:{cost:'2',ops:[{op:'pump',st:200}]}}),
+C('Torpedo Fish','c','Y','2[Sea]+1',{id:'SC/8',a:['Sea','Fish'],st:400,wk:0,es:1,sa:{cost:'2',ops:[{op:'pump',st:200}]}}),
 C('Dog Shark','c','B','4B',{id:'SC/11',a:['Sea','Fish'],st:400,wk:100,alt:{sac:{a:'Sea',t:'R'}}}),
 C('Cat Shark','c','Y','3Y',{id:'SC/12',a:['Sea','Fish'],st:300,wk:200,condCost:{t:'B',cost:'1'}}),
 C('Poseidon','c','Y','7',{id:'SC/13',a:['Sea','Fish'],st:400,wk:400,aura:{a:'Fish',give:100,per:100}}),
@@ -484,16 +484,16 @@ C('Neptune','c','W','6[Sea]',{id:'SC/22',a:['Sea','Elemental'],st:500,wk:0,on:[{
 C('Erzulie','c','R','3[Sea]+2',{id:'SC/23',a:['Sea','Elemental'],st:500,wk:200,skill:{cost:'0',spd:1,ops:[{op:'erz'}]}}),
 C('Ansea','c','W','1[Sea]',{id:'SC/24',a:['Sea','Sea Angel'],st:200,wk:0,ms:{cost:'0',spd:2,ops:[{op:'refresh'}]}}),
 C('Angep','c','R','2[Sea]',{id:'SC/25',a:['Sea','Sea Angel'],st:300,wk:0,kw:['camouflage','guardian']}),
-C('White Maocea','c','W','3W+2[Sea]',{id:'SC/26',a:['Sea','Sea Angel'],st:700,wk:0,grant:{a:'Sea',kw:'camouflage'}}),
-C('Blue Lalagi','c','B','1',{id:'SC/27',a:['Sea','Flora'],st:100,wk:0,ms:{cost:'0',spd:2,ops:[{op:'lal',st:200}]}}),
-C('Red Lalagi','c','R','1',{id:'SC/28',a:['Sea','Flora'],st:100,wk:0,ms:{cost:'0',spd:2,ops:[{op:'lal',wk:300}]}}),
-C('Yellow Lalagi','c','Y','1',{id:'SC/29',a:['Sea','Flora'],st:100,wk:0,ms:{cost:'0',spd:2,ops:[{op:'lal',st:100,wk:100}]}}),
+C('Maocea','c','W','2W+3[Sea]',{id:'SC/26',a:['Sea','Sea Angel'],st:700,wk:0,grant:{a:'Sea',kw:'indestructible'}}),
+C('Blue Lalagi','c','B','1',{id:'SC/27',a:['Sea','Flora'],st:100,wk:100,ms:{cost:'0',spd:2,ops:[{op:'lal',st:300}]}}),
+C('Red Lalagi','c','R','1',{id:'SC/28',a:['Sea','Flora'],st:100,wk:100,ms:{cost:'0',spd:2,ops:[{op:'lal',wk:400}]}}),
+C('Yellow Lalagi','c','Y','1',{id:'SC/29',a:['Sea','Flora'],st:100,wk:0,ms:{cost:'0',spd:2,ops:[{op:'lal',st:200,wk:200}]}}),
 C('Bactegaizer','c','B','2',{id:'SC/30',a:['Sea','Flora'],st:200,wk:0,fe:{cost:'0',spd:2,ops:[{op:'stinv'}]}}),
 C('Dralgarum','c','B','3[Sea]+2B',{id:'SC/31',a:['Sea','Flora'],st:300,wk:300,perDisc:{t:'Y',st:100,wk:100}}),
 C('Red Dramius','c','R','2[Sea]+3',{id:'SC/32',a:['Sea','Dragon'],st:500,wk:600,bs:{cost:'2',ops:[{op:'advall'}]},txt:'Battle Skill - 2 - If you are the attacker, target all creatures your opponent controls; destroy the ones this creature has ADV against.'}),
 C('Baby Dramius','c','B','2[Sea]+2',{id:'SC/33',a:['Sea','Dragon'],st:400,wk:300,bs:{cost:'0',ops:[{op:'adv1'}]},txt:'Battle Skill - If you are the attacker, target 1 creature your opponent controls. If this creature has ADV, destroy it.'}),
 C('Adult Dramius','c','B','4[Sea]+3',{id:'SC/34',a:['Sea','Dragon'],st:800,wk:600,bs:{cost:'0',ops:[{op:'advall'}]},txt:'Battle Skill - If you are the attacker, target all creatures your opponent controls; destroy the ones this creature has ADV against.'}),
-C('Leviathunder','c','Y','4Y+2[Sea]',{id:'SC/35',a:['Sea','Dragon'],st:600,wk:500,bpd:1}),
+C('Leviathunder','c','Y','4Y+2[Sea]',{id:'SC/35',a:['Sea','Dragon'],st:600,wk:300,bpd:1}),
 C('Thundent','c','Y','3[Sea]+1B',{id:'SC/36',a:['Sea','Dragon'],st:400,wk:200,skill:{cost:'1',spd:1,ops:[{op:'thun'}]},txt:'Trigger - 1 - Sacrifice a creature you control, then target a creature your opponent controls; if the sacrificed creature had ADV, destroy the targeted creature and your opponent takes 200 damage.'}),
 C('Athenea','c','W','2[Sea]+2',{id:'SC/38',a:['Sea','Elemental'],st:0,wk:0,perMy:{st:100},restVuln:1}),
 C('Ares','c','W','5[Sea]',{id:'SC/37',a:['Sea','Dragon'],st:0,wk:0,perOpp:{st:200,wk:200}}),
@@ -1082,6 +1082,7 @@ $('cards').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(refresh,
 {const h=s=>{let x=0;for(let i=0;i<s.length;i++)x=(x*31+s.charCodeAt(i))|0;return String(x)},sh=h(JSON.stringify(SAMPLE))+'-v21';if(LS('lh_sh')!==sh){try{let st=JSON.parse(localStorage.getItem('lh_cards')||'null');if(Array.isArray(st)){SAMPLE.map(c=>c.id).filter(Boolean).forEach(id=>{const n=SAMPLE.find(c=>c.id==id);if(!n)return;const i=st.findIndex(c=>c.id==id);if(i>=0)st[i]=n;else st.push(n)});{const sid=new Set(SAMPLE.map(c=>c.id)),nm=new Set(SAMPLE.map(c=>norm(c.n))),seen=new Set();st=st.filter(c=>c.id!='WTrait/2').filter(c=>{if(c.id&&sid.has(c.id)){if(seen.has(c.id))return false;seen.add(c.id);return true}return !(c.id&&nm.has(norm(c.n)))});const ix=new Map(SAMPLE.map((c,i)=>[c.id,i]));st=st.map((c,i)=>[c,c.id&&ix.has(c.id)?ix.get(c.id):1e6+i]).sort((a,b)=>a[1]-b[1]).map(x=>x[0])}localStorage.setItem('lh_cards',fmt(st))}}catch(e){}LS('lh_sh',sh)}}
 if(LS('lh_set')!=='wc-2026-11-09'){['lh_cards','lh_dA','lh_dB','lh_decks'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});LS('lh_set','wc-2026-11-09')}
 if(LS('lh_cv')!=='2026-11-15b'){try{const st=JSON.parse(localStorage.getItem('lh_cards')||'null');if(Array.isArray(st)){const up=["SC/39", "SC/40", "SC/41", "SC/50", "STraiit/2", "STraiit/3", "Sdomain/3", "LC/1", "LC/2", "LC/3", "LC/4", "LC/5", "LC/6", "LC/7", "LC/8", "LC/9", "LC/10", "LC/11", "LC/12", "LC/13", "LC/14", "LC/15", "LC/16", "LC/17", "LC/18", "LC/19", "LC/20", "LC/21", "LC/22", "LC/23", "LC/24", "LC/25", "LC/26", "LC/27", "LC/28", "LC/29", "LC/30", "LC/42"];SAMPLE.forEach(n=>{const i=st.findIndex(c=>c.id==n.id);if(i<0)st.push(n);else if(up.includes(n.id))st[i]=n});localStorage.setItem('lh_cards',fmt(st))}}catch(e){}LS('lh_cv','2026-11-15b')}
+if(LS('lh_cv34')!=='2026-12-12a'){try{const st=JSON.parse(localStorage.getItem('lh_cards')||'null');if(Array.isArray(st)){SAMPLE.filter(n=>['SC/8','SC/26','SC/27','SC/28','SC/29','SC/35'].includes(n.id)).forEach(n=>{const i=st.findIndex(c=>c.id==n.id);if(i<0)st.push(n);else st[i]=n});localStorage.setItem('lh_cards',fmt(st))}}catch(e){}LS('lh_cv34','2026-12-12a')}
 if(LS('lh_cv33')!=='2026-12-11a'){try{const st=JSON.parse(localStorage.getItem('lh_cards')||'null');if(Array.isArray(st)){SAMPLE.filter(n=>['WC/37'].includes(n.id)).forEach(n=>{const i=st.findIndex(c=>c.id==n.id);if(i<0)st.push(n);else st[i]=n});localStorage.setItem('lh_cards',fmt(st))}}catch(e){}LS('lh_cv33','2026-12-11a')}
 if(LS('lh_cv32')!=='2026-12-02c'){try{const st=JSON.parse(localStorage.getItem('lh_cards')||'null');if(Array.isArray(st)){SAMPLE.filter(n=>['SKdomain/2','SK.SK/6','SK.Spell/2'].includes(n.id)).forEach(n=>{const i=st.findIndex(c=>c.id==n.id);if(i<0)st.push(n);else st[i]=n});localStorage.setItem('lh_cards',fmt(st))}}catch(e){}LS('lh_cv32','2026-12-02c')}
 if(LS('lh_cv31')!=='2026-12-02b'){try{const st=JSON.parse(localStorage.getItem('lh_cards')||'null');if(Array.isArray(st)){SAMPLE.filter(n=>['SK.SK/5','SK.Spell/3'].includes(n.id)).forEach(n=>{const i=st.findIndex(c=>c.id==n.id);if(i<0)st.push(n);else st[i]=n});localStorage.setItem('lh_cards',fmt(st))}}catch(e){}LS('lh_cv31','2026-12-02b')}
