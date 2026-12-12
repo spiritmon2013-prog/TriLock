@@ -1414,12 +1414,12 @@ function vsGo(g,it){g.act=it;vsRun(g)}
 function* mlRun(g,pi){const L=(g.ml||[]).filter(e=>e.pi===pi);g.ml=(g.ml||[]).filter(e=>e.pi!==pi);for(const e of L){if(g.over)return;if(!on(g,e.a)||!on(g,e.d)){lg(g,'Magnetic Link fizzles (a creature left the field)');continue}if(e.a.rest||(RULES.sick&&e.a.since>=g.turn&&!kws(e.a).includes('flash'))){lg(g,'Magnetic Link: '+e.a.c.n+' cannot attack, it fizzles');continue}lg(g,'Magnetic Link: '+e.a.c.n+' engages '+e.d.c.n);yield* doFight(g,pi,e.a,e.d);chk(g)}}
 function* pace(g){if(g.hum===0)yield 'pace'}
 function* vsCpuGen(g,first){g.cur=1;if(!first)g.turn++;lg(g,'=== Turn '+g.turn+': CPU turn ===');startTurn(g);if(g.over)return;yield* pace(g);g.ph='m';yield* aiMain(g,1);g.ph='b';chk(g);if(g.over)return;yield* pace(g);if(g.turn>1||RULES.t1){levi(g);chk(g);if(g.over)return;yield* battle(g,1)}if(g.over)return;yield* pace(g);endTurn(g)}
-function vsRun(g,first){if(g.act){const r=g.act.next();if(r.done)g.act=null;return}if(g.tq){g.tqThen=()=>vsRun(g,first);return}g.gen=g.gen||vsCpuGen(g,first);const r=g.gen.next();if(r.done){g.gen=null;if(!g.over){g.cur=0;g.turn++;vsStart(g)}}else if(r.value==='pace'&&!g.over)setTimeout(()=>{if(G===g&&g.gen&&!g.over){vsRun(g);vsRender()}},+($('vsS').value||1300))}
+function vsRun(g,first){if(g.act){const r=g.act.next();if(r.done)g.act=null;return}if(g.tq){g.tqThen=()=>vsRun(g,first);return}if(!g.gen&&document.body.classList.contains('site')){g.gen=vsCpuGen(g,first);setTimeout(()=>{if(G===g&&g.gen&&!g.over){vsRun(g);vsRender()}},1100);return}g.gen=g.gen||vsCpuGen(g,first);const r=g.gen.next();if(r.done){g.gen=null;if(!g.over){g.cur=0;g.turn++;vsStart(g)}}else if(r.value==='pace'&&!g.over)setTimeout(()=>{if(G===g&&g.gen&&!g.over){vsRun(g);vsRender()}},+($('vsS').value||1300))}
 function vsStart(g){lg(g,'=== Turn '+g.turn+': your turn ===');g.set=0;g.setx=1;g.sel=null;g.pay=null;g.tsel=null;g.disc=0;g.ph='m';startTurn(g)}
 function vsNew(){const cfg=setup();if(!cfg)return;
  const g={p:[0,1].map(i=>({lp:(RULES=RL()).lp,deck:shuf(cfg.decks[i]()),hand:[],mana:[],reserve:[],field:[],domains:[],discard:[]})),turn:1,cur:rnd()<.5?0:1,dead:[0,0],ai:cfg.ai,pers:cfg.pers||[],log:[],over:null,pl:[{},{}],st:[{},{}],hum:0,auto:$('vsA').checked,msg:''};
- g.p.forEach((p,i)=>{p.orig=p.deck.slice();draw(g,i,RULES.hand)});try{if(window.__xs)window.__xs(g)}catch(e){}G=g;
- if(g.cur==1)vsRun(g,1);else vsStart(g);vsRender()}
+ g.p.forEach((p,i)=>{p.orig=p.deck.slice();draw(g,i,RULES.hand)});try{if(window.__first!=null)g.cur=window.__first;window.__first=null}catch(e){}try{if(window.__xs)window.__xs(g)}catch(e){}G=g;
+ var __go=function(){if(g.cur==1)vsRun(g,1);else vsStart(g);vsRender()};if(window.__hold){var __h=window.__hold;window.__hold=null;g.cur0=g.cur;try{vsRender()}catch(e){}__h(__go,g)}else __go()}
 let PS=0;
 function vsPayThen(g,parts,skip,fn){const n=parts.reduce((s,q)=>s+q.n,0);if(!n)return fn([]);g.pay={parts,skip,fn,sm:new Set(),sx:new Set()}}
 function vsPayOk(g){const P=g.pay,p=g.p[PS],ms=[...P.sm].map(i=>p.mana[i]),xs=[...P.sx];
@@ -1587,16 +1587,41 @@ function shEmit(){if(!rm)return;const on=f('fSh').checked&&shOk(),d=DECKS.find(x
 function shSync(){if(f('fSh').checked&&!shOk()){f('fSh').checked=false;msg('Sharing stopped: pick one of your own decks to share it.')}shEmit()}
 function shRe(){if(f('fSh').checked)shEmit()}
 f('fSh').onchange=()=>{if(f('fSh').checked&&!shOk()){f('fSh').checked=false;msg('Pick one of your own decks in the Deck menu first, then switch sharing on.');return}shEmit();if(f('fSh').checked)msg('Sharing "'+(DECKS.find(x=>x.id==f('fD').value)||{}).name+'" with your friend until you leave this room.')}
-function pub(){const d=DECKS.find(x=>x.id==f('fD').value);me.d=f('fD').value==='borrow'&&bor?'Borrowed: '+bor.n:d?d.name:'Random legal deck';if(rm)rm.presence({ok:me.ok,d:me.d,h:host}).catch(()=>{})}
+function pub(){const d=DECKS.find(x=>x.id==f('fD').value);me.d=f('fD').value==='borrow'&&bor?'Borrowed: '+bor.n:d?d.name:'Random legal deck';var MM=window.__me||{},pp=MM.p&&MM.p.length<12000?MM.p:'';if(rm)rm.presence({ok:me.ok,d:me.d,h:host,n:MM.n||'',p:pp}).catch(()=>{})}
 function lobbyDraw(){if(!rm)return;const ps=rm.peers().filter(p=>p.kind=='viewer');f('fP').innerHTML='<table>'+ps.map(p=>'<tr><td>'+(p.isMe?'You':'Friend')+(p.presence.h?' (host)':'')+'</td><td>'+E(p.presence.d||'no deck yet')+'</td><td>'+(p.presence.ok?'Ready':'Not ready')+'</td></tr>').join('')+'</table>';f('fS').disabled=!(host&&ps.length==2&&ps.every(p=>p.presence.ok));f('fR').disabled=false}
 async function enter(code,h){bor=null;f('fSh').checked=false;fill();try{const r=typeof claude!='undefined'&&await claude.use('room');if(!r){msg('Sign in with Google on the TriLock home page first, then come back to play with a friend.');return}
  rm=await r.join('lh-'+code.toLowerCase());host=h;me.ok=0;go=null;rm.onPeers(c=>{lobbyDraw();if(c.joined&&c.joined.length)shRe();if(c.left&&c.left.some(p=>!p.isMe)&&bor){const was=f('fD').value==='borrow';bor=null;fill();if(was){me.ok=0;f('fR').textContent='Ready';msg('Your friend left, so the shared deck is no longer available.');pub()}}if(go&&c.left&&c.left.some(p=>!p.isMe)){msg('Your friend left. The match ends in 15 seconds if they do not come back.');clearTimeout(lvT);lvT=setTimeout(oppGone,15000)}else if(go&&c.joined&&c.joined.some(p=>!p.isMe)){clearTimeout(lvT);msg('Your friend is connected.')}});rm.on('deck',m=>{dk[m.peer]=m.data&&m.data.t});rm.on('share',m=>{if(rm.peers().some(p=>p.isMe&&p.peer===m.peer))return;const was=f('fD').value==='borrow';if(m.data&&m.data.t){bor={t:String(m.data.t),n:String(m.data.n||'Shared deck').slice(0,30)};fill();msg('Your friend shared a deck: "'+bor.n+'". Pick it in the Deck menu to use it in this room.')}else{bor=null;fill();if(was){me.ok=0;f('fR').textContent='Ready';pub();msg('Your friend stopped sharing their deck.')}}});
- rm.on('go',m=>{if(go&&go.seed==m.data.seed)return;go=m.data;msg('Match started: '+(go.first==(host?0:1)?'you go':'your friend goes')+' first.');mpBegin()});await mpWire(code,h);
+ rm.on('go',m=>{if(go&&go.seed==m.data.seed)return;go=m.data;msg('Match started: '+(go.first==(host?0:1)?'you go':'your friend goes')+' first.');mpBegin();fIntroGo(go)});rm.on('iroll',m=>{fIntroRoll(m.data)});rm.on('ich',m=>{fIntroChoice(m.data)});await mpWire(code,h);
  pub();lobbyDraw();if(!h)setTimeout(()=>{if(rm)rm.emit('act',{s:1,a:'sync',i:0}).catch(()=>{})},600);msg('Room '+code.toUpperCase()+(h?': share this code with your friend.':': joined.'))}catch(e){msg('Could not join the room: '+(e&&e.message||e))}}
 f('fC').onclick=()=>{const c=f('fJ').value.trim();enter(/^[a-z0-9]{3,6}$/i.test(c)?c:Array.from({length:5},()=>'abcdefghjkmnpqrstuvwxyz23456789'[Math.random()*31|0]).join(''),1)};
 f('fG').onclick=()=>{const c=f('fJ').value.trim();if(/^[a-z0-9]{3,6}$/i.test(c))enter(c,0);else msg('Enter the room code your friend shared.')};
 f('fD').onchange=()=>{shSync();blShow();pub()};f('fR').onclick=()=>{me.ok=me.ok?0:1;f('fR').textContent=me.ok?'Not ready':'Ready';if(me.ok&&rm){rm.emit('deck',{t:myDeck()}).catch(()=>{})}pub()};
-f('fS').onclick=()=>{if(rm)rm.emit('go',{seed:Math.random().toString(36).slice(2,8),first:Math.random()<.5?0:1}).catch(e=>msg('Could not start: '+(e&&e.message||e)))};
+f('fS').onclick=()=>{if(rm&&document.body.classList.contains('site')&&window.__MI){const a=1+(Math.random()*6|0),b=1+(Math.random()*6|0);rm.emit('iroll',{id:Math.random().toString(36).slice(2,8),a,b,w:a>b?0:a<b?1:(Math.random()<.5?0:1)}).catch(e=>msg('Could not start: '+(e&&e.message||e)));return}if(rm)rm.emit('go',{seed:Math.random().toString(36).slice(2,8),first:Math.random()<.5?0:1}).catch(e=>msg('Could not start: '+(e&&e.message||e)))};
+
+let FI=null,FI2=null;
+function fOpp(){try{const p=rm.peers().find(x=>!x.isMe&&x.kind=='viewer');return (p&&p.presence)||{}}catch(e){return {}}}
+function fMeN(){return (window.__me&&window.__me.n)||'You'}
+function fOppN(){return fOpp().n||'Your friend'}
+function fAv(me){const M=window.__MI;return me?M.avx(fMeN(),(window.__me||{}).p||'','me'):M.avx(fOppN(),fOpp().p||'','cpu')}
+async function fIntroRoll(d){const M=window.__MI;if(!M||!d||FI===d.id)return;FI=d.id;const my=host?0:1,a=my===0?d.a:d.b,b=my===0?d.b:d.a,E2=M.esc;
+  if(!M.isOpen())M.open();
+  const st=M.stage('<h2>Roll for the first turn!</h2><div class="mi-row"><div class="mi-pl">'+fAv(1)+'<div class="mi-nm">'+E2(fMeN())+'</div><div class="dA"></div><div class="mi-res rA"></div></div><div class="mi-pl">'+fAv(0)+'<div class="mi-nm">'+E2(fOppN())+'</div><div class="dB"></div><div class="mi-res rB"></div></div></div><div class="mi-msg"></div>');
+  st.querySelector('.dA').appendChild(M.die(a));st.querySelector('.dB').appendChild(M.die(b));await M.wait(1350);if(!M.isOpen())return fSkipChoose(d,my);
+  st.querySelector('.rA').textContent=a;st.querySelector('.rB').textContent=b;
+  if(a===b){st.querySelector('.mi-msg').textContent='Tie! The winner is picked at random…';await M.wait(1300)}
+  const iw=d.w===my;st.querySelector('.mi-msg').textContent=iw?(fMeN()==='You'?'You win':E2(fMeN())+' wins')+' the roll!':E2(fOppN())+' wins the roll!';await M.wait(1100);if(!M.isOpen())return fSkipChoose(d,my);
+  if(iw){const s2=M.stage('<h2>You won the roll!</h2><div class="mi-row"><div class="mi-pl">'+fAv(1)+'<div class="mi-nm">'+E2(fMeN())+'</div></div></div><div class="mi-msg">Do you want to go first or second?</div><div class="mi-btns"><button type="button" data-v="0">Go first</button><button type="button" class="mi-b2" data-v="1">Go second</button></div>');
+    let sent=0;const send=v=>{if(sent)return;sent=1;rm.emit('ich',{id:d.id,first:v===0?my:1-my}).catch(()=>{})};
+    s2.querySelector('.mi-btns').onclick=e=>{const bt=e.target.closest('button');if(bt){s2.querySelector('.mi-msg').textContent='Starting…';send(+bt.dataset.v)}};
+    const iv=setInterval(()=>{if(!M.isOpen()){clearInterval(iv);send(0)}if(sent)clearInterval(iv)},250)}
+  else M.stage('<h2>'+E2(fOppN())+' won the roll</h2><div class="mi-row"><div class="mi-pl">'+fAv(0)+'<div class="mi-nm">'+E2(fOppN())+'</div></div></div><div class="mi-msg">'+E2(fOppN())+' is choosing who goes first…</div>')}
+function fSkipChoose(d,my){if(d.w===my)rm.emit('ich',{id:d.id,first:my}).catch(()=>{})}
+async function fIntroChoice(d){const M=window.__MI;if(!M||!d||FI2===d.id)return;FI2=d.id;const my=host?0:1,meF=d.first===my,E2=M.esc;
+  if(M.isOpen()){M.stage('<h2>'+(meF?(fMeN()==='You'?'You go first':E2(fMeN())+' goes first'):E2(fOppN())+' goes first')+'</h2>');await M.wait(1200);
+    if(M.isOpen())await M.vsSlide(fAv(1),fMeN(),fAv(0),fOppN())}
+  if(host)rm.emit('go',{seed:Math.random().toString(36).slice(2,8),first:d.first}).catch(e=>msg('Could not start: '+(e&&e.message||e)))}
+function fIntroGo(g0){const M=window.__MI;if(!M||!M.isOpen())return;const my=host?0:1,meF=g0.first===my,n=RL().hand;
+  M.seqB(n,n,meF?(fMeN()==='You'?'You go first':M.esc(fMeN())+' goes first'):M.esc(fOppN())+' goes first')}
 let lvT=null;function oppGone(){if(!go)return;if(rm&&rm.peers().some(p=>!p.isMe&&p.kind=='viewer'))return;msg('Your friend left, so you win.');if(host){if(MG&&!MG.over){MG.over={w:0,why:'opponent left'};mpPush()}}else if(!document.querySelector('#fV .pn b')){mpShow('<div class="pn"><b>You win! (your opponent left)</b></div>')}}
 window.__giveMp=()=>{if(host){if(MG&&!MG.over){MG.over={w:1,why:'you gave up'};mpPush()}}else mpSend('giveup',0)};window.__mpLeave=()=>{away=1;document.body.classList.remove('play','fr')};
 let MG=null,MS=-1,vdoc=null,adoc=null,RC='',lastA=0,lastV=0,VC=0,AC=0,busy=0,away=0,curSd='',vsub=null,asub=null,wv=null,wa=null,wvB=0,waB=0;
@@ -2211,6 +2236,98 @@ body.site #vmid .xr label{margin:0!important}
 #xrReset{padding:9px 12px;border-radius:10px;border:2px solid #263063;background:#121a3a;color:#eef2ff;font:800 13px system-ui,sans-serif;cursor:pointer}
 #xrReset:hover{border-color:#ffd23f}
 </style>
+
+<style id="introcss">
+#mi{position:fixed;inset:0;z-index:99990;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#16205a 0%,#070a1e 70%);color:#fff;font-family:system-ui,"Segoe UI",Roboto,sans-serif;overflow:hidden;transition:opacity .45s}
+#mi.fade{opacity:0}
+#mi .mi-st{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;text-align:center}
+#mi h2{margin:0;font:900 clamp(22px,4vw,40px)/1.1 "Arial Black","Trebuchet MS",sans-serif;letter-spacing:1px;-webkit-text-stroke:1px #000;paint-order:stroke fill}
+#mi .mi-pl{display:flex;flex-direction:column;align-items:center;gap:10px;width:min(34vw,260px)}
+#mi .mi-av{width:clamp(70px,13vw,128px);height:clamp(70px,13vw,128px);border-radius:50%;border:4px solid #fff;background:#1d2a6b center/cover no-repeat;display:flex;align-items:center;justify-content:center;font:900 clamp(30px,6vw,56px) sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+#mi .mi-av.me{border-color:#3d7bff}#mi .mi-av.cpu{border-color:#ff4d4d;background:radial-gradient(circle at 35% 30%,#ff7a6b,#7a1209)}
+#mi .mi-nm{font:900 clamp(15px,2.4vw,22px) sans-serif;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mi .mi-row{display:flex;align-items:center;justify-content:center;gap:clamp(20px,7vw,90px)}
+#mi .mi-dz{width:76px;height:76px;perspective:500px}#mi .mi-cube{position:relative;width:76px;height:76px;transform-style:preserve-3d}
+#mi .mi-cube i{position:absolute;inset:0;border-radius:12px;background:#fff center/cover no-repeat;backface-visibility:hidden;box-shadow:inset 0 0 0 2px #0003,0 0 14px #0006}
+#mi .mi-res{font:900 26px "Arial Black",sans-serif;color:#ffd23f;min-height:30px}
+#mi .mi-msg{font:800 clamp(15px,2.4vw,21px) sans-serif;color:#cfd8f5;min-height:28px}
+#mi .mi-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+#mi .mi-btns button{padding:14px 26px;border-radius:14px;border:3px solid #000;background:#ffd23f;color:#111;box-shadow:0 5px 0 #b38a00;font:900 20px "Arial Black",sans-serif;cursor:pointer}
+#mi .mi-btns button.mi-b2{background:#eef2ff;box-shadow:0 5px 0 #8d9bc7}
+#mi .mi-vsw{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+#mi .mi-side{position:absolute;top:50%;display:flex;flex-direction:column;align-items:center;gap:12px;transform:translateY(-50%)}
+#mi .mi-side.l{left:8%;animation:miL .8s cubic-bezier(.2,.9,.2,1) both}#mi .mi-side.r{right:8%;animation:miR .8s cubic-bezier(.2,.9,.2,1) both}
+#mi .mi-side .mi-av{width:clamp(110px,20vw,190px);height:clamp(110px,20vw,190px);font-size:clamp(46px,9vw,90px)}
+#mi .mi-band{position:absolute;left:-10%;right:-10%;top:50%;height:44%;transform:translateY(-50%) skewY(-6deg);background:linear-gradient(90deg,rgba(61,123,255,.35),rgba(0,0,0,0) 45%,rgba(0,0,0,0) 55%,rgba(255,77,77,.35))}
+#mi .mi-bigvs{position:relative;z-index:2;width:clamp(90px,14vw,130px);height:clamp(90px,14vw,130px);border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#ffe27a,#d9a400);border:4px solid #000;font:900 clamp(34px,6vw,54px)/1 "Arial Black",sans-serif;color:#111;animation:miPop .5s .6s both}
+@keyframes miL{from{transform:translate(-120vw,-50%)}to{transform:translate(0,-50%)}}
+@keyframes miR{from{transform:translate(120vw,-50%)}to{transform:translate(0,-50%)}}
+@keyframes miPop{from{transform:scale(0) rotate(-30deg)}to{transform:scale(1) rotate(0)}}
+#mi .mi-fly{position:absolute;left:50%;top:50%;width:54px;height:76px;margin:-38px 0 0 -27px;border-radius:7px;border:2px solid #ffd23f;background:repeating-linear-gradient(45deg,#1d3a9a 0 6px,#2a4fc4 6px 12px);box-shadow:0 6px 16px rgba(0,0,0,.6);transition:transform .55s cubic-bezier(.3,.8,.3,1),opacity .55s}
+#mi .mi-tag{font:900 clamp(26px,6vw,64px)/1.05 "Arial Black","Trebuchet MS",sans-serif;letter-spacing:2px;color:#fff;-webkit-text-stroke:1.5px #000;paint-order:stroke fill;text-shadow:0 0 30px rgba(255,210,63,.55);animation:miTag 1.9s ease both}
+@keyframes miTag{0%{opacity:0;transform:scale(1.6);letter-spacing:18px}25%{opacity:1;transform:scale(1);letter-spacing:2px}80%{opacity:1}100%{opacity:0;transform:scale(.96)}}
+#mi .mi-turn{font:900 clamp(48px,11vw,120px)/1 "Arial Black",sans-serif;color:#ffd23f;-webkit-text-stroke:2px #000;paint-order:stroke fill;animation:miPop .45s both}
+#mi .mi-sub{font:800 clamp(16px,2.6vw,24px) sans-serif;color:#cfd8f5}
+#mi .mi-skip{position:absolute;right:16px;bottom:14px;padding:8px 14px;border-radius:10px;border:2px solid #263063;background:#121a3a;color:#cfd8f5;font:800 13px sans-serif;cursor:pointer;z-index:5}
+</style>
+<script>
+(function(){if(typeof DEV!=='undefined'&&DEV)return;
+var TAGS=['ONLY THE STRONG SURVIVE...','GO FOR THE THROAT','HIT THEM WHERE IT HURTS!!'];
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $=function(i){return document.getElementById(i)},esc=function(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var wait=function(ms){return new Promise(function(r){setTimeout(r,RM?Math.min(ms,250):ms)})};
+var skipped=false,ov=null;
+function av(who){if(who==='cpu')return '<div class="mi-av cpu">🤖</div>';var m=window.__me||{};
+  if(m.p)return '<div class="mi-av me" style="background-image:url('+m.p+')"></div>';return '<div class="mi-av me">'+esc((m.n||'You').trim().charAt(0).toUpperCase()||'Y')+'</div>'}
+function avx(n,p,k){if(p)return '<div class="mi-av '+k+'" style="background-image:url('+p+')"></div>';return '<div class="mi-av '+k+'">'+esc((n||'?').trim().charAt(0).toUpperCase()||'?')+'</div>'}
+function myName(){return (window.__me&&window.__me.n)||'You'}
+function verb(v){var n=myName();return n==='You'?'You '+v:esc(n)+' '+v+'s'}
+function stage(h){if(!ov)return null;var st=ov.querySelector('.mi-st');if(st)st.remove();var d=document.createElement('div');d.className='mi-st';d.innerHTML=h;ov.insertBefore(d,ov.querySelector('.mi-skip'));return d}
+function die(n){var S=76,H=S/2,FT={2:'translateZ('+H+'px)',5:'rotateY(180deg) translateZ('+H+'px)',4:'rotateY(90deg) translateZ('+H+'px)',3:'rotateY(-90deg) translateZ('+H+'px)',6:'rotateX(90deg) translateZ('+H+'px)',1:'rotateX(-90deg) translateZ('+H+'px)'},
+  FIN={1:[90,0],2:[0,0],3:[0,90],4:[0,-90],5:[0,180],6:[-90,0]}[n],f='';for(var i=1;i<=6;i++)f+='<i style="background-image:url('+(typeof TRIDICE!=='undefined'?TRIDICE.N[i-1]:'')+');transform:'+FT[i]+'"></i>';
+  var w=document.createElement('div');w.className='mi-dz';w.innerHTML='<div class="mi-cube">'+f+'</div>';var c=w.firstChild;c.style.transform='rotateX('+(Math.random()*360|0)+'deg) rotateY('+(Math.random()*360|0)+'deg)';
+  setTimeout(function(){c.style.transition=RM?'none':'transform 1.2s cubic-bezier(.2,.75,.25,1)';c.style.transform='rotateX('+(FIN[0]+(RM?0:1080))+'deg) rotateY('+(FIN[1]+(RM?0:720))+'deg)'},40);return w}
+function open(){ov=document.createElement('div');ov.id='mi';ov.innerHTML='<button class="mi-skip" type="button">Skip ▸</button>';document.body.appendChild(ov);skipped=false;ov.querySelector('.mi-skip').onclick=function(){skipped=true;ov.classList.add('fade')}}
+function close(){if(!ov)return;var o=ov;ov=null;o.classList.add('fade');setTimeout(function(){o.remove()},460)}
+/* phase A: dice + choice + VS */
+async function phaseA(){var fx=$('x_first')?$('x_first').value:'r',first;
+  if(fx==='me'||fx==='cpu'){first=fx==='me'?0:1;stage('<h2>Custom rules</h2><div class="mi-msg">'+(first===0?(myName()==='You'?'You go first':esc(myName())+' goes first'):'CPU goes first')+'</div>');await wait(1100)}
+  else{var a,b,tie=false;
+    var st=stage('<h2>Roll for the first turn!</h2><div class="mi-row"><div class="mi-pl">'+av('me')+'<div class="mi-nm">'+esc(myName())+'</div><div class="dA"></div><div class="mi-res rA"></div></div><div class="mi-pl">'+av('cpu')+'<div class="mi-nm">CPU</div><div class="dB"></div><div class="mi-res rB"></div></div></div><div class="mi-msg"></div>');
+    do{a=1+(Math.random()*6|0);b=1+(Math.random()*6|0);if(skipped)break;st.querySelector('.dA').innerHTML='';st.querySelector('.dB').innerHTML='';st.querySelector('.rA').textContent='';st.querySelector('.rB').textContent='';
+      st.querySelector('.dA').appendChild(die(a));st.querySelector('.dB').appendChild(die(b));await wait(1350);st.querySelector('.rA').textContent=a;st.querySelector('.rB').textContent=b;
+      if(a===b){tie=true;st.querySelector('.mi-msg').textContent='Tie! The winner is picked at random…';await wait(1300);break}}while(false);
+    var win=a>b?0:a<b?1:(Math.random()<.5?0:1);if(skipped)return Math.random()<.5?0:1;
+    st.querySelector('.mi-msg').textContent=(win===0?verb('win')+' the roll!':'CPU wins the roll!');await wait(1100);if(skipped)return win;
+    if(win===0){first=await new Promise(function(res){var s2=stage('<h2>You won the roll!</h2><div class="mi-row"><div class="mi-pl">'+av('me')+'<div class="mi-nm">'+esc(myName())+'</div></div></div><div class="mi-msg">Do you want to go first or second?</div><div class="mi-btns"><button type="button" data-v="0">Go first</button><button type="button" class="mi-b2" data-v="1">Go second</button></div>');
+      s2.querySelector('.mi-btns').onclick=function(e){var bt=e.target.closest('button');if(bt)res(+bt.dataset.v)};var iv=setInterval(function(){if(skipped){clearInterval(iv);res(0)}},200)})}
+    else{first=Math.random()<.75?1:0;stage('<h2>CPU won the roll</h2><div class="mi-row"><div class="mi-pl">'+av('cpu')+'<div class="mi-nm">CPU</div></div></div><div class="mi-msg">CPU chooses to go '+(first===1?'first':'second')+'.</div>');await wait(1500)}}
+  if(skipped)return first;
+  stage('<div class="mi-vsw"><div class="mi-band"></div><div class="mi-side l">'+av('me')+'<div class="mi-nm">'+esc(myName())+'</div></div><div class="mi-bigvs">VS</div><div class="mi-side r">'+av('cpu')+'<div class="mi-nm">CPU</div></div></div>');await wait(1900);
+  return first}
+async function seqB(n,n2,firstTxt){if(skipped||!ov){close();return}
+  var st=stage('<div class="mi-msg" style="position:absolute;top:14%">Drawing cards…</div>'),m=Math.max(n,n2);
+  for(var i=0;i<m;i++){[[0,i<n],[1,i<n2]].forEach(function(q){if(!q[1])return;var c=document.createElement('div');c.className='mi-fly';st.appendChild(c);var dx=(i-(m-1)/2)*44;
+      requestAnimationFrame(function(){requestAnimationFrame(function(){c.style.transform='translate('+dx+'px,'+(q[0]===0?'38vh':'-38vh')+') rotate('+(q[0]===0?(i-2)*4:180+(i-2)*4)+'deg)'})})});await wait(160);if(skipped)break}
+  await wait(700);if(!skipped){stage('<div class="mi-tag">'+esc(TAGS[Math.random()*TAGS.length|0])+'</div>');await wait(1950)}
+  if(!skipped){stage('<div class="mi-turn">TURN 1</div><div class="mi-sub">'+firstTxt+'</div>');await wait(1300)}
+  close()}
+async function vsSlide(lh,ln,rh,rn){stage('<div class="mi-vsw"><div class="mi-band"></div><div class="mi-side l">'+lh+'<div class="mi-nm">'+esc(ln)+'</div></div><div class="mi-bigvs">VS</div><div class="mi-side r">'+rh+'<div class="mi-nm">'+esc(rn)+'</div></div></div>');await wait(1900)}
+window.__MI={open:function(){open()},close:close,stage:stage,die:die,wait:wait,esc:esc,avx:avx,seqB:seqB,vsSlide:vsSlide,isOpen:function(){return !!ov},skipped:function(){return skipped}};
+/* phase B: deal, tagline, turn 1 */
+async function phaseB(go,g){if(skipped||!ov){close();go();return}
+  var st=stage('<div class="mi-msg" style="position:absolute;top:18%">Drawing cards…</div>'),n=(g&&g.p&&g.p[0].hand.length)||5,n2=(g&&g.p&&g.p[1].hand.length)||5;
+  for(var i=0;i<Math.max(n,n2);i++){[[0,i<n],[1,i<n2]].forEach(function(q){if(!q[1])return;var c=document.createElement('div');c.className='mi-fly';st.appendChild(c);var dx=(i-(Math.max(n,n2)-1)/2)*44;
+      requestAnimationFrame(function(){requestAnimationFrame(function(){c.style.transform='translate('+dx+'px,'+(q[0]===0?'38vh':'-38vh')+') rotate('+(q[0]===0?(i-2)*4:180+(i-2)*4)+'deg)'})})});await wait(160);if(skipped)break}
+  await wait(700);if(!skipped){stage('<div class="mi-tag">'+esc(TAGS[Math.random()*TAGS.length|0])+'</div>');await wait(1950)}
+  if(!skipped){var me=(g?g.cur0:0)===0;stage('<div class="mi-turn">TURN 1</div><div class="mi-sub">'+(me?(myName()==='You'?'You go first':esc(myName())+' goes first'):'CPU goes first')+'</div>');await wait(1300)}
+  close();go()}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#vsN');if(!b||!document.body.classList.contains('site'))return;
+  if(window.__introOk){window.__introOk=0;return}
+  e.preventDefault();e.stopImmediatePropagation();if(ov)return;
+  open();phaseA().then(function(first){window.__first=first;window.__hold=function(go,g){phaseB(go,g)};window.__introOk=1;b.click()}).catch(function(){close();window.__introOk=1;b.click()})},true);
+})();
+</script>
 <style id="land">
 @media (orientation:portrait) and (max-width:760px){
  body::after{content:"Rotate your phone to play";position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:#0a1126;color:#fff;font:800 24px/1.3 "Trebuchet MS",system-ui,sans-serif}
@@ -2409,7 +2526,7 @@ function skin(){if(DEV)return;var $=function(i){return document.getElementById(i
  hide($('scn'));hide($('vAg')&&$('vAg').closest('label'));hide($('vB')&&$('vB').closest('label'));hide($('vsA')&&$('vsA').closest('label'));
  var vp=$('vP');if(vp){var L={custom:'Balanced',aggressor:'Aggressive',defender:'Defensive',opportunist:'Opportunist',chaotic:'Chaotic'};Array.prototype.forEach.call(vp.options,function(o){if(L[o.value])o.textContent=L[o.value]});var lb=vp.closest('label');if(lb&&lb.firstChild)lb.firstChild.textContent='CPU style '}
  var go=$('vsN');if(go)go.textContent='START';hide($('vsR'));
- var sp=$('vsS');if(sp){sp.value='1300';try{sp.dispatchEvent(new Event('change'))}catch(e){}hide(sp.closest('label'))}
+ var sp=$('vsS');if(sp){sp.value='2300';try{sp.dispatchEvent(new Event('change'))}catch(e){}hide(sp.closest('label'))}
  hide($('vA')&&$('vA').closest('label'));
  if(t&&!$('vsg')){var g=document.createElement('div');g.id='vsg';g.className='vsg';
    g.innerHTML='<div class="vcol"><h4>Your deck</h4><div class="dlist" id="dlA"></div></div><div class="vmid" id="vmid"></div><div class="vcol"><h4>CPU deck</h4><div class="dlist" id="dlB"></div></div>';
@@ -2448,7 +2565,7 @@ function skin(){if(DEV)return;var $=function(i){return document.getElementById(i
    apply();
    window.__xs=function(g){if(!window.__cust)return;var mz=+$('x_mz').value,xm=+$('x_xm').value,f=$('x_first').value;
      g.p.forEach(function(p){for(var i=0;i<mz&&p.deck.length&&p.mana.length<10;i++){p.mana.push({c:p.deck.shift(),down:false,rest:false,sT:0})}for(var j=0;j<xm&&p.reserve.length<3;j++)p.reserve.push('G')});
-     if(f==='me')g.cur=0;else if(f==='cpu')g.cur=1;try{(g.log||[]).push('Custom rules are on for this game.')}catch(e){}}}
+     try{(g.log||[]).push('Custom rules are on for this game.')}catch(e){}}}
  setTimeout(function(){try{window.__vsl()}catch(e){}},300);setTimeout(function(){try{window.__vsl()}catch(e){}},2500);
  var vm=$('vsM');if(vm){vm.onclick=function(){var fr=document.body.classList.contains('fr');
    var over=fr?!!document.querySelector('#fV .pn b'):(function(){try{return !!(G&&G.over)}catch(e){return false}})();
@@ -2516,7 +2633,7 @@ function boot(){
     if(!db||!window.firebase){useStarters();return}var u=firebase.auth().currentUser;if(!u||u.isAnonymous){useStarters();return}
     ref=firebase.database().ref('players/'+u.uid);
     try{var D=firebase.database(),T=firebase.database.ServerValue.TIMESTAMP;D.ref('.info/connected').on('value',function(s){if(s.val()!==true)return;var mine=D.ref('profiles/'+u.uid+'/conn').push();mine.onDisconnect().remove();D.ref('profiles/'+u.uid+'/seen').onDisconnect().set(T);mine.set(true).catch(function(){})})}catch(e){}
-    ref.once('value').then(function(sn){importDecks(sn.val())}).catch(function(){useStarters()}).then(autoRoom);
+    ref.once('value').then(function(sn){try{var pv=sn.val()||{};window.__me={n:pv.nk||pv.name||'You',p:pv.pic||''}}catch(e){}importDecks(sn.val())}).catch(function(){useStarters()}).then(autoRoom);
     setInterval(poll,800)}).catch(function(){useStarters()})}
 if(document.readyState==='complete')boot();else window.addEventListener('load',boot)})();
 </script>
