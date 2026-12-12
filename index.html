@@ -240,6 +240,32 @@ nav a[aria-current=page]{color:var(--yel);background:var(--bg2);box-shadow:inset
 .cpo.no{opacity:.5}.cpo.no small{color:#ff9b8f}
 @media(max-width:520px){.brand{gap:6px}.hb{padding:4px 9px;font-size:12px}.coin{padding:4px 9px;font-size:12px}}
 .coin[hidden],.hb i[hidden]{display:none!important}
+
+#v-play .pdk{display:flex;align-items:center;gap:16px;max-width:760px;margin:16px 0 22px;padding:14px 18px;border-radius:16px;border:2px solid var(--line);background:var(--bg2)}
+#v-play .pdk .pdx{margin:0}#v-play .pdk .pdx .dbox{--w:64px}
+.pdki{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
+.pdki label{font:800 13px sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}
+.pdki select{font:800 18px inherit;padding:10px 12px;border-radius:10px;width:100%;max-width:360px}
+.modes{display:flex;flex-direction:column;gap:14px;max-width:760px}
+.mode{display:flex;align-items:center;gap:18px;padding:18px 20px;border-radius:18px;border:2px solid var(--line);background:var(--bg2);position:relative;overflow:hidden}
+.mode:before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--mc,#3d7bff)}
+.m-cpu{--mc:#3d7bff}.m-fr{--mc:#ff4d4d}.m-cas{--mc:#ffd23f}.m-rk{--mc:#a46bea}
+.mic{flex:none;width:58px;height:58px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:32px;background:#0a0f24;border:2px solid var(--mc)}
+.mtx{flex:1;min-width:0}.mtx h3{margin:0 0 4px;font-size:20px}.mtx p{margin:0;color:var(--mut);font-size:14px}
+.pbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:150px;padding:16px 28px;border-radius:14px;background:var(--yel);color:#111;border:3px solid #000;box-shadow:0 5px 0 #b38a00,0 8px 18px rgba(0,0,0,.45);font:900 24px/1 "Arial Black","Trebuchet MS",sans-serif;letter-spacing:2px;text-decoration:none;transition:transform .1s,box-shadow .1s}
+.pbtn:hover{transform:translateY(-2px);box-shadow:0 7px 0 #b38a00,0 10px 22px rgba(0,0,0,.5)}
+.pbtn:active{transform:translateY(3px);box-shadow:0 2px 0 #b38a00}
+.pbtn.off{background:#1a2244;color:var(--mut);border-color:var(--line);box-shadow:none;font:800 14px sans-serif;letter-spacing:0;padding:14px 18px;min-width:150px;cursor:default}
+.pbtn.off:hover{transform:none}
+.mode.soon{opacity:.7}
+@media(max-width:600px){.mode{flex-wrap:wrap;gap:12px;padding:16px}.mic{width:48px;height:48px;font-size:26px}.pbtn{width:100%;font-size:22px;padding:15px}.pbtn.off{width:100%}#v-play .pdk{padding:12px}}
+
+#v-play .pdk{gap:24px;padding:18px 24px}
+#v-play .pdk .pdx .dbox{--w:124px}
+.pdki label{font-size:14px}
+#v-play .pdki select{font-size:22px;font-weight:800;padding:14px 16px;border-radius:12px;max-width:420px;border:2px solid var(--line)}
+@media(max-width:600px){#v-play .pdk{gap:16px;padding:14px}#v-play .pdk .pdx .dbox{--w:96px}#v-play .pdki select{font-size:18px;padding:12px}}
+#v-play .pdki select{box-sizing:border-box;min-width:0}
 </style>
 </head>
 <body>
@@ -283,12 +309,12 @@ nav a[aria-current=page]{color:var(--yel);background:var(--bg2);box-shadow:inset
 <section class="view" id="v-play">
 <h1>Play</h1>
 <p class="lead">Choose how you want to duel.</p>
-<div class="pdk"><label for="pdk">Your deck</label><select id="pdk"><option value="">Default deck</option></select><span class="pdx" id="pdx"></span><small id="pdn" style="color:var(--mut)"></small></div>
-<div class="grid">
-<div class="box"><h3>Train vs the CPU</h3><p>Practice against the computer with your decks.</p><a class="btn p" id="pcpu" href="play.html" style="margin-top:10px">Play now</a></div>
-<div class="box"><h3>Play against a friend</h3><p>Create a room and share the code. You both need to be signed in.</p><a class="btn p" id="pfr" href="play.html#friends" style="margin-top:10px">Create or join a room</a></div>
-<div class="box"><h3>Casual play</h3><p>Find a random opponent for a relaxed match. Nothing is at stake.</p><span class="tag">Coming soon</span></div>
-<div class="box"><h3>Ranked play</h3><p>Climb the ranks against other players.</p><span class="tag">Coming soon</span></div>
+<div class="pdk"><span class="pdx" id="pdx"></span><div class="pdki"><label for="pdk">Your deck</label><select id="pdk"><option value="">Default deck</option></select><small id="pdn" style="color:var(--mut)"></small></div></div>
+<div class="modes">
+<div class="mode m-cpu"><span class="mic" aria-hidden="true">🤖</span><div class="mtx"><h3>Train vs the CPU</h3><p>Practice against the computer with your deck.</p></div><a class="pbtn" id="pcpu" href="play.html">PLAY</a></div>
+<div class="mode m-fr"><span class="mic" aria-hidden="true">🤝</span><div class="mtx"><h3>Play against a friend</h3><p>Create a room or join one with a code. You both need to be signed in.</p></div><a class="pbtn" id="pfr" href="play.html#friends">PLAY</a></div>
+<div class="mode m-cas soon"><span class="mic" aria-hidden="true">🎲</span><div class="mtx"><h3>Casual play</h3><p>Find a random opponent for a relaxed match. Nothing is at stake.</p></div><span class="pbtn off">Coming soon</span></div>
+<div class="mode m-rk soon"><span class="mic" aria-hidden="true">🏆</span><div class="mtx"><h3>Ranked play</h3><p>Climb the ranks against other players.</p></div><span class="pbtn off">Coming soon</span></div>
 </div>
 </section>
 
@@ -812,7 +838,7 @@ function fillPD(){var s=$('pdk');if(!s)return;var v=s.value,o='',first='',lk=0;
   for(var i=1;i<=10;i++){var d=DK[i];if(!d||!dkNum(d))continue;var off=PRELAUNCH&&i>3;if(off)lk++;if(!off&&!first)first=String(i);o+='<option value="'+i+'"'+(off?' disabled':'')+'>'+esc(d.name||('Deck '+i))+(off?' (unlocks at launch)':'')+'</option>'}
   if(!o){STD.forEach(function(sd,i){o+='<option value="'+(i+1)+'">'+esc(sd.n)+'</option>'});if(!first)first='1'}s.innerHTML=o;var ok=Array.prototype.some.call(s.options,function(x){return x.value===v&&!x.disabled});s.value=ok?v:first;
   var pd=$('pdn');if(pd)pd.textContent=lk?lk+' deck'+(lk>1?'s':'')+' unlock'+(lk>1?'':'s')+' at launch.':'';syncPD()}
-function syncPD(){var s=$('pdk'),q=s&&s.value?'?deck='+s.value:'',a=$('pcpu'),b=$('pfr');try{var px=$('pdx'),v=s&&s.value,dd=v?(USER?DK[v]:null):null;if(!dd&&v&&STD[v-1]&&!(USER&&DK[v]))dd={cards:STD[v-1].c,box:STD[v-1].b,ace:STD[v-1].a};if(px)px.innerHTML=dd?boxHTML(dd,46):''}catch(e){}if(a)a.href='play.html'+q;if(b)b.href='play.html'+q+'#friends'}
+function syncPD(){var s=$('pdk'),q=s&&s.value?'?deck='+s.value:'',a=$('pcpu'),b=$('pfr');try{var px=$('pdx'),v=s&&s.value,dd=v?(USER?DK[v]:null):null;if(!dd&&v&&STD[v-1]&&!(USER&&DK[v]))dd={cards:STD[v-1].c,box:STD[v-1].b,ace:STD[v-1].a};if(px)px.innerHTML=dd?boxHTML(dd):''}catch(e){}if(a)a.href='play.html'+q;if(b)b.href='play.html'+q+'#friends'}
 {var _s=document.getElementById('pdk');if(_s)_s.onchange=syncPD}
 var FS={p:{},pl:{},f:{},i:{},b:{},c:{},n:{},code:'',uid:null,on:[]},FRMSG='';
 function frR(){return firebase.database().ref()}
