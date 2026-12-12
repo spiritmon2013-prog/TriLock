@@ -236,7 +236,7 @@ select{background:var(--bg2);color:var(--tx);border:1px solid var(--line);border
 <div class="dkh"><input id="dkn" maxlength="30" aria-label="Deck name"><span class="dkc" id="dkc">0 / 50</span><span id="dkst" style="color:var(--mut)"></span></div>
 <div class="dklook"><div class="dkcos"><span class="dkpv" id="dkbi"></span><label>Card back<select id="dkb" aria-label="Card back for this deck"></select></label></div><div class="dkcos"><span class="dkpv" id="dkdi"></span><label>Dice<select id="dkd" aria-label="Dice for this deck"></select></label></div></div>
 <div id="dkl" style="margin-top:10px"></div>
-<div class="row" style="margin-top:12px"><button class="btn p" id="dksv" style="padding:9px 18px">Save deck</button><button class="btn" id="dkcl" style="padding:9px 18px;background:var(--bg2);color:var(--tx);border-color:var(--line)">Clear</button><select id="dkcp" aria-label="Copy this deck to an empty slot"></select></div>
+<div class="row" style="margin-top:12px"><button class="btn p" id="dksv" style="padding:9px 18px">Save deck</button><button class="btn" id="dkcl" style="padding:9px 18px;background:var(--bg2);color:var(--tx);border-color:var(--line)">Clear</button><button class="btn" id="dkrs" style="padding:9px 18px;background:var(--bg2);color:var(--tx);border-color:var(--line)" hidden>Restore starter</button><select id="dkcp" aria-label="Copy this deck to an empty slot"></select></div>
 </div>
 <h2>Add cards</h2>
 <div class="fl"><input id="dq" placeholder="Search by name" aria-label="Search by name"><select id="da" aria-label="Archetype"><option value="">All archetypes</option><option>Wild</option><option>Sea</option><option>Land</option><option>Sky</option></select><select id="dt" aria-label="Type"><option value="">All Types</option><option value="B">Nila (blue)</option><option value="R">Ralka (red)</option><option value="Y">Hema (yellow)</option><option value="W">Alba (white)</option></select><select id="dr" aria-label="Card kind"><option value="">All kinds</option><option value="c">Creature</option><option value="s">Skill</option><option value="sp">Spell</option><option value="fl">Flip Spell</option><option value="tr">Trait</option><option value="d">Domain</option></select></div>
@@ -409,7 +409,8 @@ function seed(){var x=7,r=function(){x=(x*1103515245+12345)%2147483648;return x/
   var ix=D.map(function(_,i){return i});for(var i=ix.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),t=ix[i];ix[i]=ix[j];ix[j]=t}
   ix.forEach(function(k,n){st[D[k][0]]=n<24?'own':n<46?'seen':'unk'})}
 seed();
-function stat(id){if(LIVE)return PK.owned[id]?'own':'unk';return mode===2||(PK&&PK.owned[id])?'own':st[id]}
+var STD=[{"n":"Sea Starter","c":{"SC/1":2,"SC/2":2,"SC/3":2,"SC/13":2,"SC/8":2,"SC/9":2,"SC/11":3,"SC/14":2,"SC/15":2,"SC/16":2,"SC/28":2,"SC/27":2,"SC/29":2,"SSkill/1":3,"SSkill/12":2,"SSkill/8":3,"SSkill/6":1,"Sdomain/1":2,"Sdomain/3":2,"Sdomain/2":2,"SSkill/4":2,"WSkill/1":3,"WSkill/2":1,"WSkill/3":1,"WSkill/4":1}},{"n":"Land Starter","c":{"Lskill/1":3,"Ldomain/1":3,"Ldomain/2":3,"LSkill/10":2,"LSkill/8":3,"Lskill/2":3,"LC/8":3,"LC/9":2,"LC/10":2,"LC/11":2,"LC/12":3,"WSkill/1":3,"WSkill/6":2,"WSkill/7":2,"WSkill/8":2,"LC/23":2,"LC/24":2,"LC/22":2,"LC/5":3,"WSkill/9":3}},{"n":"Sky Starter","c":{"SKC/12":3,"SKC/1":2,"SKC/2":2,"SKC/3":2,"SKC/5":2,"SKC/6":3,"SKC/15":3,"SKdomain/1":3,"SK.SK/1":3,"SK.SK/2":3,"WSkill/5":3,"WSkill/1":2,"WFlipspell/1":2,"Wdomain/4":3,"SK.Trait/2":3,"SK.Spell/1":3,"SK.SK/7":3,"SK.Spell/2":3,"SK.Spell/4":2}}],SOWN={};STD.forEach(function(d){for(var k in d.c)SOWN[k]=1});
+function stat(id){if(LIVE&&USER)return PK.owned[id]?'own':'unk';if(LIVE)return SOWN[id]?'own':'unk';return mode===2||(PK&&PK.owned[id])||SOWN[id]?'own':'unk'}
 var g=document.getElementById('cg'),qq=document.getElementById('q');
 function render(){
   var q=qq.value.trim().toLowerCase(),fa=document.getElementById('fa').value,ft=document.getElementById('ft').value,fr=document.getElementById('fr').value,fs=document.getElementById('fs').value;
@@ -607,6 +608,7 @@ function dkLook(d){['B','D'].forEach(function(k){var sel=$(k==='B'?'dkb':'dkd'),
   COS[k].forEach(function(it){o+='<option value="'+it.id+'"'+(it.id===cur?' selected':'')+'>'+esc(it.n)+'</option>'});if(sel.innerHTML!==o)sel.innerHTML=o;sel.value=cur});
   $('dkbi').innerHTML='<img alt="" src="'+BK+'">';$('dkdi').innerHTML=DKDIE}
 function renderDK(){
+  {var _rs=$('dkrs');if(_rs){_rs.hidden=dslot>3;if(STD[dslot-1])_rs.textContent='Restore '+STD[dslot-1].n}}
   if(!canAll())dsrc='mine';else if(!LIVE&&!window.__dkInit){dsrc='all';window.__dkInit=1}
   $('dkmode').hidden=!canAll();$('dm1').classList.toggle('on',dsrc==='mine');$('dm2').classList.toggle('on',dsrc==='all');
   var sh='';for(var i=1;i<=10;i++){var d=DK[i],n=d?dkNum(d):0;sh+='<button data-s="'+i+'" class="'+(i===dslot?'on':'')+'" title="'+esc(d&&d.name||'Empty')+'">'+i+(dsv[i]?'*':'')+'<small>'+n+'/50</small></button>'}
@@ -634,6 +636,7 @@ $('dkn').oninput=function(){dget().name=this.value.slice(0,30);dsv[dslot]=1;var 
 ['dq','da','dt','dr'].forEach(function(i){$(i).addEventListener('input',renderDK)});
 $('dm1').onclick=function(){dsrc='mine';renderDK()};$('dm2').onclick=function(){dsrc='all';renderDK()};
 $('dkb').onchange=function(){dget().back=this.value;dsv[dslot]=1;renderDK()};$('dkd').onchange=function(){dget().dice=this.value;dsv[dslot]=1;renderDK()};
+$('dkrs').onclick=function(){var sd=STD[dslot-1];if(!sd)return;var d=dget();if(dkNum(d)&&!confirm('Replace this deck with the '+sd.n+'?'))return;d.name=sd.n;d.cards={};for(var k in sd.c)d.cards[k]=sd.c[k];dsv[dslot]=1;renderDK();msg(sd.n+' restored. Press Save deck to keep it.')};
 $('dkcl').onclick=function(){var d=dget();d.cards={};dsv[dslot]=1;renderDK()};
 $('dkcp').onchange=function(){var t=+this.value;if(!t)return;var d=DK[dslot];if(!d)return;DK[t]={name:d.name,cards:JSON.parse(JSON.stringify(d.cards)),back:d.back||null,dice:d.dice||null};dsv[t]=1;dslot=t;msg('Copied. Press Save deck to keep it.');renderDK()};
 function saveDK(){var d=DK[dslot];if(!d)return;var n=dkNum(d);
@@ -665,7 +668,7 @@ function pic(){return(PROF&&PROF.pic)||null}
 function imgTag(u,alt,ref){return '<img'+(ref?' referrerpolicy="no-referrer"':'')+' alt="'+alt+'" src="'+esc(u)+'">'}
 function fillPD(){var s=$('pdk');if(!s)return;var v=s.value,o='',first='',lk=0;
   for(var i=1;i<=10;i++){var d=DK[i];if(!d||!dkNum(d))continue;var off=PRELAUNCH&&i>3;if(off)lk++;if(!off&&!first)first=String(i);o+='<option value="'+i+'"'+(off?' disabled':'')+'>'+esc(d.name||('Deck '+i))+(off?' (unlocks at launch)':'')+'</option>'}
-  if(!o)o='<option value="">Default deck</option>';s.innerHTML=o;var ok=Array.prototype.some.call(s.options,function(x){return x.value===v&&!x.disabled});s.value=ok?v:first;
+  if(!o){STD.forEach(function(sd,i){o+='<option value="'+(i+1)+'">'+esc(sd.n)+'</option>'});if(!first)first='1'}s.innerHTML=o;var ok=Array.prototype.some.call(s.options,function(x){return x.value===v&&!x.disabled});s.value=ok?v:first;
   var pd=$('pdn');if(pd)pd.textContent=lk?lk+' deck'+(lk>1?'s':'')+' unlock'+(lk>1?'':'s')+' at launch.':'';syncPD()}
 function syncPD(){var s=$('pdk'),q=s&&s.value?'?deck='+s.value:'',a=$('pcpu'),b=$('pfr');if(a)a.href='play.html'+q;if(b)b.href='play.html'+q+'#friends'}
 {var _s=document.getElementById('pdk');if(_s)_s.onchange=syncPD}
@@ -783,7 +786,11 @@ function load(v){
     PK={packs:v.packs||0,next:v.next||null,owned:{},opened:v.opened||0};
     for(var k in (v.owned||{})){if(K2I[k])PK.owned[K2I[k]]=v.owned[k]}
     DK={};for(var sl in (v.decks||{})){var dd=v.decks[sl],cc={};for(var ck in (dd.cards||{})){if(K2I[ck])cc[K2I[ck]]=dd.cards[ck]}DK[sl]={name:dd.name||'',cards:cc,back:dd.back||null,dice:dd.dice||null}}}
-  RDY=true;if(PROF.games>PROF.seen&&PROF.games>0)playedToday();ui();tick();
+  (function(){var up={},ch=0,none=!Object.keys(DK).some(function(k){return dkNum(DK[k])>0});
+    STD.forEach(function(sd,i){for(var id in sd.c){if((PK.owned[id]||0)<sd.c[id]){PK.owned[id]=sd.c[id];up['owned/'+lskey(id)]=sd.c[id];ch=1}}
+      var sl=String(i+1);if(none&&!(DK[sl]&&dkNum(DK[sl]))){var cc={},cs={};for(var j in sd.c){cc[j]=sd.c[j];cs[lskey(j)]=sd.c[j]}DK[sl]={name:sd.n,cards:cc,back:null,dice:null};up['decks/'+sl]={name:sd.n,cards:cs};ch=1}});
+    if(ch&&DBR)DBR.update(up).catch(function(e){msg('Could not add the starter decks ('+((e&&e.code)||e)+'). Reload the page to try again.')})})();
+  RDY=true;if(PROF.games>PROF.seen&&PROF.games>0)playedToday();ui();tick();try{render()}catch(e){}
 }
 
 function savePic(d){PROF&&(PROF.pic=d);ui();if(LIVE&&USER&&DBR&&RDY){DBR.update({pic:d}).catch(function(e){msg('Could not save the picture ('+((e&&e.code)||e)+').')});
