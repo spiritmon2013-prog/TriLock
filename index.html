@@ -266,6 +266,11 @@ nav a[aria-current=page]{color:var(--yel);background:var(--bg2);box-shadow:inset
 #v-play .pdki select{font-size:22px;font-weight:800;padding:14px 16px;border-radius:12px;max-width:420px;border:2px solid var(--line)}
 @media(max-width:600px){#v-play .pdk{gap:16px;padding:14px}#v-play .pdk .pdx .dbox{--w:96px}#v-play .pdki select{font-size:18px;padding:12px}}
 #v-play .pdki select{box-sizing:border-box;min-width:0}
+
+.dksh{display:flex;align-items:center;gap:12px;margin:12px 0 0;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);cursor:pointer;max-width:620px}
+.dksh.on{border-color:#3ddc84;box-shadow:0 0 0 2px rgba(61,220,132,.35)}
+.dksh input{width:22px;height:22px;accent-color:#3ddc84;flex:none}
+.dkst{display:flex;flex-direction:column;gap:2px}.dkst b{font-size:15px}.dkst small{font-size:12px;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -381,7 +386,7 @@ nav a[aria-current=page]{color:var(--yel);background:var(--bg2);box-shadow:inset
 <div class="slots" id="dks" aria-label="Deck slots"></div>
 <div class="box">
 <div class="dkh"><input id="dkn" maxlength="30" aria-label="Deck name"><span class="dkc" id="dkc">0 / 50</span><span id="dkst" style="color:var(--mut)"></span></div>
-<div class="dklook"><button type="button" class="cpb" data-k="B"><span class="cpv" id="dkbi"></span><span class="cpt"><small>Card back</small><b id="dkbn"></b><em>Tap to change</em></span></button><button type="button" class="cpb" data-k="D"><span class="cpv" id="dkdi"></span><span class="cpt"><small>Dice</small><b id="dkdn"></b><em>Tap to change</em></span></button><button type="button" class="cpb" data-k="X"><span class="cpv" id="dkxi"></span><span class="cpt"><small>Deck box</small><b id="dkxn"></b><em>Tap to change</em></span></button><select id="dkb" hidden></select><select id="dkd" hidden></select><select id="dkxb" hidden></select></div><p class="dkacel" id="dkal" style="max-width:none;margin:8px 0 0"></p><div class="cpm" id="cpm" hidden role="dialog" aria-modal="true" aria-labelledby="cpmt"><div class="cpi"><div class="cph"><h3 id="cpmt"></h3><button type="button" class="btn" id="cpmx" aria-label="Close">✕</button></div><div class="cpg" id="cpmg"></div></div></div>
+<div class="dklook"><button type="button" class="cpb" data-k="B"><span class="cpv" id="dkbi"></span><span class="cpt"><small>Card back</small><b id="dkbn"></b><em>Tap to change</em></span></button><button type="button" class="cpb" data-k="D"><span class="cpv" id="dkdi"></span><span class="cpt"><small>Dice</small><b id="dkdn"></b><em>Tap to change</em></span></button><button type="button" class="cpb" data-k="X"><span class="cpv" id="dkxi"></span><span class="cpt"><small>Deck box</small><b id="dkxn"></b><em>Tap to change</em></span></button><select id="dkb" hidden></select><select id="dkd" hidden></select><select id="dkxb" hidden></select></div><p class="dkacel" id="dkal" style="max-width:none;margin:8px 0 0"></p><label class="dksh" id="dkshl"><input type="checkbox" id="dksh"><span class="dkst"><b>🔗 Share this deck in a room</b><small>Your friend can borrow this deck in a friend room, only for that room. One deck at a time.</small></span></label><div class="cpm" id="cpm" hidden role="dialog" aria-modal="true" aria-labelledby="cpmt"><div class="cpi"><div class="cph"><h3 id="cpmt"></h3><button type="button" class="btn" id="cpmx" aria-label="Close">✕</button></div><div class="cpg" id="cpmg"></div></div></div>
 <div id="dkl" style="margin-top:12px"></div>
 <div class="row" style="margin-top:12px"><button class="btn p" id="dksv" style="padding:9px 18px">Save deck</button><button class="btn" id="dkcl" style="padding:9px 18px;background:var(--bg2);color:var(--tx);border-color:var(--line)">Clear</button><select id="dkcp" aria-label="Copy this deck to an empty slot"></select></div>
 </div>
@@ -767,9 +772,10 @@ function dkLook(d){['B','D'].forEach(function(k){var sel=$(k==='B'?'dkb':'dkd'),
   var xs=$('dkxb'),xc=boxOf(d.box).id,xo='';BOXES.forEach(function(b){xo+='<option value="'+b.id+'">'+esc(b.n)+'</option>'});if(xs.innerHTML!==xo)xs.innerHTML=xo;xs.value=xc;
   $('dkxi').innerHTML=boxHTML(d,92);try{var cb=d.back||'classic',cd=d.dice||'classic';$('dkbn').textContent=(COS.B.filter(function(x){return x.id===cb})[0]||COS.B[0]).n;$('dkdn').textContent=(COS.D.filter(function(x){return x.id===cd})[0]||COS.D[0]).n;$('dkxn').textContent=boxOf(d.box).n}catch(e){}var ai=aceOf(d);$('dkal').textContent=ai?'Ace: '+CBYID[ai][1]+(d.ace&&d.cards[d.ace]?'':' (auto)')+'. Tap \u2605 on a card to change.':'Add cards, then tap \u2605 to pick an ace.'}
 function renderDK(){
+  try{var _sd=DK[dslot];$('dksh').checked=!!(_sd&&_sd.share);$('dkshl').classList.toggle('on',!!(_sd&&_sd.share))}catch(e){}
   if(!canAll())dsrc='mine';else if(!LIVE&&!window.__dkInit){dsrc='all';window.__dkInit=1}
   $('dkmode').hidden=!canAll();$('dm1').classList.toggle('on',dsrc==='mine');$('dm2').classList.toggle('on',dsrc==='all');
-  var sh='';for(var i=1;i<=10;i++){var d=DK[i],n=d?dkNum(d):0;sh+='<button data-s="'+i+'" class="'+(i===dslot?'on':'')+(n?'':' em')+'" title="'+esc(d&&d.name||'Empty slot')+'">'+boxHTML(d,84)+'<b class="sn">'+(n?esc(d.name||('Deck '+i)):'Empty slot')+'</b><span class="sl">'+i+(dsv[i]?'*':'')+'</span><small>'+(n?n+' / 50':'Tap to build')+'</small></button>'}
+  var sh='';for(var i=1;i<=10;i++){var d=DK[i],n=d?dkNum(d):0;sh+='<button data-s="'+i+'" class="'+(i===dslot?'on':'')+(n?'':' em')+'" title="'+esc(d&&d.name||'Empty slot')+'">'+boxHTML(d,84)+'<b class="sn">'+(n&&d.share?'\ud83d\udd17 ':'')+(n?esc(d.name||('Deck '+i)):'Empty slot')+'</b><span class="sl">'+i+(dsv[i]?'*':'')+'</span><small>'+(n?n+' / 50':'Tap to build')+'</small></button>'}
   $('dks').innerHTML=sh;
   var d=DK[dslot]||{name:'',cards:{}},n=dkNum(d);
   var nin=$('dkn');if(document.activeElement!==nin){nin.value=d.name||''}dkLook(d);nin.placeholder='Deck '+dslot;
@@ -809,11 +815,12 @@ $('dkcl').onclick=function(){var d=dget();d.cards={};dsv[dslot]=1;renderDK()};
 $('dkcp').onchange=function(){var t=+this.value;if(!t)return;var d=DK[dslot];if(!d)return;DK[t]={name:d.name,cards:JSON.parse(JSON.stringify(d.cards)),back:d.back||null,dice:d.dice||null,box:d.box||null,ace:d.ace||null};dsv[t]=1;dslot=t;msg('Copied. Press Save deck to keep it.');renderDK()};
 function saveDK(){var d=DK[dslot];if(!d)return;var n=dkNum(d);
   if(LIVE){if(!USER||!DBR||!RDY){msg('Sign in to save decks.');return}
-    var v=null;if(n>0){var cs={};for(var k in d.cards)cs[lskey(k)]=d.cards[k];v={name:(d.name||'Deck '+dslot).slice(0,30),cards:cs};if(d.back)v.back=d.back;if(d.dice)v.dice=d.dice;if(d.box)v.box=d.box;if(d.ace&&d.cards[d.ace])v.ace=d.ace}
-    var o={};o['decks/'+dslot]=v;
+    var v=null;if(n>0){var cs={};for(var k in d.cards)cs[lskey(k)]=d.cards[k];v={name:(d.name||'Deck '+dslot).slice(0,30),cards:cs};if(d.back)v.back=d.back;if(d.dice)v.dice=d.dice;if(d.box)v.box=d.box;if(d.ace&&d.cards[d.ace])v.ace=d.ace;if(d.share)v.share=true}
+    var o={};o['decks/'+dslot]=v;if(v&&v.share){for(var ks in DK)if(+ks!==dslot&&DK[ks]&&dkNum(DK[ks])){DK[ks].share=false;o['decks/'+ks+'/share']=null}}
     DBR.update(o).then(function(){delete dsv[dslot];if(!n)delete DK[dslot];msg('Deck saved.');renderDK()},function(e){msg('Could not save the deck ('+((e&&e.code)||e)+').')})}
   else{try{localStorage.setItem('tl_dk',JSON.stringify(DK))}catch(e){}delete dsv[dslot];msg('Deck saved (preview).');renderDK()}}
 $('dksv').onclick=saveDK;
+$('dksh').onchange=function(){var d=dget();if(this.checked&&!dkNum(d)){this.checked=false;msg('Add cards to this deck first.');return}d.share=this.checked;if(this.checked)for(var k in DK)if(+k!==dslot&&DK[k])DK[k].share=false;dsv[dslot]=1;renderDK();msg(this.checked?'This deck will be shared in your friend rooms. Press Save deck to keep it.':'Sharing turned off. Press Save deck to keep it.')};
 $('dkex').onclick=function(){var d=DK[dslot]||{name:'',cards:{}};var L=['Deck: '+(d.name||'Deck '+dslot)];Object.keys(d.cards).sort(function(a,b){return AO[CBYID[a][4]]-AO[CBYID[b][4]]||num(a)-num(b)}).forEach(function(id){L.push(d.cards[id]+' '+CBYID[id][1])});$('dkx').value=L.join('\n')};
 $('dkim').onclick=function(){var d=dget(),nc={},tot=0,sk=0,un=0;
   $('dkx').value.split(/\r?\n/).forEach(function(l){l=l.trim();if(!l)return;var m=/^deck\s*:\s*(.+)$/i.exec(l);if(m){d.name=m[1].slice(0,30);return}
@@ -1032,7 +1039,7 @@ function load(v){
   else{PROF={name:v.name||randName(),level:v.level||1,xp:v.xp||0,games:v.games||0,wins:v.wins||0,pic:v.pic||null,nk:v.nk||null,fav:v.fav||{},back:v.back||null,dice:v.dice||null,streak:v.streak||0,lastPlay:v.lastPlay||null,seen:v.seen||0,coins:v.coins||0,cos:v.cos||{},ms:v.ms||{},st:v.st||{}};
     PK={packs:v.packs||0,next:v.next||null,owned:{},opened:v.opened||0};
     for(var k in (v.owned||{})){if(K2I[k])PK.owned[K2I[k]]=v.owned[k]}
-    DK={};for(var sl in (v.decks||{})){var dd=v.decks[sl],cc={};for(var ck in (dd.cards||{})){if(K2I[ck])cc[K2I[ck]]=dd.cards[ck]}DK[sl]={name:dd.name||'',cards:cc,back:dd.back||null,dice:dd.dice||null,box:dd.box||null,ace:dd.ace||null}}}
+    DK={};for(var sl in (v.decks||{})){var dd=v.decks[sl],cc={};for(var ck in (dd.cards||{})){if(K2I[ck])cc[K2I[ck]]=dd.cards[ck]}DK[sl]={name:dd.name||'',cards:cc,back:dd.back||null,dice:dd.dice||null,box:dd.box||null,ace:dd.ace||null,share:!!dd.share}}}
   (function(){var up={},ch=0,none=!Object.keys(DK).some(function(k){return dkNum(DK[k])>0});
     STD.forEach(function(sd,i){for(var id in sd.c){if((PK.owned[id]||0)<sd.c[id]){PK.owned[id]=sd.c[id];up['owned/'+lskey(id)]=sd.c[id];ch=1}}
       var sl=String(i+1);if(none&&!(DK[sl]&&dkNum(DK[sl]))){var cc={},cs={};for(var j in sd.c){cc[j]=sd.c[j];cs[lskey(j)]=sd.c[j]}DK[sl]={name:sd.n,cards:cc,back:'classic',dice:'classic',box:sd.b,ace:sd.a};up['decks/'+sl]={name:sd.n,cards:cs,back:'classic',dice:'classic',box:sd.b,ace:sd.a};ch=1}});

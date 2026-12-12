@@ -1579,11 +1579,12 @@ const TABS=['simulate','vs','friends','stats','gallery','decks','cards'];
 (function(){const f=id=>document.getElementById(id);let rm=null,host=0,me={ok:0,d:''},go=null,dk={};
 const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));const msg=t=>{f('fM').textContent=t};
 let bor=null;
-function fill(){const v=f('fD').value;f('fD').innerHTML='<option value="">Random legal deck</option>'+DECKS.map(d=>'<option value="'+d.id+'">'+E(d.name)+'</option>').join('')+(bor?'<option value="borrow">Friend\u2019s shared deck: '+E(bor.n)+'</option>':'');f('fD').value=v;if(f('fD').value!==v)f('fD').value='';blShow()}
+function fill(){const v=f('fD').value;f('fD').innerHTML='<option value="">Random legal deck</option>'+DECKS.map(d=>'<option value="'+d.id+'">'+E(d.name)+'</option>').join('')+(bor?'<option value="borrow">Friend\u2019s shared deck: '+E(bor.n)+'</option>':'');f('fD').value=v;if(f('fD').value!==v)f('fD').value='';if(document.body.classList.contains('site')){if(!f('fD').value&&DECKS[0])f('fD').value=DECKS[0].id;const sd=shDeck();f('fSh').checked=!!sd}blShow();try{window.__fdl&&window.__fdl()}catch(e){}}
 function blShow(){const e=f('fBL');if(!e)return;if(f('fD').value==='borrow'&&bor){const m={};bor.t.split('\n').forEach(l=>{l=l.trim();if(l)m[l]=1});e.hidden=false;e.innerHTML='<b>'+E(bor.n)+'</b> (borrowed, only for this room):<br>'+bor.t.split('\n').filter(Boolean).map(E).join(', ')}else e.hidden=true}
 function myDeck(){const v=f('fD').value;if(v==='borrow')return bor?bor.t:'';const d=DECKS.find(x=>x.id==v);return d?txt(d.id):''}
-function shOk(){const v=f('fD').value;return !!v&&v!=='borrow'&&DECKS.some(x=>x.id==v)}
-function shEmit(){if(!rm)return;const on=f('fSh').checked&&shOk(),d=DECKS.find(x=>x.id==f('fD').value);rm.emit('share',{t:on?txt(d.id):'',n:on?d.name:''}).catch(()=>{})}
+function shDeck(){return document.body.classList.contains('site')?DECKS.find(x=>x.share):null}
+function shOk(){if(document.body.classList.contains('site'))return !!shDeck();const v=f('fD').value;return !!v&&v!=='borrow'&&DECKS.some(x=>x.id==v)}
+function shEmit(){if(!rm)return;const on=f('fSh').checked&&shOk(),d=shDeck()||DECKS.find(x=>x.id==f('fD').value);rm.emit('share',{t:on?txt(d.id):'',n:on?d.name:''}).catch(()=>{})}
 function shSync(){if(f('fSh').checked&&!shOk()){f('fSh').checked=false;msg('Sharing stopped: pick one of your own decks to share it.')}shEmit()}
 function shRe(){if(f('fSh').checked)shEmit()}
 f('fSh').onchange=()=>{if(f('fSh').checked&&!shOk()){f('fSh').checked=false;msg('Pick one of your own decks in the Deck menu first, then switch sharing on.');return}shEmit();if(f('fSh').checked)msg('Sharing "'+(DECKS.find(x=>x.id==f('fD').value)||{}).name+'" with your friend until you leave this room.')}
@@ -1592,7 +1593,7 @@ function lobbyDraw(){if(!rm)return;const ps=rm.peers().filter(p=>p.kind=='viewer
 async function enter(code,h){bor=null;f('fSh').checked=false;fill();try{const r=typeof claude!='undefined'&&await claude.use('room');if(!r){msg('Sign in with Google on the TriLock home page first, then come back to play with a friend.');return}
  rm=await r.join('lh-'+code.toLowerCase());host=h;me.ok=0;go=null;rm.onPeers(c=>{lobbyDraw();if(c.joined&&c.joined.length)shRe();if(c.left&&c.left.some(p=>!p.isMe)&&bor){const was=f('fD').value==='borrow';bor=null;fill();if(was){me.ok=0;f('fR').textContent='Ready';msg('Your friend left, so the shared deck is no longer available.');pub()}}if(go&&c.left&&c.left.some(p=>!p.isMe)){msg('Your friend left. The match ends in 15 seconds if they do not come back.');clearTimeout(lvT);lvT=setTimeout(oppGone,15000)}else if(go&&c.joined&&c.joined.some(p=>!p.isMe)){clearTimeout(lvT);msg('Your friend is connected.')}});rm.on('deck',m=>{dk[m.peer]=m.data&&m.data.t});rm.on('share',m=>{if(rm.peers().some(p=>p.isMe&&p.peer===m.peer))return;const was=f('fD').value==='borrow';if(m.data&&m.data.t){bor={t:String(m.data.t),n:String(m.data.n||'Shared deck').slice(0,30)};fill();msg('Your friend shared a deck: "'+bor.n+'". Pick it in the Deck menu to use it in this room.')}else{bor=null;fill();if(was){me.ok=0;f('fR').textContent='Ready';pub();msg('Your friend stopped sharing their deck.')}}});
  rm.on('go',m=>{if(go&&go.seed==m.data.seed)return;go=m.data;msg('Match started: '+(go.first==(host?0:1)?'you go':'your friend goes')+' first.');mpBegin();fIntroGo(go)});rm.on('iroll',m=>{fIntroRoll(m.data)});rm.on('ich',m=>{fIntroChoice(m.data)});await mpWire(code,h);
- pub();lobbyDraw();if(!h)setTimeout(()=>{if(rm)rm.emit('act',{s:1,a:'sync',i:0}).catch(()=>{})},600);msg('Room '+code.toUpperCase()+(h?': share this code with your friend.':': joined.'))}catch(e){msg('Could not join the room: '+(e&&e.message||e))}}
+ pub();lobbyDraw();try{if(document.body.classList.contains('site')){f('fSh').checked=!!shDeck();setTimeout(shEmit,800)}}catch(e){}if(!h)setTimeout(()=>{if(rm)rm.emit('act',{s:1,a:'sync',i:0}).catch(()=>{})},600);msg('Room '+code.toUpperCase()+(h?': share this code with your friend.':': joined.'))}catch(e){msg('Could not join the room: '+(e&&e.message||e))}}
 f('fC').onclick=()=>{const c=f('fJ').value.trim();enter(/^[a-z0-9]{3,6}$/i.test(c)?c:Array.from({length:5},()=>'abcdefghjkmnpqrstuvwxyz23456789'[Math.random()*31|0]).join(''),1)};
 f('fG').onclick=()=>{const c=f('fJ').value.trim();if(/^[a-z0-9]{3,6}$/i.test(c))enter(c,0);else msg('Enter the room code your friend shared.')};
 f('fD').onchange=()=>{shSync();blShow();pub()};f('fR').onclick=()=>{me.ok=me.ok?0:1;f('fR').textContent=me.ok?'Not ready':'Ready';if(me.ok&&rm){rm.emit('deck',{t:myDeck()}).catch(()=>{})}pub()};
@@ -2328,6 +2329,79 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   open();phaseA().then(function(first){window.__first=first;window.__hold=function(go,g){phaseB(go,g)};window.__introOk=1;b.click()}).catch(function(){close();window.__introOk=1;b.click()})},true);
 })();
 </script>
+
+<script>
+(function(){if(typeof DEV!=='undefined'&&DEV)return;
+var $=function(i){return document.getElementById(i)},E=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+function lay(){var t=$('t-friends');if(!t||$('fcl')||!document.body.classList.contains('site'))return !!$('fcl');
+  var row=t.querySelector('.row'),fC=$('fC'),fJ=$('fJ'),fG=$('fG'),fD=$('fD'),fSh=$('fSh'),fR=$('fR'),fS=$('fS');if(!row||!fC)return false;
+  var box=document.createElement('div');box.className='frw';
+  box.innerHTML='<div class="frc"><h4>⚔️ Challenge a friend</h4><div id="fchi"></div><div id="fcl" class="fcl"><p class="s">Loading your friends…</p></div></div>'
+   +'<div class="frc"><h4>Your deck</h4><div class="dlist frd" id="dlF"></div><p class="fshn" id="fshn"></p></div>'
+   +'<details class="frcode"><summary>Use a room code instead</summary><div class="frcr" id="frcr"></div></details>'
+   +'<div class="frgo" id="frgo"></div>';
+  t.insertBefore(box,row);var cr=$('frcr');cr.appendChild(fC);cr.appendChild(fJ);cr.appendChild(fG);var go=$('frgo');go.appendChild(fR);go.appendChild(fS);if($('fB'))go.appendChild($('fB'));
+  var dl=fD.closest('label');if(dl)dl.style.display='none';var sl=fSh.closest('label');if(sl)sl.style.display='none';row.style.display='none';
+  fC.textContent='Make a private room';
+  $('dlF').addEventListener('click',function(e){var b=e.target.closest('.dt');if(!b)return;fD.value=b.dataset.id;try{fD.onchange&&fD.onchange()}catch(er){}window.__fdl()});
+  $('fcl').addEventListener('click',function(e){var b=e.target.closest('[data-ch]');if(b)chal(b.dataset.ch,b)});
+  $('fchi').addEventListener('click',function(e){var b=e.target.closest('[data-dis]');if(b&&window.firebase&&window.__uid)firebase.database().ref('challenges/'+window.__uid+'/'+b.dataset.dis).remove()});
+  return true}
+window.__fdl=function(){var L=$('dlF'),fD=$('fD');if(!L||!fD||!window.__dk)return;var DK2=(typeof DECKS!=='undefined'?DECKS:[]);
+  DK2.forEach(function(d){if(!Array.prototype.some.call(fD.options,function(o){return o.value===d.id})){var op=document.createElement('option');op.value=d.id;op.textContent=d.name;fD.appendChild(op)}});
+  if(fD.value!=='borrow'&&!DK2.some(function(d){return d.id===fD.value})){var q=(location.search.match(/[?&]deck=(\d+)/)||[])[1],pick=DK2.find(function(d){return d.id==='site-'+q})||DK2[0];if(pick)fD.value=pick.id}
+  var cur=fD.value,h='';DK2.forEach(function(d){h+=window.__dk.tile(d,d.id===cur)});
+  var bo=Array.prototype.find.call(fD.options,function(o){return o.value==='borrow'});if(bo)h+=window.__dk.tile({id:'borrow',name:bo.textContent.replace(/^.*?:\s*/,'')+' (borrowed)',cards:{},box:'black'},cur==='borrow');
+  L.innerHTML=h||'<p class="s">Sign in on the TriLock home page to use your decks.</p>';
+  var sd=(typeof DECKS!=='undefined'?DECKS:[]).find(function(x){return x.share}),n=$('fshn');
+  if(n)n.innerHTML=sd?'🔗 Sharing <b>'+E(sd.name)+'</b> with your friend in this room. Change it in <a href="index.html#decks">Decks</a>.':'Tip: turn on <b>Share this deck in a room</b> in <a href="index.html#decks">Decks</a> to lend a deck to your friend.'};
+var FR={},PR={},CH={};
+function draw(){var L=$('fcl'),I=$('fchi');if(!L)return;var ks=Object.keys(FR);
+  if(!window.__uid){L.innerHTML='<p class="s">Sign in with Google on the <a href="index.html#profile">TriLock home page</a> to challenge your friends.</p>';return}
+  ks.sort(function(a,b){return on(b)-on(a)||nm(a).localeCompare(nm(b))});
+  L.innerHTML=ks.length?ks.map(function(u){var p=PR[u]||{},o=on(u);return '<div class="fci"><span class="fav'+(o?' on':'')+'"'+(p.pic?' style="background-image:url('+p.pic+')"':'')+'>'+(p.pic?'':E(nm(u).charAt(0).toUpperCase()))+'<i></i></span><span class="fcn"><b>'+E(nm(u))+'</b><small>'+(o?'Online':'Offline')+'</small></span><button type="button" class="fcb" data-ch="'+E(u)+'">Challenge</button></div>'}).join('')
+    :'<p class="s">No friends yet. Add friends with their friend code on your <a href="index.html#profile">Profile</a>.</p>';
+  var now=Date.now(),h='';Object.keys(CH).forEach(function(u){var c=CH[u];if(!c||!c.room||now-(c.ts||0)>600000)return;var q=(location.search.match(/[?&]deck=(\d+)/)||[])[1];
+    h+='<div class="fci inc"><span class="fcn"><b>'+E(c.name||'A friend')+' challenged you!</b></span><a class="fcb" href="play.html?'+(q?'deck='+q+'&':'')+'room='+encodeURIComponent(c.room)+'&role=join#friends">Accept</a><button type="button" class="fcb b2" data-dis="'+E(u)+'">Dismiss</button></div>'});
+  if(I)I.innerHTML=h}
+function on(u){var p=PR[u];return p&&p.conn&&Object.keys(p.conn).length?1:0}
+function nm(u){var p=PR[u]||{};return p.name||(FR[u]&&FR[u].name)||'Player'}
+function chal(u,b){if(!window.firebase||!window.__uid)return;var AL='abcdefghjkmnpqrstuvwxyz23456789',rc='';for(var i=0;i<5;i++)rc+=AL[Math.random()*AL.length|0];b.disabled=true;b.textContent='Sending…';
+  var fD=$('fD'),q=fD&&/^site-(\d+)$/.test(fD.value)?fD.value.slice(5):'',nmMe=(window.__me&&window.__me.n)||'A friend';
+  firebase.database().ref('challenges/'+u+'/'+window.__uid).set({room:rc,name:nmMe,ts:firebase.database.ServerValue.TIMESTAMP}).then(function(){location.href='play.html?'+(q?'deck='+q+'&':'')+'room='+rc+'&role=host#friends'},function(){b.disabled=false;b.textContent='Challenge';alert('Could not send the challenge.')})}
+window.__frBoot=function(){if(!window.firebase||!window.__uid||window.__frOn)return;window.__frOn=1;var D=firebase.database();
+  D.ref('friends/'+window.__uid).on('value',function(sn){FR=sn.val()||{};Object.keys(FR).forEach(function(u){if(PR[u]===undefined){PR[u]=null;D.ref('profiles/'+u).on('value',function(ps){PR[u]=ps.val()||{};draw()})}});draw()});
+  D.ref('challenges/'+window.__uid).on('value',function(sn){CH=sn.val()||{};draw()})};
+var tries=0,iv=setInterval(function(){if(lay()||++tries>40){clearInterval(iv);draw();window.__fdl&&window.__fdl();window.__frBoot&&window.__frBoot()}},250);
+setInterval(draw,30000);
+})();
+</script>
+<style id="frcss">
+.frw{display:flex;flex-direction:column;gap:14px}
+.frc{background:#0b1130;border:2px solid #263063;border-radius:16px;padding:12px 14px}
+.frc h4{margin:0 0 10px;font:900 15px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.8px;color:#8d9bc7}
+.fcl{display:flex;flex-direction:column;gap:8px;max-height:240px;overflow-y:auto}
+.fci{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:12px;background:#121a3a;border:2px solid #263063}
+.fci.inc{border-color:#ffd23f;background:#2a2410;margin-bottom:8px}
+.fav{position:relative;width:44px;height:44px;border-radius:50%;flex:none;background:#1d2a6b center/cover no-repeat;display:flex;align-items:center;justify-content:center;font:900 18px sans-serif;color:#fff;border:2px solid #3d7bff}
+.fav i{position:absolute;right:-2px;bottom:-2px;width:13px;height:13px;border-radius:50%;background:#6b7394;border:2px solid #0b1130}.fav.on i{background:#3ddc84}
+.fcn{flex:1;min-width:0;display:flex;flex-direction:column}.fcn b{font:800 15px system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fcn small{font:600 12px system-ui,sans-serif;color:#8d9bc7}
+.fcb{flex:none;padding:9px 16px;border-radius:12px;border:3px solid #000;background:#ffd23f;color:#111;box-shadow:0 4px 0 #b38a00;font:900 14px system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.fci a.fcb,.fcb{color:#111!important}
+.fcb.b2{background:#eef2ff;box-shadow:0 4px 0 #8d9bc7}.fcb:disabled{opacity:.6}
+.frd{flex-direction:row!important;overflow-x:auto;overflow-y:hidden!important;max-height:none!important;padding-bottom:6px!important}
+.frd .dt{flex:none;min-width:210px}
+.fshn{margin:10px 0 0;font:600 13px system-ui,sans-serif;color:#aab6dd}.fshn a,.frc a,.fcl a{color:#ffd23f}
+.frcode{background:#0b1130;border:2px solid #263063;border-radius:16px;padding:0}
+.frcode>summary{cursor:pointer;padding:12px 14px;font:800 14px system-ui,sans-serif;color:#cfd8f5}
+.frcr{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:0 14px 14px}
+body.site #t-friends .frcr>button,body.site #t-friends .frgo>button{padding:12px 20px;border-radius:12px;border:3px solid #000;font:800 15px system-ui,sans-serif}
+body.site #t-friends #fJ{width:9em!important}
+.frgo{display:flex;gap:12px;flex-wrap:wrap}
+body.site #t-friends .frgo #fS{background:#ffd23f;color:#111;box-shadow:0 4px 0 #b38a00;font-size:18px!important;padding:14px 28px!important}
+body.site #t-friends .frgo #fR{background:#eef2ff;color:#111;box-shadow:0 4px 0 #8d9bc7;font-size:18px!important;padding:14px 28px!important}
+body.site.play .frw{display:none}
+</style>
 <style id="land">
 @media (orientation:portrait) and (max-width:760px){
  body::after{content:"Rotate your phone to play";position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:#0a1126;color:#fff;font:800 24px/1.3 "Trebuchet MS",system-ui,sans-serif}
@@ -2520,7 +2594,7 @@ function skin(){if(DEV)return;var $=function(i){return document.getElementById(i
  try{document.title='TriLock TCG';document.body.classList.add('site');var h=document.querySelector('h1');if(h){h.innerHTML='<a class="tlogo" href="index.html" aria-label="TriLock TCG home"><b>Tri</b><b>Lock</b> <b>TCG</b></a>';var n=h.nextElementSibling;if(n&&n.tagName=='P')n.style.display='none'}
  document.querySelectorAll('nav.tabs button').forEach(function(b){var t=b.textContent;if(/Play vs CPU/i.test(t))b.textContent='Train vs CPU';else if(/Play with friends/i.test(t))b.textContent='Play against a friend'});
  var t=document.querySelector('#t-vs');if(t){var h2=t.querySelector('h2');if(h2)h2.innerHTML='<span class="mic2">\ud83e\udd16</span> Train vs the CPU';var p1=t.querySelector('h2+p');if(p1)p1.textContent='Pick your deck and how the CPU plays, then press START.'}
- var tf=document.querySelector('#t-friends');if(tf){var h3=tf.querySelector('h2');if(h3)h3.innerHTML='<span class="mic2 fr2">\ud83e\udd1d</span> Play against a friend';var p2=tf.querySelector('h2+p');if(p2)p2.textContent='Create a room and send the code to your friend, or type their code and press Join. Then pick your deck and press Ready.'}
+ var tf=document.querySelector('#t-friends');if(tf){var h3=tf.querySelector('h2');if(h3)h3.innerHTML='<span class="mic2 fr2">\ud83e\udd1d</span> Play against a friend';var p2=tf.querySelector('h2+p');if(p2)p2.textContent='Challenge a friend from your list (or use a room code), pick your deck and press Ready. The host starts the match.'}
  ['t-vs','t-friends'].forEach(function(id){var sc=$(id);if(sc&&!sc.querySelector('.tback')){var a=document.createElement('a');a.className='tback';a.href='index.html#play';a.textContent='\u2190 Back to the Play menu';sc.appendChild(a)}});
  var hide=function(e){if(e)e.style.display='none'};
  hide($('scn'));hide($('vAg')&&$('vAg').closest('label'));hide($('vB')&&$('vB').closest('label'));hide($('vsA')&&$('vsA').closest('label'));
@@ -2542,6 +2616,7 @@ function skin(){if(DEV)return;var $=function(i){return document.getElementById(i
  var boxH=function(d,rand){var b=BX[(d&&d.box)||'blue']||BX.blue,st='--c:'+b[0]+';--c2:'+b[1]+';--t:'+(b[2]||'#fff')+(b[3]?';--bxg:'+b[3]:''),im=rand?'':imgOf(aceOf(d));
    return '<span class="dbox'+(rand?' rnd':'')+'" style="'+st+'">'+(rand?'<span class="ace q">?</span>':im?'<span class="ace"><img alt="" src="'+im+'"></span>':'')+'<span class="bx"><i>TriLock</i></span></span>'};
  var tile=function(d,on,rand){var n=0;if(!rand)for(var k in d.cards)n+=d.cards[k];return '<button type="button" class="dt'+(on?' on':'')+'" data-id="'+(rand?'':esc(d.id))+'">'+boxH(d,rand)+'<span class="dtn"><b>'+(rand?'Random':esc(d.name))+'</b><small>'+(rand?'A random starter deck':n+' cards')+'</small></span></button>'};
+ window.__dk={tile:tile,boxH:boxH,esc:esc};
  window.__vsl=function(){var A=$('dlA'),B=$('dlB'),pa=$('pA'),pb=$('pB');if(!A||!B||typeof DECKS==='undefined')return;var va=pa&&pa.dataset.v,vb=pb?pb.dataset.v||'':'';
    if(!DECKS.some(function(d){return d.id===va})&&DECKS[0]){va=DECKS[0].id;if(pa){pa.value=pa.dataset.v=va}}
    if(vb&&!DECKS.some(function(d){return d.id===vb})){vb='';if(pb){pb.value=pb.dataset.v=''}}
@@ -2594,7 +2669,7 @@ function importDecks(v){
   Object.keys(dd).sort(function(a,b){return a-b}).forEach(function(s){var d=dd[s]||{},c={},n=0;
     for(var k in (d.cards||{}))if(K[k]){c[K[k]]=d.cards[k];n+=d.cards[k]}
     if(!n)return;if(pre()&&+s>STARTERS){locked++;return}
-    add.push({id:'site-'+s,name:d.name||('Deck '+s),cards:c,box:d.box||null,ace:d.ace?K[lsk(d.ace)]||null:null})});
+    add.push({id:'site-'+s,name:d.name||('Deck '+s),cards:c,box:d.box||null,ace:d.ace?K[lsk(d.ace)]||null:null,share:!!d.share})});
   var lk=locked?locked+' of your decks unlock at the official launch.':'';
   if(!add.length){useStarters(lk?lk+' Playing with the starter decks.':'');return}
   try{var bg=document.getElementById('rBig'),bn=document.getElementById('rBigN');if(bg&&bn){bg.checked=true;bn.value=50}}catch(e){}
@@ -2631,7 +2706,7 @@ function boot(){
   if(typeof claude==='undefined'||typeof POOL==='undefined'||!POOL.length){return setTimeout(boot,500)}
   claude.use('db').then(function(db){
     if(!db||!window.firebase){useStarters();return}var u=firebase.auth().currentUser;if(!u||u.isAnonymous){useStarters();return}
-    ref=firebase.database().ref('players/'+u.uid);
+    ref=firebase.database().ref('players/'+u.uid);window.__uid=u.uid;try{window.__frBoot&&window.__frBoot()}catch(e){}
     try{var D=firebase.database(),T=firebase.database.ServerValue.TIMESTAMP;D.ref('.info/connected').on('value',function(s){if(s.val()!==true)return;var mine=D.ref('profiles/'+u.uid+'/conn').push();mine.onDisconnect().remove();D.ref('profiles/'+u.uid+'/seen').onDisconnect().set(T);mine.set(true).catch(function(){})})}catch(e){}
     ref.once('value').then(function(sn){try{var pv=sn.val()||{};window.__me={n:pv.nk||pv.name||'You',p:pv.pic||''}}catch(e){}importDecks(sn.val())}).catch(function(){useStarters()}).then(autoRoom);
     setInterval(poll,800)}).catch(function(){useStarters()})}
