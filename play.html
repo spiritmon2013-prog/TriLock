@@ -2523,4 +2523,23 @@ if(document.readyState!='loading')go();else document.addEventListener('DOMConten
 function ohr(q){var n=q.hand.length,hh=Math.min(innerHeight*.3,270),w=hh*.726,area=innerWidth-16,ov=n>1?Math.max(10,(n*w-area)/(n-1)):0,sp=Math.min(5,40/Math.max(n,1));
 var c=q.hand.map(function(_,i){var t=i-(n-1)/2;return '<i class="ob" style="--rot:'+(t*sp).toFixed(2)+'deg;--dy:'+(t*t*Math.max(1.2,8.4/n)).toFixed(1)+'px"></i>'}).join('');
 return '<div class="ohr"><b>Opponent\u2019s hand \u00b7 '+n+'</b><span>'+q.hand.map(function(){return '<i></i>'}).join('')+'</span></div><div class="ohand" style="--ov:'+ov.toFixed(0)+'px">'+c+'</div>'}</script>
+<style id="mpmcss">#mpM{display:none}
+body.play.fr #mpM{display:block;position:fixed;left:8px;top:3px;z-index:61}
+#mpM>.t{padding:2px 9px;font-size:11px;line-height:1.2}
+#mpM .pm{display:none;position:absolute;left:0;top:24px;flex-direction:column;gap:4px}
+#mpM.open .pm{display:flex}
+#mpM .pm button{display:block;width:200px;text-align:left;font-size:13px;padding:7px 10px;background:#0a1233;box-shadow:0 2px 10px #000}
+#mpM .pm button.gu{color:#ff8a8a}
+@media (pointer:coarse){#mpM .pm button{width:260px;font-size:17px;padding:12px 14px}#mpM>.t{font-size:14px;padding:5px 12px}}</style>
+<script id="mpmenu">(function(){function go(){if(document.getElementById('mpM'))return;var w=document.createElement('div');w.id='mpM';
+w.innerHTML='<button class="t o sm" id="mpMt">&#9776; Menu</button><div class="pm"><button id="mpMg" class="o gu">Give up</button><button id="mpMl" class="o">Game log</button><button id="mpMf" class="o">Full screen</button><button id="mpMb" class="o">Back to lobby</button></div>';document.body.appendChild(w);
+function over(){var b=document.querySelectorAll('#fV .pn b'),t=b.length?b[b.length-1].textContent:'';return /^(You win!|You lose|Draw)/.test(t)}
+function sync(){var o=over();document.getElementById('mpMg').style.display=o?'none':'block'}
+document.getElementById('mpMt').onclick=function(e){e.stopPropagation();sync();w.classList.toggle('open')};
+document.getElementById('mpMg').onclick=function(){w.classList.remove('open');if(over())return;if(!confirm('Give up this game? It counts as a loss.'))return;if(window.__giveMp)window.__giveMp()};
+document.getElementById('mpMl').onclick=function(){w.classList.remove('open');var d=document.querySelector('#fV>details');if(d)d.open=!d.open};
+document.getElementById('mpMf').onclick=function(){w.classList.remove('open');var d=document,e=d.documentElement;try{if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else if(e.requestFullscreen||e.webkitRequestFullscreen){(e.requestFullscreen||e.webkitRequestFullscreen).call(e)}else alert('Your browser does not allow full screen here. On iPhone: Share, then Add to Home Screen, and open it from there.')}catch(x){}};
+document.getElementById('mpMb').onclick=function(){w.classList.remove('open');var x=document.getElementById('fX');if(x)x.click()};
+document.addEventListener('click',function(e){if(!e.target.closest('#mpM'))w.classList.remove('open')})}
+if(document.readyState!='loading')go();else document.addEventListener('DOMContentLoaded',go)})();</script>
 </body></html>
