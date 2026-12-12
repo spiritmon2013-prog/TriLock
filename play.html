@@ -2365,6 +2365,9 @@ function record(win,mode){
     var core={games:games,wins:(p.wins||0)+(win?1:0),xp:nx,level:Math.floor(nx/100)+1};
     var g=p.lastPlay?gap(p.lastPlay,t):99;if(g>0){ex.streak=g<=2?(p.streak||0)+1:1;ex.lastPlay=t}
     ex.seen=games;
+    try{var wd=new Date(),dy=(wd.getUTCDay()+6)%7,wk=new Date(Date.UTC(wd.getUTCFullYear(),wd.getUTCMonth(),wd.getUTCDate()-dy)).toISOString().slice(0,10),st=p.st||{},
+      sd=st.d&&st.d.t===t?st.d:{t:t,g:0,w:0,f:0,p:0},sw=st.w&&st.w.k===wk?st.w:{k:wk,g:0,w:0,f:0,p:0},fr=mode==='friend'?1:0;
+      sd.g=(sd.g||0)+1;sd.w=(sd.w||0)+(win?1:0);sd.f=(sd.f||0)+fr;sw.g=(sw.g||0)+1;sw.w=(sw.w||0)+(win?1:0);sw.f=(sw.f||0)+fr;ex['st/d']=sd;ex['st/w']=sw}catch(e){}
     return ref.update(core).then(function(){return ref.update(ex)}).catch(function(){})}).catch(function(){})}
 function poll(){
   var b=document.querySelector('.banner.over b,#fV .pn b');
