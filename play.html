@@ -2665,7 +2665,7 @@ document.addEventListener('contextmenu',function(e){if(isCard(e.target)){e.preve
 </script>
 <script id="fbshim">
 (function(){
-var FBC={apiKey:"AIzaSyDjs06rnE6IQg8xmnl6SEZ9942Z0HDfmH4",authDomain:"lockheart-922f8.firebaseapp.com",databaseURL:"https://lockheart-922f8-default-rtdb.europe-west1.firebasedatabase.app",projectId:"lockheart-922f8",storageBucket:"lockheart-922f8.firebasestorage.app",messagingSenderId:"249698478439",appId:"1:249698478439:web:c36494939b14e2ab84a7c2"};
+var FBC={apiKey:"AIzaSyD5qiai8zwH6MUb4ySmiOswSQHj5vGiZQE",authDomain:"trilocktcg-d5a4a.firebaseapp.com",databaseURL:"https://trilocktcg-d5a4a-default-rtdb.europe-west1.firebasedatabase.app",projectId:"trilocktcg-d5a4a",storageBucket:"trilocktcg-d5a4a.firebasestorage.app",messagingSenderId:"213344653425",appId:"1:213344653425:web:fdc3492eda88c718f1cbd0"};
 var B='https://www.gstatic.com/firebasejs/10.12.5/firebase-',boot=null;
 function load(u){return new Promise(function(ok,no){var x=document.createElement('script');x.src=u;x.onload=ok;x.onerror=no;document.head.appendChild(x)})}
 function ready(){if(boot)return boot;
@@ -2676,7 +2676,7 @@ function ready(){if(boot)return boot;
 function clean(d){return d===undefined?null:JSON.parse(JSON.stringify(d))}
 function join(db,me,name){
   var base=db.ref('rooms/'+name),pr=base.child('peers'),ev=base.child('events'),hs={},pcb=[],cur={};
-  function norm(v){var o={};for(var k in(v||{})){var x=v[k]||{};o[k]={peer:k,isMe:k===me,kind:'viewer',presence:{ok:!!x.ok,d:x.d||'',h:!!x.h}}}return o}
+  function norm(v){var o={};for(var k in(v||{})){var x=v[k]||{};o[k]={peer:k,isMe:k===me,kind:'viewer',presence:{ok:!!x.ok,d:x.d||'',h:!!x.h,n:x.n||'',p:x.p||''}}}return o}
   return pr.child(me).set({ok:0,d:'',h:0}).then(function(){
     pr.child(me).onDisconnect().remove();
     setTimeout(function(){
@@ -2687,7 +2687,7 @@ function join(db,me,name){
       peers:function(){return Object.keys(cur).map(function(k){return cur[k]})},
       onPeers:function(f){pcb.push(f)},
       on:function(t,h){(hs[t]=hs[t]||[]).push(h)},
-      presence:function(o){return pr.child(me).set({ok:o&&o.ok?1:0,d:String(o&&o.d||'').slice(0,90),h:o&&o.h?1:0})},
+      presence:function(o){var pp=String(o&&o.p||'');return pr.child(me).set({ok:o&&o.ok?1:0,d:String(o&&o.d||'').slice(0,90),h:o&&o.h?1:0,n:String(o&&o.n||'').slice(0,20),p:pp.length<12000&&/^data:image\//.test(pp)?pp:''})},
       emit:function(t,d){var r=ev.push();return r.set({t:String(t).slice(0,11),p:me,d:clean(d),ts:firebase.database.ServerValue.TIMESTAMP}).then(function(){setTimeout(function(){r.remove().catch(function(){})},30000)})}
     }})}
 function doc(db,p){var r=db.ref('docs/'+p);
