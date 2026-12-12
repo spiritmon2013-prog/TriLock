@@ -199,12 +199,18 @@ select{background:var(--bg2);color:var(--tx);border:1px solid var(--line);border
 .slots button .sl{position:absolute;left:8px;top:6px;font:800 12px sans-serif;color:var(--mut)}
 .slots button small{font-size:12px}
 @media(max-width:640px){.slots{display:flex;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.slots button{flex:none;width:126px}}
+
+nav a{color:#eef2ff;font-size:16px;transition:color .15s,background .15s}
+nav a:hover{color:var(--yel);background:rgba(255,255,255,.06)}
+nav a[aria-current=page]{color:var(--yel);background:var(--bg2);box-shadow:inset 0 0 0 2px var(--yel)}
+@media(max-width:520px){header{gap:8px 12px}nav{order:3;width:100%;justify-content:space-between;gap:0}nav a{padding:7px 6px!important;font-size:14.5px}nav a#pkic{width:36px;height:36px;margin-left:0}}
+@media(max-width:380px){nav a{padding:6px 4px!important;font-size:13.5px}nav a#pkic{width:34px;height:34px}}
 </style>
 </head>
 <body>
 <header>
 <a class="logo" href="#home" aria-label="TriLock TCG home"><b>Tri</b><b>Lock</b> <b>TCG</b></a>
-<nav id="nav"><a href="#play">Play</a><a href="#packs" id="pkic" aria-label="Packs" title="Packs"><svg viewBox="0 0 24 30" width="20" height="25" aria-hidden="true"><path d="M4 3h16l1.5 3-1.5 3v15l1.5 3H2.5L4 24V9L2.5 6z" fill="#3d7bff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 11l1.6 3.4 3.7.4-2.8 2.5.8 3.7-3.3-1.9-3.3 1.9.8-3.7-2.8-2.5 3.7-.4z" fill="#ffd23f" stroke="#000" stroke-width="1" stroke-linejoin="round"/></svg><span id="pkb" hidden>0</span></a><a href="#cards">Collection</a><a href="#decks">Decks</a><a href="#rules">Rules</a><a href="#news">News</a><a href="#profile">Profile</a></nav>
+<nav id="nav"><a href="#play">Play</a><a href="#packs" id="pkic" aria-label="Packs" title="Packs"><svg viewBox="0 0 24 30" width="20" height="25" aria-hidden="true"><path d="M4 3h16l1.5 3-1.5 3v15l1.5 3H2.5L4 24V9L2.5 6z" fill="#3d7bff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 11l1.6 3.4 3.7.4-2.8 2.5.8 3.7-3.3-1.9-3.3 1.9.8-3.7-2.8-2.5 3.7-.4z" fill="#ffd23f" stroke="#000" stroke-width="1" stroke-linejoin="round"/></svg><span id="pkb" hidden>0</span></a><a href="#cards">Collection</a><a href="#decks">Decks</a><a href="#rules">Rules</a><a href="#profile">Profile</a></nav>
 <button class="btn p" id="au" hidden style="padding:6px 16px;font-size:14px;border-width:2px">Sign in</button>
 </header>
 <main>
@@ -425,7 +431,7 @@ select{background:var(--bg2);color:var(--tx);border:1px solid var(--line);border
 
 </main>
 <div id="tst" role="status" style="display:none;position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#1b2550;border:2px solid var(--yel);color:#fff;padding:10px 16px;border-radius:12px;z-index:60;max-width:90vw;text-align:center"></div>
-<footer>TriLock TCG &nbsp;&middot;&nbsp; <a href="#privacy">Privacy</a> &nbsp;&middot;&nbsp; <a href="#terms">Terms</a> &nbsp;&middot;&nbsp; <a href="mailto:spiritmon2013@gmail.com">Contact</a></footer>
+<footer>TriLock TCG &nbsp;&middot;&nbsp; <a href="#news">News</a> &nbsp;&middot;&nbsp; <a href="#privacy">Privacy</a> &nbsp;&middot;&nbsp; <a href="#terms">Terms</a> &nbsp;&middot;&nbsp; <a href="mailto:spiritmon2013@gmail.com">Contact</a></footer>
 <script>
 (function(){
 var views=['home','play','packs','cards','decks','rules','news','profile','privacy','terms'];
