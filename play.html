@@ -2952,7 +2952,7 @@ function poll(){
   if(!b){armed=true;return}
   if(!armed||!ref)return;armed=false;
   var t=b.textContent||'';
-  record(/you win/i.test(t),document.body.classList.contains('fr')?'friend':'cpu')}
+  record(/you win/i.test(t),document.body.classList.contains('fr')?(/[?&]casual=1/.test(location.search)?'casual':'friend'):'cpu')}
 function autoRoom(){var m=location.search.match(/[?&]room=([a-z0-9]{3,6})/i),r=location.search.match(/[?&]role=(host|join)/);
   if(!m||!r)return;var q=(location.search.match(/[?&]deck=(\d+)/)||[])[1];
   location.hash='#friends';window.dispatchEvent(new Event('hashchange'));
@@ -2963,7 +2963,7 @@ function boot(){
   if(typeof claude==='undefined'||typeof POOL==='undefined'||!POOL.length){return setTimeout(boot,500)}
   claude.use('db').then(function(db){
     if(!db||!window.firebase){useStarters();return}var u=firebase.auth().currentUser;if(!u||u.isAnonymous){useStarters();return}
-    ref=firebase.database().ref('players/'+u.uid);window.__uid=u.uid;try{window.__frBoot&&window.__frBoot()}catch(e){}
+    ref=firebase.database().ref('players/'+u.uid);window.__uid=u.uid;try{var _on=firebase.database().ref('rooms/online/peers/'+u.uid);_on.onDisconnect().remove();_on.set({ok:1,d:'',h:0}).catch(function(){})}catch(e){}try{window.__frBoot&&window.__frBoot()}catch(e){}
     try{var D=firebase.database(),T=firebase.database.ServerValue.TIMESTAMP;D.ref('.info/connected').on('value',function(s){if(s.val()!==true)return;var mine=D.ref('profiles/'+u.uid+'/conn').push();mine.onDisconnect().remove();D.ref('profiles/'+u.uid+'/seen').onDisconnect().set(T);mine.set(true).catch(function(){})})}catch(e){}
     ref.once('value').then(function(sn){try{var pv=sn.val()||{};window.__me={n:pv.nk||pv.name||'You',p:pv.pic||''}}catch(e){}importDecks(sn.val())}).catch(function(){useStarters()}).then(autoRoom);
     setInterval(poll,800)}).catch(function(){useStarters()})}
@@ -3137,4 +3137,74 @@ document.getElementById('mpMf').onclick=function(){w.classList.remove('open');va
 document.getElementById('mpMb').onclick=function(){w.classList.remove('open');var x=document.getElementById('fX');if(x)x.click()};
 document.addEventListener('click',function(e){if(!e.target.closest('#mpM'))w.classList.remove('open')})}
 if(document.readyState!='loading')go();else document.addEventListener('DOMContentLoaded',go)})();</script>
+
+<style id="mmcss">
+#mm{position:fixed;inset:0;z-index:99990;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#1c2a6e,#060a1c 70%);color:#fff;font-family:system-ui,"Segoe UI",Roboto,sans-serif;padding:16px;overflow:auto}
+#mm .mmb{width:min(520px,100%);text-align:center}
+#mm .mmlogo{font:900 20px "Arial Black",sans-serif;letter-spacing:3px;color:#ffd23f;text-decoration:none;display:inline-block;margin-bottom:14px}
+#mm h2{font:900 clamp(26px,5vw,40px)/1.1 "Arial Black","Trebuchet MS",sans-serif;margin:8px 0 4px;letter-spacing:1px}
+#mm .mms{color:#aeb9e6;margin:0 0 18px}
+#mm .rad{position:relative;width:170px;height:170px;margin:0 auto 18px}
+#mm .rad i{position:absolute;inset:0;border-radius:50%;border:3px solid #3d7bff;animation:mmPing 2.2s ease-out infinite;opacity:0}
+#mm .rad i:nth-child(2){animation-delay:.7s}#mm .rad i:nth-child(3){animation-delay:1.4s}
+@keyframes mmPing{0%{transform:scale(.35);opacity:1}100%{transform:scale(1.15);opacity:0}}
+#mm .rad .av{position:absolute;inset:42px;border-radius:50%;background:#1d2a6b center/cover no-repeat;border:4px solid #ffd23f;display:flex;align-items:center;justify-content:center;font:900 34px sans-serif;box-shadow:0 0 24px rgba(255,210,63,.6)}
+#mm .rad.found .av{animation:mmFound .5s ease both}@keyframes mmFound{50%{transform:scale(1.25)}}
+#mm .mmt{font:900 34px "Arial Black",sans-serif;color:#ffd23f;margin:0 0 6px}
+#mm .mmn{color:#8fd3a8;font-weight:800;margin:0 0 18px;min-height:1.3em}
+#mm .mmbt{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#mm .mmbt a,#mm .mmbt button{font:900 17px "Arial Black","Trebuchet MS",sans-serif;padding:13px 22px;border-radius:14px;border:3px solid #000;cursor:pointer;text-decoration:none;color:#111;background:#ffd23f;box-shadow:0 5px 0 #b38a00}
+#mm .mmbt .o{background:#e9eeff;box-shadow:0 5px 0 #8d9bc7}
+#mm .mmcpu{display:none;margin:0 0 14px;padding:12px;border-radius:14px;background:rgba(255,255,255,.06);border:2px dashed #3d7bff}
+#mm.slow .mmcpu{display:block}
+#casbar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:99970;background:#ffd23f;color:#111;font:900 14px "Arial Black",sans-serif;padding:8px 16px;border-radius:12px;border:3px solid #000;box-shadow:0 4px 0 #b38a00}
+</style>
+<script id="mmjs">
+(function(){if(typeof DEV!=='undefined'&&DEV)return;
+var Q=location.search,deck=(Q.match(/[?&]deck=(\d+)/)||[])[1]||'',$=function(i){return document.getElementById(i)};
+var E=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+/* ---- inside a casual match: ready up and start automatically ---- */
+if(/[?&]casual=1/.test(Q)&&/[?&]room=/.test(Q)){var host=/role=host/.test(Q),t0=Date.now();
+  var bar=document.createElement('div');bar.id='casbar';bar.textContent='🎲 Casual match: getting ready…';
+  var add=function(){document.body?document.body.appendChild(bar):setTimeout(add,200)};add();
+  var iv=setInterval(function(){var r=$('fR'),st=$('fS');if(document.body.classList.contains('play')||$('mi')){bar.remove();clearInterval(iv);return}
+    if(r&&!r.disabled&&/^Ready$/.test(r.textContent.trim()))r.click();
+    if(host&&st&&!st.disabled)st.click();
+    if(Date.now()-t0>45000){clearInterval(iv);bar.textContent='Your opponent left. Going back…';setTimeout(function(){location.href='play.html?'+(deck?'deck='+deck+'&':'')+'#casual'},1800)}},700);
+  return}
+if(location.hash!=='#casual')return;
+var ui=document.createElement('div');ui.id='mm';
+function me(){return window.__me||{}}
+function avatar(){var m=me();return m.p?'<div class="av" style="background-image:url('+m.p+')"></div>':'<div class="av">'+E(((m.n||'?').trim().charAt(0)||'?').toUpperCase())+'</div>'}
+function paint(state){
+  var back='index.html#play',cpu='play.html'+(deck?'?deck='+deck:'');
+  if(state==='out'){ui.innerHTML='<div class="mmb"><a class="mmlogo" href="index.html">TRILOCK</a><h2>Casual play</h2><p class="mms">Sign in with Google on the TriLock home page to find opponents online.</p><div class="mmbt"><a href="index.html#play">Sign in</a><a class="o" href="'+cpu+'">Play the CPU</a></div></div>';return}
+  ui.innerHTML='<div class="mmb"><a class="mmlogo" href="index.html">TRILOCK</a><div class="rad" id="mmr"><i></i><i></i><i></i>'+avatar()+'</div><h2 id="mmh">Finding an opponent…</h2><p class="mms" id="mms">Casual match: relaxed, no rank at stake.</p><p class="mmt" id="mmt">0:00</p><p class="mmn" id="mmn"></p>'
+   +'<div class="mmcpu"><b>Nobody yet.</b> Keep searching, or play the CPU while you wait.<div class="mmbt" style="margin-top:10px"><a href="'+cpu+'">🤖 Play the CPU</a></div></div>'
+   +'<div class="mmbt"><a class="o" href="'+back+'" id="mmx">Cancel</a></div></div>'}
+function show(){document.body?(document.body.appendChild(ui)):setTimeout(show,100)}
+paint('wait');show();
+var start=Date.now(),tm=setInterval(function(){var s=Math.floor((Date.now()-start)/1000),t=$('mmt');try{var av=ui.querySelector('.rad .av'),m=me();if(av&&m.n&&!av.dataset.ok){av.outerHTML=avatar().replace('class="av"','class="av" data-ok="1"');var nm=$('mms');if(nm)nm.innerHTML='<b style="color:#fff">'+E(m.n)+'</b> · casual match, relaxed, no rank at stake'}}catch(e){}if(t)t.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s>=30)ui.classList.add('slow')},500);
+var go=false,room=null,myQ='',offer=null,uid=null;
+function code(){return Array.from({length:6},function(){return 'abcdefghjkmnpqrstuvwxyz23456789'[Math.random()*31|0]}).join('')}
+function leave(to){if(go)return;go=true;clearInterval(tm);var r=$('mmr');if(r)r.classList.add('found');var h=$('mmh');if(h)h.textContent='Opponent found!';var x=$('mmx');if(x)x.remove();
+  try{firebase.database().ref('rooms/casualq/peers/'+uid).remove()}catch(e){}setTimeout(function(){location.href=to},900)}
+function queue(){return room.peers().filter(function(p){return /^q:\d+/.test(p.presence.d)}).sort(function(a,b){return a.presence.d<b.presence.d?-1:a.presence.d>b.presence.d?1:(a.peer<b.peer?-1:1)})}
+function think(){if(go||!room)return;var q=queue(),n=$('mmn');if(n)n.textContent=q.length>1?(q.length-1)+' other player'+(q.length>2?'s':'')+' searching':'';
+  var i=-1;q.forEach(function(p,k){if(p.isMe)i=k});if(i<0)return;
+  var pi=i%2===0?i+1:i-1,P=q[pi];if(!P)return;
+  if(i%2===0&&!offer){offer={to:P.peer,room:code(),q:P.presence.d,at:Date.now()};room.emit('mmo',offer).catch(function(){});
+    setTimeout(function(){if(offer&&!go&&Date.now()-offer.at>=3900)offer=null},4000)}}
+function joinQ(){claude.use('room').then(function(R){if(!R){paint('out');clearInterval(tm);return}
+  uid=firebase.auth().currentUser.uid;
+  return R.join('casualq').then(function(r){room=r;myQ='q:'+Date.now();
+    r.presence({ok:1,d:myQ,n:(me().n||'').slice(0,20)});
+    r.on('mmo',function(e){var d=e.data||{};if(go||d.to!==uid||d.q!==myQ)return;room.emit('mma',{to:e.peer,room:d.room}).catch(function(){})});
+    r.on('mma',function(e){var d=e.data||{};if(go||d.to!==uid||!offer||offer.room!==d.room||e.peer!==offer.to)return;
+      room.emit('mmg',{to:e.peer,room:d.room}).then(function(){leave('play.html?'+(deck?'deck='+deck+'&':'')+'room='+d.room+'&role=host&casual=1#friends')})});
+    r.on('mmg',function(e){var d=e.data||{};if(go||d.to!==uid)return;leave('play.html?'+(deck?'deck='+deck+'&':'')+'room='+d.room+'&role=join&casual=1#friends')});
+    r.onPeers(think);setInterval(think,1500)})}).catch(function(){paint('out')})}
+joinQ();
+})();
+</script>
 </body></html>
