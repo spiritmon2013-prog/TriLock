@@ -27,7 +27,7 @@ nav a#pkic:hover,nav a#pkic[aria-current=page]{box-shadow:inset 0 0 0 2px var(--
 .rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}.rg .box h3{color:var(--yel)}
 .fr-code{font:900 26px/1 "Arial Black",sans-serif;letter-spacing:3px;color:var(--yel)}
 .fr-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.fr-row:last-child{border-bottom:0}
-.fr-row b{flex:1 1 120px}.fr-row .btn{padding:6px 12px;font-size:13px;border-width:2px;background:var(--bg2);color:var(--tx);border-color:var(--line)}.fr-row .btn.p{background:var(--yel);color:#111;border-color:#000}
+.fr-row b{flex:1 1 120px}.fr-row b small{display:block;font:600 12px inherit;color:var(--mut)}.fr-row b small.on{color:#3ddc84}.fr-av{position:relative;width:44px;height:44px;flex:0 0 44px}.fr-av img,.fr-av .ph{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #000;display:flex;align-items:center;justify-content:center;background:#1b2550;color:#9aa8d4;font:800 18px inherit}.fr-av i{position:absolute;right:-1px;bottom:-1px;width:14px;height:14px;border-radius:50%;border:2px solid var(--bg2);background:#5b6585}.fr-av i.on{background:#3ddc84}.fvs{display:flex;flex-wrap:wrap;gap:10px}.fvs .cardslot{width:96px;cursor:pointer;background:none;font:inherit;font-size:12px;color:var(--mut);padding:0;overflow:hidden}.fvs .cardslot.has{border:2px solid #000}.fvs .cardslot img{width:100%;height:100%;object-fit:cover;display:block}.fvs .cardslot:hover{border-color:var(--yel)}#fvp{position:fixed;inset:0;z-index:60;background:rgba(3,6,16,.85);display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto}#fvp.on{display:flex}#fvr[hidden]{display:none}#pfcc[hidden]{display:none}#fvp .bx{background:var(--bg2);border:2px solid var(--line);border-radius:var(--r);padding:16px;width:min(760px,100%)}#fvp .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;margin-top:12px}#fvp .gr button{padding:0;border:0;background:none;color:var(--tx);cursor:pointer;font:600 11px inherit;text-align:center}#fvp .gr button img{width:100%;aspect-ratio:5/7;object-fit:cover;border-radius:8px;border:2px solid #000;display:block}#fvp .gr button:disabled{opacity:.35;cursor:default}#fvp .gr button:not(:disabled):hover img{border-color:var(--yel)}.fr-row .btn{padding:6px 12px;font-size:13px;border-width:2px;background:var(--bg2);color:var(--tx);border-color:var(--line)}.fr-row .btn.p{background:var(--yel);color:#111;border-color:#000}
 .fr-add{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.fr-add input{flex:1 1 140px;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:8px;font:700 16px inherit;text-transform:uppercase;letter-spacing:2px}
 nav a[aria-current=page]{background:var(--bg2);color:var(--tx);box-shadow:inset 0 0 0 1px var(--line)}
 main{max-width:1000px;margin:0 auto;padding:36px max(20px,4vw) 60px}
@@ -73,7 +73,7 @@ footer{border-top:1px solid var(--line);padding:20px max(20px,4vw);color:var(--m
 @keyframes dash{to{stroke-dashoffset:-15}}
 @media(prefers-reduced-motion:reduce){.tri .node,.alba,.tri .arr.hi{animation:none!important}}
 .pf{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.pf .av{width:96px;height:96px;flex:0 0 auto}
+.pf .av{width:140px;height:140px;flex:0 0 auto;position:relative;cursor:pointer;border-radius:50%;display:block}.pf .av #pav,.pf .av #pav svg{width:100%;height:100%;display:block}.pf .av .avc{position:absolute;left:0;right:0;bottom:0;margin:auto;width:44px;height:44px;transform:translate(46px,0);border-radius:50%;background:var(--yel);color:#000;border:3px solid #000;display:flex;align-items:center;justify-content:center;font-size:20px}.pf .av:hover #pav,.pf .av:focus-visible #pav{filter:brightness(.8)}.pf .av:focus-visible{outline:3px solid var(--yel);outline-offset:3px}#pn{cursor:pointer;display:inline-flex;align-items:center;gap:8px}#pn::after{content:"\270E";font-size:18px;color:var(--yel)}#pn:hover{text-decoration:underline}#pn[hidden]{display:none}#nke{margin:6px 0 4px}#nke[hidden]{display:none}
 .pf h2{margin:0}
 .xp{height:12px;border-radius:99px;background:var(--bg);border:1px solid var(--line);overflow:hidden;max-width:320px}
 .xp i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--yel))}
@@ -274,19 +274,14 @@ select{background:var(--bg2);color:var(--tx);border:1px solid var(--line);border
 <p class="row" id="pvr"><button class="btn" id="pv" style="background:var(--bg2);color:var(--tx);border-color:var(--line)">Preview a signed-in profile</button></p></div>
 </div>
 <div id="pi" hidden>
-<div class="pf"><div class="av" id="pav"></div><div><h2 id="pn">Brave Slime</h2><p style="margin:0">Level <b id="pl">7</b> &nbsp;·&nbsp; Rank: <b>Unranked</b></p><div class="xp" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"><i style="width:40%"></i></div><p style="margin:4px 0 0;font-size:14px">40 / 100 XP</p></div></div>
+<div class="pf"><label class="av" for="pf" tabindex="0" title="Click to change your picture" aria-label="Change your profile picture"><div id="pav"></div><span class="avc" aria-hidden="true">&#128247;</span></label><input type="file" id="pf" accept="image/*" hidden><div style="flex:1 1 220px"><p id="nkw" hidden style="color:var(--yel);margin:0 0 4px;font-size:14px">Click your name to choose a nickname.</p><h2 id="pn" role="button" tabindex="0" title="Click to change your nickname">Brave Slime</h2><div id="nke" hidden><div class="row"><input id="nki" maxlength="16" autocomplete="off" spellcheck="false" aria-label="Nickname" placeholder="Your nickname" style="flex:1 1 160px;max-width:240px;background:var(--bg);color:var(--tx);border:2px solid var(--line);border-radius:10px;padding:8px 12px;font:inherit"><button class="btn p" id="nks" style="padding:8px 16px">Save</button><button class="btn" id="nkx" style="padding:8px 14px;background:var(--bg2);color:var(--tx);border-color:var(--line)">Cancel</button></div><p style="margin:6px 0 0;font-size:13px">3 to 16 letters or numbers (spaces, - and _ are fine). Every nickname is unique. Please keep it friendly.</p></div><p id="pfc" style="margin:2px 0 0;font-size:14px;color:var(--mut)">Friend code: <b id="pfcv" style="font-family:monospace;letter-spacing:2px;color:var(--yel);font-size:16px">------</b> <button id="pfcc" class="btn" style="padding:2px 10px;font-size:12px;border-width:2px;background:var(--bg2);color:var(--tx);border-color:var(--line);margin-left:4px">Copy</button></p>
+<p id="nkm" role="status" style="margin:4px 0 0;font-size:14px;color:var(--yel)"></p><p style="margin:0">Level <b id="pl">7</b> &nbsp;·&nbsp; Rank: <b>Unranked</b></p><div class="xp" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"><i style="width:40%"></i></div><p style="margin:4px 0 0;font-size:14px">40 / 100 XP</p></div></div>
 <h2>Your stats</h2>
 <div class="st"><div class="box"><b id="s1">12 / 295</b>Cards found</div><div class="box"><b id="s2">14</b>Games played</div><div class="box"><b id="s3">8</b>Wins</div><div class="box"><b id="s4">Ready</b>Daily pack</div></div>
-<h2>Profile picture</h2>
-<div class="row"><label class="btn p" for="pf" style="cursor:pointer;padding:9px 18px">Choose a picture</label><input type="file" id="pf" accept="image/*" hidden><button class="btn" id="pg" style="background:var(--bg2);color:var(--tx);border-color:var(--line);padding:9px 18px">Use my Google photo</button></div>
-<p style="margin-top:8px;font-size:14px">Pick any picture you like. It is cropped to a small square and saved to your account. Please keep it friendly.</p>
-<h2>Nickname</h2>
-<div class="row"><select id="n1" aria-label="First word"></select><select id="n2" aria-label="Second word"></select></div>
-<p style="margin-top:8px;font-size:14px">Nicknames are made from word lists, so no typing is needed.</p>
-<h2>Favorite card</h2>
-<div class="cardslot">Pick one from your collection</div>
-<h2>Deck slots</h2>
-<div class="box"><p><b id="dsl">0</b> / 10 slots used. Every account has 10 deck slots in total. The 3 starter decks will use the first 3, so you can build 7 more.</p><a class="btn p" href="#decks" style="padding:8px 16px;margin-top:6px">Open the deck builder</a></div>
+<h2>Favorite cards</h2>
+<div class="fvs" id="fvs"></div>
+<p style="margin-top:8px;font-size:14px">Click a slot to pick a card from your collection.</p>
+<div id="fvp" role="dialog" aria-modal="true" aria-label="Pick a favorite card"><div class="bx"><div class="row" style="justify-content:space-between"><h3 style="margin:0" id="fvt">Pick a card</h3><button class="btn" id="fvx" style="padding:6px 14px;background:var(--bg2);color:var(--tx);border-color:var(--line)">Close</button></div><div class="row" style="margin-top:10px"><input id="fvq" placeholder="Search by name" aria-label="Search by name" style="flex:1 1 200px;background:var(--bg);color:var(--tx);border:2px solid var(--line);border-radius:10px;padding:8px 12px;font:inherit"><button class="btn" id="fvr" style="padding:8px 14px;background:var(--bg2);color:var(--tx);border-color:var(--line)">Empty this slot</button></div><p id="fve" style="margin:10px 0 0" hidden>You have no cards yet. Open a pack first!</p><div class="gr" id="fvg"></div></div></div>
 <h2>Friends</h2>
 <div class="box" id="frs"><p>Friends work on the live site once you are signed in.</p></div>
 <h2>Recent matches</h2>
@@ -308,7 +303,9 @@ select{background:var(--bg2);color:var(--tx);border:1px solid var(--line);border
 <li><b>Sign-in:</b> when you sign in with Google, Google tells us your account ID, name, email address and photo link. This sign-in record is kept by Firebase Authentication, a Google service.</li>
 <li><b>Your game data:</b> your nickname, level and XP, games and wins, packs and pack timer, the cards you own, your decks, and the profile picture you choose. It is saved in Firebase Realtime Database, a Google service, on servers in Belgium.</li>
 <li><b>Playing with a friend:</b> a random player ID, your deck name and your game moves are shared with the other player and kept only for a short time, so the match can run. This data has no name, email or picture.</li>
-<li><b>Your profile picture:</b> if you upload one, it is shrunk to a small image and saved in your account. For now only you can see it.</li>
+<li><b>Your nickname:</b> it is saved in a list of used nicknames, so no two players can have the same one. Other players can see it.</li>
+<li><b>Your profile picture:</b> if you upload one, it is shrunk to a small image and saved in your account. Your friends see a smaller copy next to your name.</li>
+<li><b>Online status:</b> while you have the site open, your friends can see that you are online, and afterwards when you were last online.</li>
 </ul>
 <p>If you only play the starter decks without signing in, we save nothing about you.</p>
 <h2>Why we save it</h2>
@@ -440,9 +437,58 @@ render();
 var pav=document.getElementById('pav');
 pav.innerHTML='<svg viewBox="0 0 64 64" aria-label="Profile picture placeholder"><circle cx="32" cy="32" r="30" fill="#1b2550" stroke="#000" stroke-width="3"/><circle cx="32" cy="25" r="10" fill="#9aa8d4"/><path d="M12 54c3-12 12-17 20-17s17 5 20 17c-6 6-13 8-20 8s-14-2-20-8Z" fill="#9aa8d4"/></svg>';
 var A=['Brave','Swift','Quiet','Lucky','Fierce','Sneaky','Mighty','Clever'],B=['Slime','Drake','Eel','Owl','Golem','Wisp','Kraken','Fox'];
-var n1=document.getElementById('n1'),n2=document.getElementById('n2'),pn=document.getElementById('pn');
-A.forEach(function(x){n1.add(new Option(x,x))});B.forEach(function(x){n2.add(new Option(x,x))});
-function nn(){pn.textContent=n1.value+' '+n2.value;if(LIVE&&USER&&PROF&&DBR){PROF.name=pn.textContent;DBR.update({name:PROF.name}).catch(function(){})}}n1.onchange=n2.onchange=nn;
+var pn=document.getElementById('pn'),nki=document.getElementById('nki'),nkm=document.getElementById('nkm');
+var NKBAD=['fuck','shit','bitch','cunt','nigg','fag','whore','slut','dick','pussy','porn','sex','nazi','hitler','rape','puta','mierda','coño','cono','polla','joder','merda','caralho','foda','admin','moderator','trilock'];
+function nkKey(x){return String(x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'')}
+function nkClean(x){return String(x).replace(/\s+/g,' ').trim()}
+function nkCheck(x){if(x.length<3)return 'Use at least 3 characters.';if(x.length>16)return 'Use 16 characters or fewer.';
+  if(!/^[A-Za-z0-9À-ÿ _-]+$/.test(x))return 'Use only letters, numbers, spaces, - and _.';
+  var k=nkKey(x);if(k.length<3)return 'Use at least 3 letters or numbers.';
+  for(var i=0;i<NKBAD.length;i++)if(k.indexOf(nkKey(NKBAD[i]))>=0)return 'That nickname is not allowed. Try another.';return ''}
+function nkMsg(t){nkm.textContent=t||''}
+function nkSave(){var x=nkClean(nki.value),bad=nkCheck(x);nki.value=x;if(bad){nkMsg(bad);return}
+  if(!(LIVE&&USER&&PROF&&DBR&&RDY)){pn.textContent=x;nkClose();nkMsg('Nickname changed (preview).');return}
+  var k=nkKey(x),me=USER.uid,old=PROF.nk||null,R=firebase.database().ref();
+  if(x===PROF.name&&k===old){nkMsg('That is already your nickname.');return}
+  var b=document.getElementById('nks');b.disabled=true;nkMsg('Checking...');
+  R.child('names/'+k).transaction(function(cur){return(cur===null||cur===me)?me:undefined},function(err,ok){
+    if(err||!ok){b.disabled=false;nkMsg(err?'Could not check the nickname ('+(err.code||err.message||err)+'). Try again later.':'Someone already has that nickname. Try another.');return}
+    var o={};o['players/'+me+'/name']=x;o['players/'+me+'/nk']=k;o['profiles/'+me+'/name']=x;if(old&&old!==k)o['names/'+old]=null;
+    R.update(o).then(function(){PROF.name=x;PROF.nk=k;b.disabled=false;nkClose();nkMsg('Nickname saved!');ui()},
+      function(e){b.disabled=false;nkMsg('Could not save the nickname ('+((e&&e.code)||e)+').')})})}
+function nkOpen(){pn.hidden=true;$('nkw').hidden=true;document.getElementById('nke').hidden=false;nki.value=pn.textContent==='Loading...'?'':pn.textContent;nkMsg('');nki.focus();nki.select()}
+function nkClose(){document.getElementById('nke').hidden=true;pn.hidden=false;if(PROF)$('nkw').hidden=!!PROF.nk}
+pn.onclick=nkOpen;pn.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();nkOpen()}});
+document.getElementById('nkx').onclick=function(){nkClose();nkMsg('')};
+document.querySelector('.pf .av').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();document.getElementById('pf').click()}});
+document.getElementById('nks').onclick=nkSave;
+function pfcShow(c){var e=document.getElementById('pfcv');if(e)e.textContent=c||'------';var b=document.getElementById('pfcc');if(b)b.hidden=!c}
+document.getElementById('pfcc').onclick=function(){var c=document.getElementById('pfcv').textContent,b=this;if(!/^[A-Z0-9]{6}$/.test(c))return;var ok=function(){b.textContent='Copied!';setTimeout(function(){b.textContent='Copy'},1500)};if(navigator.clipboard)navigator.clipboard.writeText(c).then(ok,function(){});else{try{var t=document.createElement('textarea');t.value=c;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();ok()}catch(e){}}};
+var FAVN=5,fvSlot=0,FVP={};try{FVP=JSON.parse(localStorage.getItem('tl_fav')||'{}')}catch(e){}
+function favs(){return(LIVE&&PROF)?(PROF.fav||(PROF.fav={})):FVP}
+function renderFav(){var el=document.getElementById('fvs');if(!el)return;var f=favs(),h='';
+  for(var i=1;i<=FAVN;i++){var id=f[i];h+=(id&&TH[id])?'<button class="cardslot has" data-f="'+i+'" title="'+esc((CBYID[id]||[])[1]||'')+' (click to change)"><img alt="'+esc((CBYID[id]||[])[1]||'Card')+'" src="'+TH[id]+'"></button>':'<button class="cardslot" data-f="'+i+'">+<br>Pick a card</button>'}
+  el.innerHTML=h}
+function fvOpen(i){fvSlot=i;document.getElementById('fvt').textContent='Favorite slot '+i;document.getElementById('fvq').value='';document.getElementById('fvr').hidden=!favs()[i];fvGrid();document.getElementById('fvp').classList.add('on');document.getElementById('fvq').focus()}
+function fvClose(){document.getElementById('fvp').classList.remove('on')}
+function fvGrid(){var q=document.getElementById('fvq').value.trim().toLowerCase(),f=favs(),used={},h='',n=0,any=0;
+  for(var k in f)if(+k!==fvSlot&&f[k])used[f[k]]=1;
+  D.forEach(function(c){var id=c[0];if(LIVE&&!(PK.owned&&PK.owned[id]))return;any++;if(q&&c[1].toLowerCase().indexOf(q)<0)return;n++;
+    h+='<button data-id="'+id+'"'+(used[id]?' disabled title="Already in another slot"':'')+'><img loading="lazy" alt="" src="'+TH[id]+'">'+esc(c[1])+'</button>'});
+  document.getElementById('fvg').innerHTML=h;document.getElementById('fve').hidden=any>0}
+function fvSet(id){var f=favs();if(id)f[fvSlot]=id;else delete f[fvSlot];fvClose();renderFav();
+  if(LIVE&&USER&&DBR&&RDY){var o={};o['fav/'+fvSlot]=id||null;DBR.update(o).catch(function(e){msg('Could not save your favorite card ('+((e&&e.code)||e)+').')})}
+  else{try{localStorage.setItem('tl_fav',JSON.stringify(FVP))}catch(e){}}}
+document.getElementById('fvs').onclick=function(e){var b=e.target.closest('button[data-f]');if(b)fvOpen(+b.dataset.f)};
+document.getElementById('fvg').onclick=function(e){var b=e.target.closest('button[data-id]');if(b&&!b.disabled)fvSet(b.dataset.id)};
+document.getElementById('fvx').onclick=fvClose;document.getElementById('fvr').onclick=function(){fvSet(null)};
+document.getElementById('fvq').addEventListener('input',fvGrid);
+document.getElementById('fvp').addEventListener('click',function(e){if(e.target.id==='fvp')fvClose()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')fvClose()});
+function smallPic(d,cb){if(!d)return cb(null);var im=new Image;im.onload=function(){var c=document.createElement('canvas');c.width=c.height=64;c.getContext('2d').drawImage(im,0,0,64,64);cb(c.toDataURL('image/jpeg',0.75))};im.onerror=function(){cb(null)};im.src=d}
+
+nki.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();nkSave()}else if(e.key==='Escape'){nkClose();nkMsg('')}});
+nki.addEventListener('input',function(){nkMsg('')});
 function show(on){document.getElementById('po').hidden=on;document.getElementById('pi').hidden=!on}
 document.getElementById('pv').onclick=function(){show(true)};
 document.getElementById('po2').onclick=function(){show(false)};
@@ -559,12 +605,12 @@ var K2I={};D.forEach(function(c){K2I[lskey(c[0])]=c[0]});
 var tt=null;function msg(t){document.querySelectorAll('.am').forEach(function(e){e.textContent=t||''});var T=document.getElementById('tst');T.textContent=t||'';T.style.display=t?'block':'none';clearTimeout(tt);if(t)tt=setTimeout(function(){T.style.display='none'},10000)}
 function $(i){return document.getElementById(i)}
 function blank(){return{packs:0,next:null,owned:{},opened:0}}
-function randName(){return rnd(A)+' '+rnd(B)}
+function randName(){return 'Player'+(1000+Math.floor(Math.random()*9000))}
 function signIn(){msg('');var pr=new firebase.auth.GoogleAuthProvider();
   firebase.auth().signInWithPopup(pr).catch(function(e){
     if(e&&(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'))firebase.auth().signInWithRedirect(pr);
     else if(e&&e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')msg(e.code==='auth/unauthorized-domain'?'This website address is not approved for sign-in in Firebase yet.':'Sign-in problem ('+(e.code||e.message)+'). Please try again.')})}
-function pic(){return(PROF&&PROF.pic)||(USER&&USER.photoURL)||null}
+function pic(){return(PROF&&PROF.pic)||null}
 function imgTag(u,alt,ref){return '<img'+(ref?' referrerpolicy="no-referrer"':'')+' alt="'+alt+'" src="'+esc(u)+'">'}
 function fillPD(){var s=$('pdk');if(!s)return;var v=s.value,o='',first='',lk=0;
   for(var i=1;i<=10;i++){var d=DK[i];if(!d||!dkNum(d))continue;var off=PRELAUNCH&&i>3;if(off)lk++;if(!off&&!first)first=String(i);o+='<option value="'+i+'"'+(off?' disabled':'')+'>'+esc(d.name||('Deck '+i))+(off?' (unlocks at launch)':'')+'</option>'}
@@ -572,26 +618,37 @@ function fillPD(){var s=$('pdk');if(!s)return;var v=s.value,o='',first='',lk=0;
   var pd=$('pdn');if(pd)pd.textContent=lk?lk+' deck'+(lk>1?'s':'')+' unlock'+(lk>1?'':'s')+' at launch.':'';syncPD()}
 function syncPD(){var s=$('pdk'),q=s&&s.value?'?deck='+s.value:'',a=$('pcpu'),b=$('pfr');if(a)a.href='play.html'+q;if(b)b.href='play.html'+q+'#friends'}
 {var _s=document.getElementById('pdk');if(_s)_s.onchange=syncPD}
-var FS={f:{},i:{},b:{},c:{},n:{},code:'',uid:null,on:[]},FRMSG='';
+var FS={p:{},pl:{},f:{},i:{},b:{},c:{},n:{},code:'',uid:null,on:[]},FRMSG='';
 function frR(){return firebase.database().ref()}
 function frDeck(){var s=$('pdk');return s&&s.value?'deck='+s.value+'&':''}
 function frMsg(t){FRMSG=t||'';frRender()}
-function frStop(){FS.on.forEach(function(x){try{x[0].off('value',x[1])}catch(e){}});FS.on=[];FS.f={};FS.i={};FS.b={};FS.c={};FS.code='';FS.uid=null}
+function frStop(){FS.on.forEach(function(x){try{x[0].off('value',x[1])}catch(e){}});for(var pu in FS.pl){try{FS.pl[pu][0].off('value',FS.pl[pu][1])}catch(e){}}FS.pl={};FS.p={};FS.on=[];FS.f={};FS.i={};FS.b={};FS.c={};FS.code='';FS.uid=null}
 function frListen(path,key){var r=frR().child(path),h=r.on('value',function(sn){FS[key]=sn.val()||{};frRender()},function(){FRMSG='Friends are not available yet.';frRender()});FS.on.push([r,h])}
+var PRES=null;
+function presOn(uid){if(PRES&&PRES.uid===uid)return;presOff();var db=firebase.database(),T=firebase.database.ServerValue.TIMESTAMP,cr=db.ref('.info/connected'),mine=null;
+  var h=cr.on('value',function(s){if(s.val()!==true)return;mine=db.ref('profiles/'+uid+'/conn').push();PRES.mine=mine;mine.onDisconnect().remove();db.ref('profiles/'+uid+'/seen').onDisconnect().set(T);mine.set(true).catch(function(){})});
+  PRES={uid:uid,cr:cr,h:h,mine:null}}
+function presOff(){if(!PRES)return;try{PRES.cr.off('value',PRES.h);if(PRES.mine){PRES.mine.onDisconnect().cancel();PRES.mine.remove()}firebase.database().ref('profiles/'+PRES.uid+'/seen').set(firebase.database.ServerValue.TIMESTAMP)}catch(e){}PRES=null}
 function frStart(){
   if(!(LIVE&&USER&&PROF&&RDY)){if(FS.uid)frStop();return}
   if(FS.uid===USER.uid)return;frStop();FS.uid=USER.uid;var me=USER.uid,pr=frR().child('profiles/'+me);
   var go=function(c){FS.code=c;frRender()};
   pr.once('value').then(function(sn){var v=sn.val()||{};
+    presOn(me);if(!!PROF.pic!==!!v.pic)smallPic(PROF.pic,function(sp){pr.update({pic:sp}).catch(function(){})});
     if(v.code){if(v.name!==PROF.name)pr.update({name:PROF.name});return go(v.code)}
     var AL='ABCDEFGHJKMNPQRSTUVWXYZ23456789',tries=0;
     (function mk(){var c='';for(var i=0;i<6;i++)c+=AL[Math.random()*AL.length|0];
       frR().child('codes/'+c).transaction(function(cur){return cur===null?me:undefined},function(err,ok){
         if(err||!ok){if(++tries<6)mk();else frMsg('Could not create your friend code. Try again later.');return}
-        pr.set({name:PROF.name,code:c}).then(function(){go(c)},function(){frMsg('Could not save your friend code.')})})})()
+        pr.update({name:PROF.name,code:c}).then(function(){go(c)},function(){frMsg('Could not save your friend code.')})})})()
   }).catch(function(){frMsg('Friends are not available yet.')});
   frListen('friends/'+me,'f');frListen('inbox/'+me,'i');frListen('blocked/'+me,'b');frListen('challenges/'+me,'c')}
-function frRender(){var el=$('frs');if(!el)return;
+function frOn(u){var p=FS.p[u];return p&&p.conn&&Object.keys(p.conn).length?1:0}
+function frName(u){var p=FS.p[u]||{};return p.name||FS.n[u]||(FS.f[u]||{}).name||'Player'}
+function frSeen(t){if(!t)return 'Offline';var m=Math.round((Date.now()-t)/60000);if(m<2)return 'Online a moment ago';if(m<60)return 'Online '+m+' min ago';var h=Math.round(m/60);if(h<24)return 'Online '+h+' h ago';var d=Math.round(h/24);return d<30?'Online '+d+(d>1?' days':' day')+' ago':'Offline'}
+function frWatch(fk){fk.forEach(function(u){if(FS.pl[u])return;var r=frR().child('profiles/'+u),h=r.on('value',function(sn){FS.p[u]=sn.val()||{};frRender()},function(){});FS.pl[u]=[r,h]});
+  for(var u in FS.pl)if(fk.indexOf(u)<0){try{FS.pl[u][0].off('value',FS.pl[u][1])}catch(e){}delete FS.pl[u];delete FS.p[u]}}
+function frRender(){pfcShow(LIVE?FS.code:'K7P2QX');var el=$('frs');if(!el)return;
   if(!LIVE){el.innerHTML='<p>Friends work on the live site once you are signed in.</p>';return}
   if(!(USER&&PROF)){el.innerHTML='<p>Sign in to add friends.</p>';return}
   var fk=Object.keys(FS.f),ik=Object.keys(FS.i),bk=Object.keys(FS.b),now=Date.now(),h='';
@@ -603,11 +660,14 @@ function frRender(){var el=$('frs');if(!el)return;
   if(ik.length){h+='<h3 style="margin:14px 0 4px">Friend requests</h3>';ik.forEach(function(u){h+='<div class="fr-row"><b>'+esc((FS.i[u]||{}).name||'Player')+'</b><button class="btn p" data-a="accept" data-u="'+u+'">Accept</button><button class="btn" data-a="decline" data-u="'+u+'">Decline</button><button class="btn" data-a="block" data-u="'+u+'">Block</button></div>'})}
   h+='<h3 style="margin:14px 0 4px">Your friends ('+fk.length+' / 50)</h3>';
   if(!fk.length)h+='<p style="margin:0">No friends yet. Add one with their friend code.</p>';
-  fk.forEach(function(u){h+='<div class="fr-row"><b>'+esc((FS.n[u])||(FS.f[u]||{}).name||'Player')+'</b><button class="btn p" data-a="challenge" data-u="'+u+'">Challenge</button><button class="btn" data-a="remove" data-u="'+u+'">Remove</button><button class="btn" data-a="block" data-u="'+u+'">Block</button><button class="btn" data-a="report" data-u="'+u+'">Report</button></div>'});
+  fk.sort(function(a,b){return frOn(b)-frOn(a)||String(frName(a)).localeCompare(frName(b))}).forEach(function(u){var p=FS.p[u]||{},on=frOn(u),nm=frName(u);
+    h+='<div class="fr-row"><span class="fr-av">'+(p.pic?'<img alt="" src="'+esc(p.pic)+'">':'<span class="ph">'+esc(nm.charAt(0).toUpperCase())+'</span>')+'<i class="'+(on?'on':'')+'" title="'+(on?'Online':'Offline')+'"></i></span>'
+     +'<b>'+esc(nm)+'<small class="'+(on?'on':'')+'">'+(on?'Online':frSeen(p.seen))+'</small></b><button class="btn p" data-a="challenge" data-u="'+u+'">Challenge</button><button class="btn" data-a="remove" data-u="'+u+'">Remove</button><button class="btn" data-a="block" data-u="'+u+'">Block</button><button class="btn" data-a="report" data-u="'+u+'">Report</button></div>'});
   if(bk.length){h+='<h3 style="margin:14px 0 4px">Blocked</h3>';bk.forEach(function(u){h+='<div class="fr-row"><b>'+esc(FS.n[u]||'Blocked player')+'</b><button class="btn" data-a="unblock" data-u="'+u+'">Unblock</button></div>'})}
+  if(!window.__frT){window.__frT=setInterval(function(){if(Object.keys(FS.f).length&&!document.hidden)frRender()},60000)}
   var keep=$('frin')&&$('frin').value,act=document.activeElement&&document.activeElement.id==='frin';
   el.innerHTML=h;if(keep){$('frin').value=keep;if(act)$('frin').focus()}
-  fk.concat(bk).forEach(function(u){if(FS.n[u]!==undefined)return;FS.n[u]=null;frR().child('profiles/'+u+'/name').once('value').then(function(sn){if(sn.val()){FS.n[u]=sn.val();frRender()}}).catch(function(){})})}
+  frWatch(fk);bk.forEach(function(u){if(FS.n[u]!==undefined)return;FS.n[u]=null;frR().child('profiles/'+u+'/name').once('value').then(function(sn){if(sn.val()){FS.n[u]=sn.val();frRender()}}).catch(function(){})})}
 function frAccept(u,nm){var me=USER.uid,o={},t=firebase.database.ServerValue.TIMESTAMP;
   o['friends/'+me+'/'+u]={name:(nm||'Player').slice(0,30),ts:t};o['friends/'+u+'/'+me]={name:PROF.name,ts:t};o['inbox/'+me+'/'+u]=null;
   frR().update(o).then(function(){frMsg('Friend added!')},function(){frMsg('Could not add the friend. One of you may already have 50 friends.')})}
@@ -643,13 +703,14 @@ function ui(){
     if(USER){au.className='btn pic';au.setAttribute('aria-label','Open your profile');au.innerHTML=pic()?imgTag(pic(),'',1):'Profile';au.onclick=function(){location.hash='#profile'}}
     else{au.className='btn p';au.removeAttribute('aria-label');au.textContent='Sign in';au.onclick=signIn}
   }
-  $('v-packs').classList.toggle('lock',LIVE&&!USER);$('v-decks').classList.toggle('lock',LIVE&&!USER);$('dsl').textContent=used();
+  $('v-packs').classList.toggle('lock',LIVE&&!USER);$('v-decks').classList.toggle('lock',LIVE&&!USER);if($('dsl'))$('dsl').textContent=used();
   $('pvt').hidden=LIVE;$('mrow').hidden=LIVE;$('pvr').hidden=LIVE;$('po2').hidden=LIVE;$('so').hidden=!LIVE;
   $('gb').disabled=!LIVE;$('gtag').hidden=LIVE;
   if(LIVE){show(!!USER)}
+  renderFav();
   if(LIVE&&USER&&PROF){
     var av=$('pav');if(pic())av.innerHTML=imgTag(pic(),'Your profile picture',1);
-    pn.textContent=PROF.name;var p=PROF.name.split(' ');if(p.length===2){n1.value=p[0];n2.value=p[1]}
+    pn.textContent=PROF.name;if(document.getElementById('nke').hidden)$('nkw').hidden=!!PROF.nk;
     var lv=Math.floor(PROF.xp/100)+1,xp=PROF.xp%100;$('pl').textContent=lv;
     var bar=document.querySelector('.xp');bar.setAttribute('aria-valuenow',xp);bar.firstChild.style.width=xp+'%';bar.nextElementSibling.textContent=xp+' / 100 XP';
     $('s1').textContent=Object.keys(PK.owned).length+' / '+D.length;$('s2').textContent=PROF.games;$('s3').textContent=PROF.wins;$('s4').textContent=PK.packs>0?'Ready':'Waiting';renderStreak();
@@ -667,14 +728,15 @@ function onAuth(u){
 function load(v){
   if(!v){PROF={name:randName(),level:1,xp:0,games:0,wins:0,streak:0,lastPlay:null,seen:0};PK={packs:1,next:null,owned:{},opened:0};
     DBR.set({name:PROF.name,level:1,xp:0,games:0,wins:0,packs:1,opened:0}).catch(function(){msg('Could not create your account data.')})}
-  else{PROF={name:v.name||randName(),level:v.level||1,xp:v.xp||0,games:v.games||0,wins:v.wins||0,pic:v.pic||null,streak:v.streak||0,lastPlay:v.lastPlay||null,seen:v.seen||0};
+  else{PROF={name:v.name||randName(),level:v.level||1,xp:v.xp||0,games:v.games||0,wins:v.wins||0,pic:v.pic||null,nk:v.nk||null,fav:v.fav||{},streak:v.streak||0,lastPlay:v.lastPlay||null,seen:v.seen||0};
     PK={packs:v.packs||0,next:v.next||null,owned:{},opened:v.opened||0};
     for(var k in (v.owned||{})){if(K2I[k])PK.owned[K2I[k]]=v.owned[k]}
     DK={};for(var sl in (v.decks||{})){var dd=v.decks[sl],cc={};for(var ck in (dd.cards||{})){if(K2I[ck])cc[K2I[ck]]=dd.cards[ck]}DK[sl]={name:dd.name||'',cards:cc}}}
   RDY=true;if(PROF.games>PROF.seen&&PROF.games>0)playedToday();ui();tick();
 }
 
-function savePic(d){PROF&&(PROF.pic=d);ui();if(LIVE&&USER&&DBR&&RDY)DBR.update({pic:d}).catch(function(e){msg('Could not save the picture ('+((e&&e.code)||e)+').')})}
+function savePic(d){PROF&&(PROF.pic=d);ui();if(LIVE&&USER&&DBR&&RDY){DBR.update({pic:d}).catch(function(e){msg('Could not save the picture ('+((e&&e.code)||e)+').')});
+  smallPic(d,function(sp){firebase.database().ref('profiles/'+USER.uid).update({pic:sp}).catch(function(){})})}}
 $('pf').onchange=function(){var f=this.files[0];this.value='';if(!f)return;
   if(!/^image\//.test(f.type)){msg('Please choose an image file.');return}
   var im=new Image,u=URL.createObjectURL(f);
@@ -682,11 +744,10 @@ $('pf').onchange=function(){var f=this.files[0];this.value='';if(!f)return;
     x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,S,S);URL.revokeObjectURL(u);var d=c.toDataURL('image/jpeg',0.8);
     if(LIVE&&USER&&PROF)savePic(d);else{$('pav').innerHTML=imgTag(d,'Your profile picture',0)}};
   im.onerror=function(){msg('That image could not be read. Try a JPG or PNG.')};im.src=u};
-$('pg').onclick=function(){if(LIVE&&USER&&PROF){PROF.pic=null;ui();if(DBR&&RDY)DBR.update({pic:null}).catch(function(){})}};
 function demo(){LIVE=false;if(/github\.io$/.test(location.hostname))msg('Could not reach the sign-in service. Reload the page, or turn off ad blockers for this site.');if(!/github\.io$/.test(location.hostname)&&location.hostname!=='localhost'){$('pcpu').href='https://claude.ai/artifact/LNjNjZYeTSGeRFEfS9Mkzt';$('pfr').href='https://claude.ai/artifact/LNjNjZYeTSGeRFEfS9Mkzt'}ui()}
 function init(){try{firebase.initializeApp(FBC);LIVE=true;PK=blank();
   $('gb').onclick=signIn;$('gb2').onclick=signIn;$('gb3').onclick=signIn;DK={};dsv={};
-  $('so').onclick=function(){firebase.auth().signOut();location.hash='#home'};
+  $('so').onclick=function(){presOff();frStop();setTimeout(function(){firebase.auth().signOut()},300);location.hash='#home'};
   firebase.auth().onAuthStateChanged(onAuth)}catch(e){demo()}}
 function loadJS(u,ok,no){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)}
 var FB='https://www.gstatic.com/firebasejs/10.12.5/firebase-';
