@@ -319,7 +319,7 @@ nav a[aria-current=page]{color:var(--yel);background:var(--bg2);box-shadow:inset
 <div class="modes">
 <div class="mode m-cpu"><span class="mic" aria-hidden="true">🤖</span><div class="mtx"><h3>Train vs the CPU</h3><p>Practice against the computer with your deck.</p></div><a class="pbtn" id="pcpu" href="play.html">PLAY</a></div>
 <div class="mode m-fr"><span class="mic" aria-hidden="true">🤝</span><div class="mtx"><h3>Play against a friend</h3><p>Create a room or join one with a code. You both need to be signed in.</p></div><a class="pbtn" id="pfr" href="play.html#friends">PLAY</a></div>
-<div class="mode m-cas"><span class="mic" aria-hidden="true">🎲</span><div class="mtx"><h3>Casual play</h3><p>Find a random opponent online for a relaxed match. <b id="pcasn" class="onq"></b></p></div><a class="pbtn" id="pcas" href="play.html#casual">PLAY</a></div>
+<div class="mode m-cas"><span class="mic" aria-hidden="true">🎲</span><div class="mtx"><h3>Casual play</h3><p>Find a random opponent online for a relaxed match.</p></div><a class="pbtn" id="pcas" href="play.html#casual">PLAY</a></div>
 <div class="mode m-rk soon"><span class="mic" aria-hidden="true">🏆</span><div class="mtx"><h3>Ranked play</h3><p>Climb the ranks against other players.</p></div><span class="pbtn off">Coming soon</span></div>
 </div>
 </section>
@@ -695,7 +695,7 @@ document.getElementById('fvx').onclick=fvClose;document.getElementById('fvr').on
 document.getElementById('fvq').addEventListener('input',fvGrid);
 document.getElementById('fvp').addEventListener('click',function(e){if(e.target.id==='fvp')fvClose()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')fvClose()});
-function smallPic(d,cb){if(!d)return cb(null);var im=new Image;im.onload=function(){var c=document.createElement('canvas');c.width=c.height=64;c.getContext('2d').drawImage(im,0,0,64,64);cb(c.toDataURL('image/jpeg',0.75))};im.onerror=function(){cb(null)};im.src=d}
+function smallPic(d,cb){if(!d)return cb(null);var im=new Image;im.onload=function(){var c=document.createElement('canvas');c.width=c.height=160;var x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(im,0,0,160,160);var q=0.85,o=c.toDataURL('image/jpeg',q);while(o.length>11000&&q>0.4){q-=0.1;o=c.toDataURL('image/jpeg',q)}cb(o)};im.onerror=function(){cb(null)};im.src=d}
 
 nki.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();nkSave()}else if(e.key==='Escape'){nkClose();nkMsg('')}});
 nki.addEventListener('input',function(){nkMsg('')});
@@ -864,7 +864,7 @@ function frStart(){
   if(FS.uid===USER.uid)return;frStop();FS.uid=USER.uid;var me=USER.uid,pr=frR().child('profiles/'+me);
   var go=function(c){FS.code=c;frRender()};
   pr.once('value').then(function(sn){var v=sn.val()||{};
-    presOn(me);if(!!PROF.pic!==!!v.pic)smallPic(PROF.pic,function(sp){pr.update({pic:sp}).catch(function(){})});
+    presOn(me);if(!!PROF.pic!==!!v.pic||(v.pic&&v.pic.length<4200&&PROF.pic&&PROF.pic.length>6000))smallPic(PROF.pic,function(sp){pr.update({pic:sp}).catch(function(){})});
     if(v.code){if(v.name!==PROF.name)pr.update({name:PROF.name});return go(v.code)}
     var AL='ABCDEFGHJKMNPQRSTUVWXYZ23456789',tries=0;
     (function mk(){var c='';for(var i=0;i<6;i++)c+=AL[Math.random()*AL.length|0];
@@ -1010,10 +1010,9 @@ setInterval(function(){if(location.hash==='#missions')renderMissions()},60000);
 function $(i){return document.getElementById(i)}
 function paint(){var el=$('onl');if(!el)return;var signed=!!(typeof USER!=='undefined'&&USER&&typeof LIVE!=='undefined'&&LIVE);el.hidden=!signed;if(!signed)return;
   var f=0;try{Object.keys(FS.f||{}).forEach(function(u){if(frOn(u))f++})}catch(e){}
-  $('onN').textContent=Math.max(1,n);$('onF').textContent=f;var c=$('pcasn');if(c)c.textContent=q?q+' searching now':''}
+  $('onN').textContent=Math.max(1,n);$('onF').textContent=f}
 function watch(){var signed=typeof USER!=='undefined'&&USER&&typeof LIVE!=='undefined'&&LIVE&&window.firebase;
-  if(signed&&uidW!==USER.uid){stop();uidW=USER.uid;try{var db=firebase.database();ref=db.ref('rooms/online/peers');ref.on('value',function(sn){n=sn.numChildren();paint()},function(){});
-    ref2=db.ref('rooms/casualq/peers');ref2.on('value',function(sn){q=0;sn.forEach(function(c){var v=c.val()||{};if(/^q:/.test(v.d||''))q++});paint()},function(){})}catch(e){}}
+  if(signed&&uidW!==USER.uid){stop();uidW=USER.uid;try{var db=firebase.database();ref=db.ref('rooms/online/peers');ref.on('value',function(sn){n=sn.numChildren();paint()},function(){});}catch(e){}}
   if(!signed&&uidW)stop();paint()}
 function stop(){try{ref&&ref.off();ref2&&ref2.off()}catch(e){}ref=ref2=null;uidW=null;n=q=0}
 setInterval(watch,2000);
@@ -1065,8 +1064,8 @@ function savePic(d){PROF&&(PROF.pic=d);ui();if(LIVE&&USER&&DBR&&RDY){DBR.update(
 $('pf').onchange=function(){var f=this.files[0];this.value='';if(!f)return;
   if(!/^image\//.test(f.type)){msg('Please choose an image file.');return}
   var im=new Image,u=URL.createObjectURL(f);
-  im.onload=function(){var S=128,c=document.createElement('canvas');c.width=c.height=S;var x=c.getContext('2d'),m=Math.min(im.width,im.height);
-    x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,S,S);URL.revokeObjectURL(u);var d=c.toDataURL('image/jpeg',0.8);
+  im.onload=function(){var S=384,c=document.createElement('canvas');c.width=c.height=S;var x=c.getContext('2d'),m=Math.min(im.width,im.height);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
+    x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,S,S);URL.revokeObjectURL(u);var d=c.toDataURL('image/jpeg',0.88);
     if(LIVE&&USER&&PROF)savePic(d);else{$('pav').innerHTML=imgTag(d,'Your profile picture',0)}};
   im.onerror=function(){msg('That image could not be read. Try a JPG or PNG.')};im.src=u};
 function demo(){LIVE=false;if(/github\.io$/.test(location.hostname))msg('Could not reach the sign-in service. Reload the page, or turn off ad blockers for this site.');if(!/github\.io$/.test(location.hostname)&&location.hostname!=='localhost'){$('pcpu').href='https://claude.ai/artifact/LNjNjZYeTSGeRFEfS9Mkzt';$('pfr').href='https://claude.ai/artifact/LNjNjZYeTSGeRFEfS9Mkzt'}ui()}
