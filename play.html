@@ -3948,4 +3948,45 @@ var tT=0;document.addEventListener('touchstart',function(e){if(!document.body.cl
 document.addEventListener('mouseleave',hide);
 })();
 </script>
+<style id="phonepn">
+body.site .pn .pnf{position:sticky;bottom:-2px;z-index:3;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px -10px -10px;padding:8px 10px;background:linear-gradient(transparent,#0b1130 30%);}
+body.site .pn .pnf button{margin:0!important}
+body.site.play #vs .pn,body.site.play #fV .pn{z-index:9400!important}
+@media (max-height:520px),(max-width:700px){
+ body.site .pn{font-size:12px!important;line-height:1.3!important}
+ body.site .pn .pcw{gap:6px;margin:5px 0}
+ body.site .pn button.pcb{width:66px!important;padding:3px 3px 4px!important;font-size:9px!important;border-width:2px!important;border-radius:9px!important}
+ body.site .pn button.pcb img.pci{width:58px}
+ body.site .pn button.pcb .pct{max-width:60px;max-height:2.5em}
+ body.site .pn button.pcb .pco{font-size:8px;top:-7px;padding:0 5px}
+ body.site .pn .pnf button{font-size:14px!important;padding:8px 16px!important;min-height:38px}
+}
+/* ---- phone landscape: bigger field, less wasted space ---- */
+@media (max-height:520px) and (orientation:landscape){
+ html body.site.play,html body.site.play .ar.mat{--hh:min(21dvh,120px)!important}
+ html body.site.play .ar.mat{--R:clamp(44px,min(calc((100dvh - 34px - var(--hh)*.62)/3.28),calc((100vw - 60px)/7.2)),200px)!important;--H:calc(var(--R)*.97)!important;margin-top:calc(var(--hh)*.2 + 2px)!important;padding:5px 8px 4px!important;gap:2px 6px!important}
+ html body.site.play .ohand{transform:translateY(-58%);transition:transform .2s}
+ html body.site.play #vsM{top:4px!important;right:4px!important;font-size:13px!important;padding:5px 10px!important;min-height:0!important;line-height:1.2!important;border-radius:9px!important}
+ html body.site.play .fc .hg{width:18px!important;height:18px!important;font-size:11px!important;left:auto!important;top:3px!important;right:3px!important;transform:none!important;animation:none!important;border-width:1px!important}
+ html body.site.play .fc .stks img{width:14px!important;height:14px!important}
+ html body.site.play .fc .stks{right:-7px!important}
+ html body.site.play #emb{width:34px!important;height:34px!important;font-size:16px!important}
+ html body.site.play #vsBar #mnT{font-size:12px!important;padding:5px 10px!important;border-radius:9px!important;min-height:0!important}
+ html body.site.play .mat .zfd .fc .pw{font-size:clamp(7px,calc(var(--H)*.085),10px)!important;letter-spacing:-.2px;overflow:hidden}
+ html body.site.play .mat .zmn .mrow{flex-wrap:nowrap!important;gap:2px!important}
+ html body.site.play .mat .zmn .mg{gap:0!important;flex:0 1 auto;min-width:0}
+ html body.site.play .mat .zmn .mc{margin-right:var(--mo,0px)!important;flex:0 0 auto}
+ html body.site.play .mat .zmn .mg:last-child .mc:last-child{margin-right:0!important}
+ html body.site.play #vsBar.mnopen>button:not(#mnT){width:190px!important;font-size:13px!important;padding:6px 10px!important;min-height:0!important;margin:2px 0!important}
+ html body.site.play #vsBar.mnopen{max-height:calc(100dvh - 6px)!important;overflow-y:auto!important}
+ html body.site.play .hand .hc:not(:hover):not(.open){transform:translateY(calc(56% + var(--dy,0px))) rotate(var(--rot,0deg))}
+}
+</style>
+<script id="phonepnjs">
+(function(){var q=0;function foot(){q=0;document.querySelectorAll('#vs .pn,#fV .pn').forEach(function(pn){if(pn.querySelector(':scope > .pnf'))return;var w=pn.querySelector('.pcw');if(!w)return;
+  var bs=[].filter.call(pn.children,function(x){return x.tagName==='BUTTON'&&!x.classList.contains('pcb')&&(w.compareDocumentPosition(x)&Node.DOCUMENT_POSITION_FOLLOWING)});if(!bs.length)return;
+  var f=document.createElement('div');f.className='pnf';bs.forEach(function(b){var pv=b.previousSibling;if(pv&&pv.nodeName==='BR')pv.remove();f.appendChild(b)});pn.appendChild(f)})}
+function manaFit(){document.querySelectorAll('body.site.play .mat .zmn .mrow').forEach(function(r){var c=r.querySelectorAll('.mc');r.style.setProperty('--mo','0px');if(c.length<2)return;var over=r.scrollWidth-r.clientWidth;if(over>1)r.style.setProperty('--mo',(-Math.ceil(over/(c.length-1))-2)+'px')})}
+new MutationObserver(function(){if(!q){q=1;requestAnimationFrame(function(){foot();manaFit()})}}).observe(document.body,{childList:true,subtree:true});addEventListener('resize',manaFit);})();
+</script>
 </body></html>
