@@ -275,7 +275,7 @@ nav a[aria-current=page]{color:var(--yel);background:var(--bg2);box-shadow:inset
 </head>
 <body>
 <header>
-<div class="brand"><a class="logo" href="#home" aria-label="TriLock TCG home"><b>Tri</b><b>Lock</b> <b>TCG</b></a><div class="hsub"><a href="#missions" class="hb" id="hbm"><span aria-hidden="true">🎯</span> Missions<i id="msb" hidden>0</i></a><a href="#shop" class="hb" id="hbs"><span aria-hidden="true">🛒</span> Shop</a><span class="coin" id="hcoin" title="Your coins" hidden><span class="cn" aria-hidden="true"></span><b>0</b></span></div></div>
+<div class="brand"><a class="logo" href="#home" aria-label="TriLock TCG home"><b>Tri</b><b>Lock</b> <b>TCG</b></a><div class="hsub"><a href="#missions" class="hb" id="hbm"><span aria-hidden="true">🎯</span> Missions<i id="msb" hidden>0</i></a><a href="#shop" class="hb" id="hbs"><span aria-hidden="true">🛒</span> Shop</a><a href="#ranks" class="hb" id="hbr"><span aria-hidden="true">🏆</span> Ranks</a><span class="coin" id="hcoin" title="Your coins" hidden><span class="cn" aria-hidden="true"></span><b>0</b></span></div></div>
 <nav id="nav"><a href="#play">Play</a><a href="#packs" id="pkic" aria-label="Packs" title="Packs"><svg viewBox="0 0 24 30" width="20" height="25" aria-hidden="true"><path d="M4 3h16l1.5 3-1.5 3v15l1.5 3H2.5L4 24V9L2.5 6z" fill="#3d7bff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 11l1.6 3.4 3.7.4-2.8 2.5.8 3.7-3.3-1.9-3.3 1.9.8-3.7-2.8-2.5 3.7-.4z" fill="#ffd23f" stroke="#000" stroke-width="1" stroke-linejoin="round"/></svg><span id="pkb" hidden>0</span></a><a href="#cards">Collection</a><a href="#decks">Decks</a><a href="#rules">Rules</a><a href="#profile">Profile</a></nav>
 <button class="btn p" id="au" hidden style="padding:6px 16px;font-size:14px;border-width:2px">Sign in</button>
 </header>
@@ -342,6 +342,7 @@ nav a[aria-current=page]{color:var(--yel);background:var(--bg2);box-shadow:inset
 <div class="mstop"><span class="coinbig"><span class="cn" aria-hidden="true"></span><b id="scoin">0</b> coins</span><a class="btn" href="#missions" style="text-decoration:none;padding:8px 18px">Earn more coins</a></div>
 <p class="am" id="shm" role="status" style="color:var(--yel)"></p>
 <h2>Deck boxes</h2><div class="cos shopg" id="shx"></div>
+<h2>💬 Emote lines</h2><p class="s" style="margin-top:-6px">Say these from your photo during a game. Hello, Impressive, GG and Goodbye are free for everyone.</p><div class="shl" id="shl"></div>
 <h2>Card backs</h2><div class="cos shopg" id="shb"></div>
 <h2>Dice</h2><div class="cos shopg" id="shd"></div>
 <h2>Mission rewards</h2><p class="s" style="margin-top:-6px">These can't be bought. Get them from achievements and level rewards.</p><div class="cos shopg" id="shr"></div>
@@ -488,6 +489,13 @@ nav a[aria-current=page]{color:var(--yel);background:var(--bg2);box-shadow:inset
 <p>If we change these terms, we will update the date above, and using the site after that means you accept the new terms. These terms follow Spanish law, without limiting the consumer rights you have in your own country.</p>
 </section>
 
+<section class="view" id="v-ranks">
+<div class="lbh"><h1>🏆 Leaderboard</h1><p class="lead">The best Tamers in Ropasia. Win online games (casual or against friends) to climb. CPU games don’t count.</p></div>
+<div class="lbme" id="lbme"></div>
+<div class="lbt"><button type="button" class="on" data-lbk="w">⚔️ Online wins</button><button type="button" data-lbk="lv">⭐ Level</button></div>
+<div class="lbtiers" id="lbtiers"></div>
+<div id="lbl" class="lbl"><p class="s">Loading…</p></div>
+</section>
 <section class="view" id="v-news">
 <h1>News</h1>
 <div id="nws"></div>
@@ -498,7 +506,7 @@ nav a[aria-current=page]{color:var(--yel);background:var(--bg2);box-shadow:inset
 <footer>TriLock TCG &nbsp;&middot;&nbsp; <a href="#news">News</a> &nbsp;&middot;&nbsp; <a href="#privacy">Privacy</a> &nbsp;&middot;&nbsp; <a href="#terms">Terms</a> &nbsp;&middot;&nbsp; <a href="mailto:spiritmon2013@gmail.com">Contact</a></footer>
 <script>
 (function(){
-var views=['home','play','packs','cards','decks','rules','news','profile','privacy','terms','missions','shop'];
+var views=['home','play','packs','cards','decks','rules','news','profile','privacy','terms','missions','shop','ranks'];
 function route(){
   var h=(location.hash||'#home').slice(1);
   if(views.indexOf(h)<0)h='home';
@@ -509,7 +517,7 @@ function route(){
     if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   });
   document.querySelectorAll('.hb').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+h)});
-  window.scrollTo(0,0);if((h==='missions'||h==='shop')&&window.__ms)window.__ms();if(h==='cards'&&window.__rd)render();if(h==='profile'&&window.__ui)window.__ui();if(h==='decks'&&window.__dk)window.__dk();
+  window.scrollTo(0,0);if((h==='missions'||h==='shop')&&window.__ms)window.__ms();if(h==='cards'&&window.__rd)render();if(h==='profile'&&window.__ui)window.__ui();if(h==='decks'&&window.__dk)window.__dk();if(h==='ranks'&&window.__lb)window.__lb();
 }
 window.addEventListener('hashchange',route);route();
 
@@ -976,7 +984,7 @@ function renderShop(){var on=LIVE&&USER&&PROF&&RDY,co=on?(PROF.coins||0):0;$('sc
     else if(b.g!=='free'){var ow2=on&&ownBox(b.id);hr+='<div class="co'+(ow2?' own':' lk2')+'">'+pv+'<b>'+esc(b.n)+'</b><small class="'+(ow2?'ow':'')+'">'+(ow2?'Owned':'🔒 '+esc(b.how))+'</small></div>'}});
   $('shx').innerHTML=hx;$('shr').innerHTML=hr;
   var soon=function(k){var o='';for(var i=0;i<3;i++)o+='<div class="co lk"><div class="pv"><div class="q"'+(k==='D'?' style="width:96px;height:96px;border-radius:14px"':'')+'>?</div></div><b>Coming soon</b><small>New '+(k==='D'?'dice':'card backs')+' are on the way</small></div>';return o};
-  $('shb').innerHTML=soon('B');$('shd').innerHTML=soon('D')}
+  $('shb').innerHTML=soon('B');$('shd').innerHTML=soon('D');try{renderLines()}catch(e){}}
 function msAll(){try{msBadge()}catch(e){}var h=location.hash;if(h==='#missions')renderMissions();if(h==='#shop')renderShop();try{if(h==='#cards')renderCos()}catch(e){}}
 window.__ms=function(){renderMissions();renderShop();msBadge()};
 document.addEventListener('click',function(e){var b=e.target.closest('[data-f]');if(b&&b.closest('#v-missions')){var f=b.dataset.f,id=b.dataset.id;if(f==='d')claimD(id);else if(f==='w')claimW(id);else if(f==='a')claimA(id);else if(f==='l')claimL();return}
@@ -993,6 +1001,18 @@ function watch(){var signed=typeof USER!=='undefined'&&USER&&typeof LIVE!=='unde
 function stop(){try{ref&&ref.off();ref2&&ref2.off()}catch(e){}ref=ref2=null;uidW=null;n=q=0}
 setInterval(watch,2000);
 })();
+var LINES=[{id:'hi',t:'Hello!',f:1},{id:'imp',t:'Impressive!',f:1},{id:'gg',t:'GG!',f:1},{id:'bye',t:'Goodbye!',f:1},
+ {id:'lib',t:'From which library were you dropped?',p:100},{id:'chk',t:'Checkmate.',p:100},{id:'won',t:'Before you opened the game, I had already won.',p:100},
+ {id:'pw2',t:'Impressive… I might have to use 2% of my power.',p:100},{id:'lip',t:'You hit like a Lipar!',p:100}];
+function ownLine(l){return !!(l.f||(PROF&&PROF.cos&&PROF.cos['l_'+l.id]))}
+function renderLines(){var on=LIVE&&USER&&PROF&&RDY,el=$('shl');if(!el)return;
+  el.innerHTML=LINES.map(function(l){var ow=on&&ownLine(l)||l.f;return '<div class="sln'+(ow?' own':'')+'"><span class="slb">💬 '+esc(l.t)+'</span>'+(l.f?'<small class="ow">Free</small>':ow?'<small class="ow">Owned</small>':'<button class="btn p buy" data-bline="'+l.id+'"><span class="cn"></span>'+l.p+'</button>')+'</div>'}).join('')}
+function buyLine(id){var l=null;LINES.forEach(function(x){if(x.id===id)l=x});if(!l||l.f)return;if(!(LIVE&&USER&&PROF&&DBR&&RDY)){$('shm').textContent='Sign in to buy things in the Shop.';return}
+  if(ownLine(l))return;if((PROF.coins||0)<l.p){$('shm').textContent='You need '+(l.p-(PROF.coins||0))+' more coins. Finish missions to earn them.';return}
+  if(!confirm('Buy the line "'+l.t+'" for '+l.p+' coins?'))return;
+  PROF.coins-=l.p;PROF.cos=PROF.cos||{};PROF.cos['l_'+id]=1;var up={coins:PROF.coins};up['cos/l_'+id]=1;
+  DBR.update(up).then(function(){$('shm').textContent='You got the line "'+l.t+'"! Use it with the 💬 button during a game.'},function(e){$('shm').textContent='Could not save ('+((e&&e.code)||e)+').'});msAll()}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-bline]');if(b)buyLine(b.dataset.bline)});
 function ui(){
   var au=$('au');au.hidden=!LIVE;
   if(LIVE){
@@ -1163,5 +1183,51 @@ function set(id,v){var b=document.getElementById(id);if(!b)return;v=String(v);if
 function tick(){var d=T-Date.now();if(d<=0){el.classList.add('live');el.querySelector('.lcdt').innerHTML='🎉 <b>TriLock TCG is live!</b> All your decks are unlocked.';var p=document.getElementById('pre');if(p)p.hidden=true;return}
   var s=Math.floor(d/1000);set('lcD',Math.floor(s/86400));set('lcH',Math.floor(s%86400/3600));set('lcM',Math.floor(s%3600/60));set('lcS',s%60);setTimeout(tick,1000-Date.now()%1000)}
 tick()})();</script>
+<style id="lbcss">
+#v-ranks .lbh{text-align:center}#v-ranks .lbh h1{font:900 clamp(34px,6vw,56px) "Arial Black","Trebuchet MS",sans-serif;color:var(--yel);-webkit-text-stroke:2px #000;paint-order:stroke fill;text-shadow:0 5px 0 #000;margin:10px 0}
+.lbt{display:flex;gap:10px;justify-content:center;margin:16px 0}.lbt button{padding:12px 22px;border-radius:14px;border:3px solid #000;background:var(--bg2);color:var(--tx);font:900 17px system-ui,sans-serif;cursor:pointer}.lbt button.on{background:var(--yel);color:#111;box-shadow:0 4px 0 #b38a00}
+.lbtiers{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 16px}.lbtiers span{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);font:700 13px sans-serif;color:var(--mut)}
+.lbl{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+.lbr{display:grid;grid-template-columns:52px 54px 1fr auto;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:var(--bg2);border:2px solid var(--line);animation:lbIn .4s both}
+.lbr.me{border-color:var(--yel);box-shadow:0 0 18px rgba(255,210,63,.35)}
+.lbr.t1{background:linear-gradient(90deg,rgba(255,210,63,.25),var(--bg2) 60%);border-color:#ffd23f}.lbr.t2{background:linear-gradient(90deg,rgba(200,210,235,.2),var(--bg2) 60%);border-color:#c8d2eb}.lbr.t3{background:linear-gradient(90deg,rgba(205,127,50,.25),var(--bg2) 60%);border-color:#cd7f32}
+@keyframes lbIn{from{opacity:0;transform:translateY(10px)}}
+.lbp{font:900 22px "Arial Black",sans-serif;text-align:center}.lbr.t1 .lbp,.lbr.t2 .lbp,.lbr.t3 .lbp{font-size:30px}
+.lba{width:54px;height:54px;border-radius:50%;background:#1d2a6b center/cover no-repeat;border:3px solid var(--line);display:flex;align-items:center;justify-content:center;font:900 22px sans-serif}
+.lbn{min-width:0}.lbn b{display:block;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbn small{font-weight:700}
+.lbv{text-align:right}.lbv b{display:block;font:900 24px "Arial Black",sans-serif;color:var(--yel)}.lbv small{color:var(--mut);font-weight:700;font-size:12px}
+.lbme{max-width:760px;margin:10px auto 0}.lbme .lbr{animation:none}
+.tier{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:99px;font:800 12px sans-serif;border:1px solid}
+.shl{display:flex;flex-direction:column;gap:8px;max-width:720px}.sln{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:14px;background:var(--bg2);border:2px solid var(--line)}
+.sln.own{border-color:#3ddc84}.slb{font:800 16px system-ui,sans-serif}.sln .ow{color:#3ddc84;font-weight:800}
+</style>
+<script id="lbjs">(function(){
+var TIERS=[{n:'Bronze',m:0,c:'#cd7f32',e:'🥉'},{n:'Silver',m:10,c:'#c8d2eb',e:'🥈'},{n:'Gold',m:25,c:'#ffd23f',e:'🥇'},{n:'Diamond',m:50,c:'#6fd6ff',e:'💎'},{n:'Master',m:100,c:'#c08bff',e:'👑'}];
+function tier(w){var t=TIERS[0];TIERS.forEach(function(x){if((w||0)>=x.m)t=x});return t}
+function tb(w){var t=tier(w);return '<span class="tier" style="color:'+t.c+';border-color:'+t.c+'">'+t.e+' '+t.n+'</span>'}
+function E(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var key='w',busy=false;
+function av(v){return v.p?'<div class="lba" style="background-image:url('+v.p+')"></div>':'<div class="lba">'+E((String(v.n||'?').trim().charAt(0)||'?').toUpperCase())+'</div>'}
+function row(v,i,me){var pos=i+1,md=pos===1?'🥇':pos===2?'🥈':pos===3?'🥉':'#'+pos;
+  return '<div class="lbr'+(pos<=3?' t'+pos:'')+(me?' me':'')+'" style="animation-delay:'+Math.min(i,20)*0.03+'s"><div class="lbp">'+md+'</div>'+av(v)+'<div class="lbn"><b>'+E(v.n||'Tamer')+(me?' (you)':'')+'</b>'+tb(v.w)+' <small style="color:var(--mut)">Lv '+(v.lv||1)+'</small></div><div class="lbv"><b>'+(key==='w'?(v.w||0):(v.lv||1))+'</b><small>'+(key==='w'?'online wins':'level')+'</small></div></div>'}
+function render(){var el=document.getElementById('lbl');if(!el)return;document.getElementById('lbtiers').innerHTML=TIERS.map(function(t){return '<span style="color:'+t.c+'">'+t.e+' '+t.n+' · '+t.m+'+ wins</span>'}).join('');
+  var u=window.firebase&&firebase.apps&&firebase.apps.length&&firebase.auth().currentUser;
+  if(!u){el.innerHTML='<p class="s" style="text-align:center">Sign in with Google to see the leaderboard and climb the ranks.</p>';document.getElementById('lbme').innerHTML='';return}
+  if(busy)return;busy=true;el.innerHTML='<p class="s" style="text-align:center">Loading…</p>';
+  firebase.database().ref('lb').orderByChild(key).limitToLast(100).once('value').then(function(sn){busy=false;var L=[];sn.forEach(function(c){var v=c.val()||{};v.uid=c.key;L.push(v)});
+    L.sort(function(a,b){return (b[key]||0)-(a[key]||0)||(b.w||0)-(a.w||0)});var mi=-1;L.forEach(function(v,i){if(v.uid===u.uid)mi=i});
+    el.innerHTML=L.length?L.map(function(v,i){return row(v,i,v.uid===u.uid)}).join(''):'<p class="s" style="text-align:center">No ranked Tamers yet. Win an online game to be the first!</p>';
+    var me=document.getElementById('lbme');if(mi>=0)me.innerHTML='<p class="s" style="text-align:center;margin:0 0 6px">Your position</p>'+row(L[mi],mi,true);else me.innerHTML='<p class="s" style="text-align:center">You’re not on the board yet. Win an online game to get ranked!</p>'},
+   function(e){busy=false;el.innerHTML='<p class="s" style="text-align:center">The leaderboard isn’t available right now ('+E((e&&e.code)||e)+').</p>'})}
+window.__lb=render;
+document.addEventListener('click',function(e){var b=e.target.closest('[data-lbk]');if(!b)return;key=b.dataset.lbk;document.querySelectorAll('[data-lbk]').forEach(function(x){x.classList.toggle('on',x===b)});render()});
+/* keep my leaderboard entry (name, small photo, level) up to date */
+var synced='';
+function tiny(d,cb){if(!d)return cb('');var im=new Image;im.onload=function(){var c=document.createElement('canvas');c.width=c.height=64;var x=c.getContext('2d');x.imageSmoothingQuality='high';var m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,64,64);cb(c.toDataURL('image/jpeg',0.75))};im.onerror=function(){cb('')};im.src=d}
+function sync(){try{var u=window.firebase&&firebase.apps&&firebase.apps.length&&firebase.auth().currentUser;if(!u||u.isAnonymous||synced===u.uid)return;synced=u.uid;
+  firebase.database().ref('players/'+u.uid).once('value').then(function(sn){var v=sn.val();if(!v)return;tiny(v.pic||'',function(p){
+    firebase.database().ref('lb/'+u.uid).update({n:String(v.nk||v.name||'Tamer').slice(0,20),p:p,lv:Math.floor((v.xp||0)/100)+1}).catch(function(){})})}).catch(function(){})}catch(e){}}
+setInterval(sync,3000);
+})();</script>
 </body>
 </html>
