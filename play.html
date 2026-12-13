@@ -2859,7 +2859,7 @@ window.claude={use:function(n){return ready().then(function(u){
 <script id="sitebridge">
 (function(){
 /* LAUNCH = official launch time in ms, e.g. Date.UTC(2027,0,31). null = not launched yet. Before launch only deck slots 1-3 (starters) can be played. */
-var LAUNCH=Date.UTC(2027,0,29,23,0,0),XP_WIN=20,XP_PLAY=10,COIN_WIN=10,COIN_PLAY=5,STARTERS=3;
+var LAUNCH=null,XP_WIN=20,XP_PLAY=10,COIN_WIN=10,COIN_PLAY=5,STARTERS=3;
 var ST=[{"n":"Sea Starter","c":{"Blue Piscepie":2,"Red Piscepie":2,"Yellow Piscepie":2,"Poseidon":2,"Torpedo Fish":2,"Silver Drake":2,"Dog Shark":3,"R.SeaFoam Sprout":2,"B.SeaFoam Sprout":2,"Y.SeaFoam Sprout":2,"Red Lalagi":2,"Blue Lalagi":2,"Yellow Lalagi":2,"Bubbel Pop":3,"Family ties":2,"Bait and Fish":3,"Tsunami":1,"Sea King Beach":2,"Tiros Lake":2,"Bubbel Sea Forest":2,"Deep Fishing":2,"New Dawn":3,"Shooting Blue":1,"Shooting Red":1,"Shooting Yellow":1},"a":"Poseidon","b":"blue"},{"n":"Land Starter","c":{"Blossom":3,"Spiky Floor":3,"Mountain Wall":3,"Terraforming":2,"Quenching Thirst":3,"Magnetic Link":3,"Rarrae":3,"Saphire Spipor":2,"Ruby Spipor":2,"Emerald Spipor":2,"Hylenta":3,"New Dawn":3,"Blue Pillar":2,"Red Pillar":2,"Yellow Pillar":2,"R Flogans":2,"Y Flogans":2,"B Flogans":2,"Goliath":3,"Eruption":3},"a":"Goliath","b":"green"},{"n":"Sky Starter","c":{"Holy Bird":3,"Blue Columba":2,"Red Columba":2,"Yellow Columba":2,"Vennafin":2,"Cya Vennafin":3,"Verdrac":3,"Chilly Mountain":3,"Cotton Cloud":3,"Molting":3,"Shooting Star":3,"New Dawn":2,"Sudden Stop":2,"Stary Sky":3,"Pale Wing":3,"Up Draft":3,"Wind Blow":3,"Recharge":3,"Eclipse":2},"a":"Holy Bird","b":"white"}];
 function pre(){return LAUNCH===null||Date.now()<LAUNCH}
 function lsk(s){return String(s).replace(/[^A-Za-z0-9_-]/g,'_')}
