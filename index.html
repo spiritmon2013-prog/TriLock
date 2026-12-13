@@ -1003,15 +1003,21 @@ setInterval(watch,2000);
 })();
 var LINES=[{id:'hi',t:'Hello!',f:1},{id:'imp',t:'Impressive!',f:1},{id:'gg',t:'GG!',f:1},{id:'bye',t:'Goodbye!',f:1},
  {id:'lib',t:'From which library were you dropped?',p:100},{id:'chk',t:'Checkmate.',p:100},{id:'won',t:'Before you opened the game, I had already won.',p:100},
- {id:'pw2',t:'Impressive… I might have to use 2% of my power.',p:100},{id:'lip',t:'You hit like a Lipar!',p:100}];
+ {id:'pw2',t:'Impressive… I might have to use 2% of my power.',p:100},{id:'lip',t:'You hit like a Lipar!',p:100},
+ {id:'all',t:"Show me everything you've got!",p:100},{id:'end',t:"I'm ending this now!",p:100},{id:'ser',t:'Serious mode: ENGAGE!',p:100},{id:'dare',t:"Don't you dare!",p:100},
+ {id:'anl',t:"I've already analyzed your creatures' traits and skills.",p:100},{id:'more',t:"It'll take more than that to beat me, {op}!",p:100},{id:'grf',t:'Good grief…',p:100},
+ {id:'wof',t:'You were a wonderful opponent, {op}.',p:100},{id:'best',t:'Is that the best you can do?',p:100},{id:'bri',t:'Bring it on, {op}!',p:100},
+ {id:'put',t:"I'm putting everything into this fight! You'd better do the same!!!!",p:100},
+ {id:'drop',t:"Let's use every last drop!",p:150,r:'once'},{id:'nm',t:'{op}!',p:150,r:'nmr'},
+ {id:'once',t:'Just this once!',x:1},{id:'nmr',t:'{OP}!!!',x:1}];
 function ownLine(l){return !!(l.f||(PROF&&PROF.cos&&PROF.cos['l_'+l.id]))}
 function renderLines(){var on=LIVE&&USER&&PROF&&RDY,el=$('shl');if(!el)return;
-  el.innerHTML=LINES.map(function(l){var ow=on&&ownLine(l)||l.f;return '<div class="sln'+(ow?' own':'')+'"><span class="slb">💬 '+esc(l.t)+'</span>'+(l.f?'<small class="ow">Free</small>':ow?'<small class="ow">Owned</small>':'<button class="btn p buy" data-bline="'+l.id+'"><span class="cn"></span>'+l.p+'</button>')+'</div>'}).join('')}
+  el.innerHTML=LINES.filter(function(l){return !l.x}).map(function(l){var ow=on&&ownLine(l)||l.f,tt=l.t.replace('{op}','<Opponent>');return '<div class="sln'+(ow?' own':'')+'"><span class="slb">💬 '+esc(tt)+(l.r?'<small class="s2p">🔗 2-part line: your opponent can answer “'+esc(LINES.filter(function(x){return x.id===l.r})[0].t.replace('{OP}','YOUR NAME'))+'” even without owning it</small>':'')+'</span>'+(l.f?'<small class="ow">Free</small>':ow?'<small class="ow">Owned</small>':'<button class="btn p buy" data-bline="'+l.id+'"><span class="cn"></span>'+l.p+'</button>')+'</div>'}).join('')}
 function buyLine(id){var l=null;LINES.forEach(function(x){if(x.id===id)l=x});if(!l||l.f)return;if(!(LIVE&&USER&&PROF&&DBR&&RDY)){$('shm').textContent='Sign in to buy things in the Shop.';return}
   if(ownLine(l))return;if((PROF.coins||0)<l.p){$('shm').textContent='You need '+(l.p-(PROF.coins||0))+' more coins. Finish missions to earn them.';return}
-  if(!confirm('Buy the line "'+l.t+'" for '+l.p+' coins?'))return;
+  if(!confirm('Buy the line "'+l.t.replace('{op}','<Opponent>')+'" for '+l.p+' coins?'))return;
   PROF.coins-=l.p;PROF.cos=PROF.cos||{};PROF.cos['l_'+id]=1;var up={coins:PROF.coins};up['cos/l_'+id]=1;
-  DBR.update(up).then(function(){$('shm').textContent='You got the line "'+l.t+'"! Use it with the 💬 button during a game.'},function(e){$('shm').textContent='Could not save ('+((e&&e.code)||e)+').'});msAll()}
+  DBR.update(up).then(function(){$('shm').textContent='You got the line "'+l.t.replace('{op}','<Opponent>')+'"! Use it with the 💬 button during a game.'},function(e){$('shm').textContent='Could not save ('+((e&&e.code)||e)+').'});msAll()}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-bline]');if(b)buyLine(b.dataset.bline)});
 function ui(){
   var au=$('au');au.hidden=!LIVE;
@@ -1199,7 +1205,7 @@ tick()})();</script>
 .lbme{max-width:760px;margin:10px auto 0}.lbme .lbr{animation:none}
 .tier{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:99px;font:800 12px sans-serif;border:1px solid}
 .shl{display:flex;flex-direction:column;gap:8px;max-width:720px}.sln{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:14px;background:var(--bg2);border:2px solid var(--line)}
-.sln.own{border-color:#3ddc84}.slb{font:800 16px system-ui,sans-serif}.sln .ow{color:#3ddc84;font-weight:800}
+.sln.own{border-color:#3ddc84}.s2p{display:block;margin-top:4px;color:#c8b6ff;font:700 12px system-ui,sans-serif}.slb{font:800 16px system-ui,sans-serif}.sln .ow{color:#3ddc84;font-weight:800}
 </style>
 <script id="lbjs">(function(){
 var TIERS=[{n:'Bronze',m:0,c:'#cd7f32',e:'🥉'},{n:'Silver',m:10,c:'#c8d2eb',e:'🥈'},{n:'Gold',m:25,c:'#ffd23f',e:'🥇'},{n:'Diamond',m:50,c:'#6fd6ff',e:'💎'},{n:'Master',m:100,c:'#c08bff',e:'👑'}];
