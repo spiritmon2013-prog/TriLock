@@ -287,6 +287,7 @@ nav a[aria-current=page]{color:var(--yel);background:var(--bg2);box-shadow:inset
 <h1>Only the strong survive.</h1>
 <p class="lead">TriLock is a card game where every creature beats one Type and loses to another. Pick a deck, play a friend, and collect the rest.</p>
 <a class="btn p" href="#play">Play now</a>
+<div class="lcd" id="lcd"><div class="lcdt">🚀 Full launch · <b>January 30, 2027</b></div><div class="lcdg"><div><b id="lcD">0</b><span>days</span></div><div><b id="lcH">0</b><span>hours</span></div><div><b id="lcM">0</b><span>min</span></div><div><b id="lcS">0</b><span>sec</span></div></div></div>
 <div class="onl" id="onl" hidden><span class="ond"></span><b id="onN">0</b> players online<span class="osep">·</span><span class="ofr">👥 <b id="onF">0</b> friends online</span></div>
 </div>
 <div class="tri">
@@ -687,7 +688,7 @@ function psave(ch){
   else{try{localStorage.setItem('tl_pk',JSON.stringify(PK))}catch(e){}}}
 GR={};('WC9/A WC10/A WC11/A WC12/A WC13/A WC14/A WC18/A WC19/A WC20/A WC/21 WC/22 WC/31 WC/32 WC/34 WC/35 WC/36 WSkill/6 WSkill/7 WSkill/8 WSpell/2 Wdomain/1 Wdomain/2 Wdomain/3 SC/8 SC/9 SC/11 SC/12 SC/17 SC/18 SC/19 SC/20 SC/21 SC/24 SC/25 SC/31 SC/33 SC/36 SC/42 SC/45 SC/47 SC/48 SC/50 SSkill/2 SSkill/5 SSkill/7 SSkill/10 SSpell/3 Sdomain/1 Sdomain/2 Sdomain/4 Sdomain/5 LC/6 LC/14 LC/15 LC/16 LC/17 LC/18 LC/19 LC/20 LC/21 LC/25 LC/27 LC/30 LC/35 LC/36 LC/37 LC/39 LC/42 LC/44 LC/46 LC/49 Lskill/4 Lskill/5 Lskill/6 LSpell/2 LFlipSpell/1 LFlipSpell/2 Ltrait/2 Ldomain/1 Ldomain/5 SKC/5 SKC/6 SKC/7 SKC/8 SKC/9 SKC/10 SKC/11 SKC/20 SKC/21 SKC/22 SKC/33 SKC/35 SKC/36 SKC/37 SKC/43 SKC/48 SKC/49 SKdomain/2 SKdomain/4 SKdomain/5 SK.Trait/4 SK.Trait/1 SK.SK/6 SK.SK/5 SK.Spell/2 SK.SK/10').split(' ').forEach(function(i){GR[i]='U'});
 ('WC5/B WC/37 WC/38 WC/39 WC/40 WSkill/5 WSkill/9 WSpell/7 WSpell/6 Wdomain/4 Wdomain/5 SC/13 SC/22 SC/23 SC/26 SC/32 SC/34 SC/35 SC/37 SC/38 SC/44 SC/49 SSkill/6 SSkill/9 STraiit/3 Sdomain/6 LC/4 LC/5 LC/13 LC/26 LC/28 LC/29 LC/34 LC/38 LC/40 LC/45 LC/50 LFlipSpell/3 LFlipSpell/4 SKC/4 SKC/12 SKC/13 SKC/14 SKC/15 SKC/19 SKC/34 SKC/39 SKC/40 SKC/46 SKC/50').split(' ').forEach(function(i){GR[i]='R'});
-var ALT={},PRELAUNCH=true;
+var ALT={},PRELAUNCH=Date.now()<Date.UTC(2027,0,29,23,0,0);
 function today(){return new Date().toISOString().slice(0,10)}
 function dayGap(a,b){return Math.round((Date.parse(b)-Date.parse(a))/864e5)}
 function effStreak(){if(!PROF||!PROF.lastPlay)return 0;return dayGap(PROF.lastPlay,today())<=2?PROF.streak:0}
@@ -1057,6 +1058,7 @@ loadJS(FB+'app-compat.js',function(){loadJS(FB+'auth-compat.js',function(){loadJ
 (function(){
 /* Add new posts at the TOP of this list. Format: ['YYYY-MM-DD','Title','Text'] */
 var NEWS=[
+['2026-12-13','Full launch: January 30, 2027!','Mark your calendar: TriLock TCG fully launches on January 30, 2027. Until then you can play with the three starter decks, open your daily packs and unlock cards. On launch day, every deck you build with your new cards becomes playable. We would love your feedback while we get ready, so tell us what you think!'],
 ['2026-12-11','Friends are coming','You will be able to add friends with a friend code and challenge them to a duel. Find it on your Profile page.'],
 ['2026-12-11','Daily streak and Special Art cards','Play one game a day, against a player or the CPU, to build a streak. Each pack has a 5% chance of an extra Special Art card, and a long streak raises that chance up to 15%.'],
 ['2026-12-11','Early access starts in January','In January you will be able to play with the starter decks, open packs and unlock cards. Decks built from your new cards can be played from the official launch.'],
@@ -1145,5 +1147,21 @@ el.innerHTML=NEWS.map(function(n){var d=new Date(n[0]+'T12:00:00');var t=isNaN(d
 #v-rules .rtab{width:100%;border-collapse:collapse;margin:10px 0}#v-rules .rtab th,#v-rules .rtab td{border:1px solid var(--line);padding:8px 10px;text-align:left}#v-rules .rtab th{background:#1d2a6b}
 #v-rules .rend{text-align:center;margin:40px 0 20px}#v-rules .rend p{font:900 20px "Arial Black",sans-serif}
 #v-rules .rplay{display:inline-block;background:var(--yel);color:#111;font:900 20px "Arial Black",sans-serif;padding:14px 30px;border-radius:16px;border:3px solid #000;box-shadow:0 5px 0 #b38a00;text-decoration:none}
-</style><script id="rulesjs">document.addEventListener('click',function(e){var b=e.target.closest('#v-rules [data-go]');if(!b)return;e.preventDefault();var id=b.dataset.go,el=id==='r-top'?document.querySelector('#v-rules .rtiles'):document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});if(el&&el.tagName==='DETAILS')el.open=true});</script></body>
+</style><script id="rulesjs">document.addEventListener('click',function(e){var b=e.target.closest('#v-rules [data-go]');if(!b)return;e.preventDefault();var id=b.dataset.go,el=id==='r-top'?document.querySelector('#v-rules .rtiles'):document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});if(el&&el.tagName==='DETAILS')el.open=true});</script><style id="lcdcss">
+.lcd{margin-top:18px;display:block;width:max-content;max-width:100%;padding:14px 18px;border-radius:18px;background:linear-gradient(135deg,#1d2a6b,#121c3a);border:2px solid var(--yel);box-shadow:0 0 24px rgba(255,210,63,.25)}
+.lcd[hidden]{display:none!important}
+.lcdt{font-weight:800;margin-bottom:10px;color:var(--tx)}.lcdt b{color:var(--yel)}
+.lcdg{display:flex;gap:10px}
+.lcdg div{min-width:66px;text-align:center;background:#0b1130;border:2px solid #000;border-radius:12px;padding:8px 6px;box-shadow:0 4px 0 #000}
+.lcdg b{display:block;font:900 30px/1 "Arial Black",sans-serif;color:var(--yel);font-variant-numeric:tabular-nums}
+.lcdg span{font:700 12px sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
+.lcdg b.tk{animation:lcTk .35s ease}@keyframes lcTk{50%{transform:scale(1.18)}}
+.lcd.live .lcdg{display:none}
+</style>
+<script id="lcdjs">(function(){var T=Date.UTC(2027,0,29,23,0,0),el=document.getElementById('lcd');if(!el)return;
+function set(id,v){var b=document.getElementById(id);if(!b)return;v=String(v);if(id!=='lcD')v=v.padStart(2,'0');if(b.textContent!==v){b.textContent=v;b.classList.remove('tk');void b.offsetWidth;b.classList.add('tk')}}
+function tick(){var d=T-Date.now();if(d<=0){el.classList.add('live');el.querySelector('.lcdt').innerHTML='🎉 <b>TriLock TCG is live!</b> All your decks are unlocked.';var p=document.getElementById('pre');if(p)p.hidden=true;return}
+  var s=Math.floor(d/1000);set('lcD',Math.floor(s/86400));set('lcH',Math.floor(s%86400/3600));set('lcM',Math.floor(s%3600/60));set('lcS',s%60);setTimeout(tick,1000-Date.now()%1000)}
+tick()})();</script>
+</body>
 </html>
