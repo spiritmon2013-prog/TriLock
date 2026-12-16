@@ -301,7 +301,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline-color:#f
 <script id="packjs">(function(){var P=window.CARDPACK||{},ks=Object.keys(P),n=0;window.__packsDone=false;
 function pill(){var b=document.getElementById('packpill');if(!b&&document.body){b=document.createElement('div');b.id='packpill';b.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;background:#151a3a;color:#ffd23f;border:2px solid #ffd23f;border-radius:20px;padding:6px 16px;font:700 14px system-ui,sans-serif;pointer-events:none';document.body.appendChild(b)}if(b)b.textContent=window.__packsDone?'':'\uD83C\uDCCF Loading cards\u2026 '+n+'/'+ks.length;if(b&&window.__packsDone)b.remove()}
 var tick=setInterval(pill,150);
-window.__packs=Promise.all(ks.map(function(a){var e=P[a];return fetch(e.f).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(buf){var o=0,m={};e.l.forEach(function(it){m[it[0]]=URL.createObjectURL(new Blob([new Uint8Array(buf,o,it[1])],{type:'image/webp'}));o+=it[1]});if(o!==buf.byteLength)throw 0;Object.assign(window.CARDIMG,m)}).catch(function(){}).then(function(){n++})})).then(function(){window.__packsDone=true;clearInterval(tick);pill()});
+window.__packs=Promise.all(ks.map(function(a){var e=P[a];return fetch(e.f).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(buf){var o=0,m={};e.l.forEach(function(it){m[it[0]]=URL.createObjectURL(new Blob([new Uint8Array(buf,o,it[1])],{type:'image/webp'}));o+=it[1]});if(o!==buf.byteLength)throw 0;window.__HD=window.__HD||{};for(var q in m){if(window.CARDIMG[q])window.__HD[m[q]]=window.CARDIMG[q].split('?')[0]}Object.assign(window.CARDIMG,m)}).catch(function(){}).then(function(){n++})})).then(function(){window.__packsDone=true;clearInterval(tick);pill()});
 })();</script>
 <style id="pkrcss">#tutFC .pkr{display:flex;align-items:center;gap:12px;background:#1f2752;border:2px solid #ffd23f;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:left;animation:pkrIn .5s .6s both}#tutFC .pkr .pki{font-size:34px}#tutFC .pkr b{display:block;color:#ffd23f;font-size:17px}#tutFC .pkr i{font-style:normal;font-size:13px;opacity:.85}#tutFC .pkr.dn{border-color:#55608f}#tutFC .pkr.dn b{color:#cfd6f5}@keyframes pkrIn{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}</style></head><body>
 <a id="bk" href="index.html">← TriLock TCG</a><style>#bk{position:fixed;left:8px;bottom:6px;z-index:5;color:#9aa8d4;font:700 12px sans-serif;text-decoration:none}body.play #bk{display:none}</style>
@@ -2804,7 +2804,7 @@ function info(name){
     return h;
   }catch(e){return ''}
 }
-function open(img){im.src=img.src;zi.innerHTML=info(img.alt)+'<small>Tap anywhere to close</small>';o.classList.add('on');block=true;setTimeout(function(){block=false},400)}
+function open(img){im.src=img.src;(function(h){if(!h)return;var pr=new Image(),was=img.src;pr.onload=function(){if(im.src===was)im.src=h};pr.src=h})(window.__HD&&window.__HD[img.src]);zi.innerHTML=info(img.alt)+'<small>Tap anywhere to close</small>';o.classList.add('on');block=true;setTimeout(function(){block=false},400)}
 function close(){o.classList.remove('on');im.removeAttribute('src')}
 o.addEventListener('click',close);
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
