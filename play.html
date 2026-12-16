@@ -303,7 +303,7 @@ function pill(){var b=document.getElementById('packpill');if(!b&&document.body){
 var tick=setInterval(pill,150);
 window.__packs=Promise.all(ks.map(function(a){var e=P[a];return fetch(e.f).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(buf){var o=0,m={};e.l.forEach(function(it){m[it[0]]=URL.createObjectURL(new Blob([new Uint8Array(buf,o,it[1])],{type:'image/webp'}));o+=it[1]});if(o!==buf.byteLength)throw 0;Object.assign(window.CARDIMG,m)}).catch(function(){}).then(function(){n++})})).then(function(){window.__packsDone=true;clearInterval(tick);pill()});
 })();</script>
-</head><body>
+<style id="pkrcss">#tutFC .pkr{display:flex;align-items:center;gap:12px;background:#1f2752;border:2px solid #ffd23f;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:left;animation:pkrIn .5s .6s both}#tutFC .pkr .pki{font-size:34px}#tutFC .pkr b{display:block;color:#ffd23f;font-size:17px}#tutFC .pkr i{font-style:normal;font-size:13px;opacity:.85}#tutFC .pkr.dn{border-color:#55608f}#tutFC .pkr.dn b{color:#cfd6f5}@keyframes pkrIn{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}</style></head><body>
 <a id="bk" href="index.html">← TriLock TCG</a><style>#bk{position:fixed;left:8px;bottom:6px;z-index:5;color:#9aa8d4;font:700 12px sans-serif;text-decoration:none}body.play #bk{display:none}</style>
 <main>
 <h1>LockHeart Simulator <small style="font-size:12px;font-weight:600;opacity:.7">build Dec 4 · Master Rules 2 · Balance map · Rarity</small></h1>
@@ -4418,7 +4418,11 @@ function start(){RULES=RL();RULES.sick=true;RULES.t1=true;window.__cust=1;window
  tick()}
 var REW={1:[],2:[],3:[],4:[],5:[]};/* card ids unlocked by each tutorial: fill later */
 function DECKS(){var S=window.__SYM||{};return '<div class="dks">'+[['Sea','#1e6fd9'],['Land','#3f9b3a'],['Sky','#8a5cd6']].map(function(d,k){return '<span class="dk" style="background:'+d[1]+';animation-delay:'+(.3+k*.35)+'s">'+(S[d[0]]?'<img src="'+S[d[0]]+'" alt="">':'')+'<b>'+d[0]+'</b><i>Starter deck</i></span>'}).join('')+'</div>'}
-function RWD(){if(TUTN==5)return '<p><b>Unlocked:</b> the Sea, Land and Sky starter decks!</p>'+DECKS();var L=REW[TUTN]||[];if(!L.length)return '<p><b>Unlocked:</b> new cards to customize your starter decks!</p>';return '<p><b>Unlocked:</b></p><div class="rwd">'+L.map(function(id,k){return '<span class="rc" style="animation-delay:'+(.3+k*.35)+'s"><img src="'+((window.CARDIMG||{})[id]||'')+'" alt=""></span>'}).join('')+'</div>'}
+function PKR(){var sg=false;try{var u=window.firebase&&firebase.auth&&firebase.auth().currentUser;sg=!!(u&&!u.isAnonymous)}catch(e){}
+ if(window.__tutWas)return '<div class="pkr dn"><span class="pki">✓</span><span><b>Reward already collected</b><i>Each tutorial gives its pack only once.</i></span></div>';
+ return '<div class="pkr"><span class="pki">🎁</span><span><b>+1 Pack</b><i>'+(sg?'It\'s saved in Packs. Open it whenever you want!':'Sign in with Google on the home page to collect it.')+'</i></span></div>'}
+function RWD(){return RWD0()+PKR()}
+function RWD0(){if(TUTN==5)return '<p><b>Unlocked:</b> the Sea, Land and Sky starter decks!</p>'+DECKS();var L=REW[TUTN]||[];if(!L.length)return '';return '<p><b>Unlocked:</b></p><div class="rwd">'+L.map(function(id,k){return '<span class="rc" style="animation-delay:'+(.3+k*.35)+'s"><img src="'+((window.CARDIMG||{})[id]||'')+'" alt=""></span>'}).join('')+'</div>'}
 var OUT={
 1:[{gr:'Rrrr… rrr…',sp:'???',t:'It ran away!',x:'You did it! The Vunama ran off with its tail between its legs!'},
  {t:'As promised…',x:'Now, as promised, let me introduce myself: I\'m <b>the Guide</b>.'},
@@ -4443,7 +4447,7 @@ function story(list,k,fin){if(k>=list.length)return fin();var s=list[k];if(fc0)f
  var d=document.createElement('div');d.id='tutFC';d.innerHTML='<div class="tn">'+TNAME+'<i>'+(k+1)+' / '+list.length+'</i></div>'+SPK({sp:s.sp||'The Guide'})+'<h3>'+XS(s.t)+'</h3><p>'+XS(s.x)+'</p>'+(s.ask?'<input id="tutNm" maxlength="16" placeholder="Your name" autocomplete="off">':'')+'<div class="bt"><button data-tk="ok">'+(s.ask?'That\'s me ▸':k+1<list.length?'Next ▸':'Got it ▸')+'</button></div>';
  document.body.appendChild(d);fc0=d;d.onclick=function(e){if(e.target.closest('button')){if(s.ask){var v=(document.getElementById('tutNm')||{}).value||'';v=v.trim();if(!v){nudge();return}try{localStorage.setItem('tl_name',v)}catch(x){}}story(list,k+1,fin)}}}
 function win(){if(winShown||!G||!G.over)return;winShown=1;hide();q('.tuthl').forEach(function(e){e.classList.remove('tuthl')});
- var ok=G.over.w===0;try{if(ok)localStorage.setItem('tl_tut'+TUTN,'1')}catch(e){}
+ var ok=G.over.w===0;try{window.__tutWas=localStorage.getItem('tl_tut'+TUTN)==='1';if(ok)localStorage.setItem('tl_tut'+TUTN,'1')}catch(e){}
  if(ok&&OUT[TUTN])story(OUT[TUTN],0,vic);else vic();
  function vic(){if(fc0)fc0.remove();if(dim){dim.remove();dim=null}
  dim=document.createElement('div');dim.id='tutDim';document.body.appendChild(dim);

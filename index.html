@@ -400,7 +400,7 @@ nav a[aria-current=page]{color:var(--yel);background:var(--bg2);box-shadow:inset
 <div class="box"><p>Copy a deck as text, or paste a list like "3 Blue Lipar" (one card per line) and press Import.</p><textarea id="dkx" aria-label="Deck as text"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="dkex" style="padding:9px 18px;background:var(--bg2);color:var(--tx);border-color:var(--line)">Export</button><button class="btn" id="dkim" style="padding:9px 18px;background:var(--bg2);color:var(--tx);border-color:var(--line)">Import</button></div></div>
 </section>
 
-<section class="view" id="v-rules"><div class="rul"><div class="rhero"><h1>How to Play</h1><p class="lead">Become a Tamer of Ropasia. Everything you need, from your first game to chains and super relations.</p></div><div class="tutz" id="tutz"><h2>Learn by playing</h2><p class="tzl">Short guided games. Each tutorial you finish unlocks new cards to customize your starter decks. You can skip them any time.</p><div class="tzg">
+<section class="view" id="v-rules"><div class="rul"><div class="rhero"><h1>How to Play</h1><p class="lead">Become a Tamer of Ropasia. Everything you need, from your first game to chains and super relations.</p></div><div class="tutz" id="tutz"><h2>Learn by playing</h2><p class="tzl">Short guided games. Finish each tutorial to get a <b>free pack</b> 🎁 (once per tutorial). Sign in with Google to keep your rewards.</p><div class="tzg">
 <a class="tzc on" href="play.html?tut=1"><span class="tzn">1</span><b>The Basics</b><span class="tzs">Set, summon, attack, defend, ADV, Tribute and spells</span><span class="tzb" id="tz1">▶ Play</span></a>
 <a class="tzc on" href="play.html?tut=2"><span class="tzn">2</span><b>Card Roles</b><span class="tzs">Wildcard costs, Swift, Traits, Polarized and Flip Spell traps</span><span class="tzb" id="tz2">▶ Play</span></a>
 <a class="tzc on" href="play.html?tut=3"><span class="tzn">3</span><b>Speed and Chains</b><span class="tzs">Speed 1 and 2, priority, chains and responses</span><span class="tzb" id="tz3">▶ Play</span></a>
@@ -1101,7 +1101,7 @@ function load(v){
     STD.forEach(function(sd,i){for(var id in sd.c){if((PK.owned[id]||0)<sd.c[id]){PK.owned[id]=sd.c[id];up['owned/'+lskey(id)]=sd.c[id];ch=1}}
       var sl=String(i+1);if(none&&!(DK[sl]&&dkNum(DK[sl]))){var cc={},cs={};for(var j in sd.c){cc[j]=sd.c[j];cs[lskey(j)]=sd.c[j]}DK[sl]={name:sd.n,cards:cc,back:'classic',dice:'classic',box:sd.b,ace:sd.a};up['decks/'+sl]={name:sd.n,cards:cs,back:'classic',dice:'classic',box:sd.b,ace:sd.a};ch=1}});
     if(ch&&DBR)DBR.update(up).catch(function(e){msg('Could not add the starter decks ('+((e&&e.code)||e)+'). Reload the page to try again.')})})();
-  RDY=true;if(PROF.games>PROF.seen&&PROF.games>0)playedToday();ui();tick();try{render()}catch(e){}
+  RDY=true;if(PROF.games>PROF.seen&&PROF.games>0)playedToday();ui();tick();try{render()}catch(e){}try{tutClaim()}catch(e){}
 }
 
 function savePic(d){PROF&&(PROF.pic=d);ui();if(LIVE&&USER&&DBR&&RDY){DBR.update({pic:d}).catch(function(e){msg('Could not save the picture ('+((e&&e.code)||e)+').')});
@@ -1492,5 +1492,35 @@ window.__packFx=function(cs){var P=window.__pk;if(!P||!cs||!cs.length)return;var
 @media (max-width:640px){#v-rules .tzg{grid-template-columns:1fr}}
 </style>
 <script id="tutzjs">(function(){try{[1,2,3,4,5].forEach(function(n){if(localStorage.getItem('tl_tut'+n)==='1'){var b=document.getElementById('tz'+n);if(b){b.textContent='✓ Done · Play again';b.classList.add('dn')}}})}catch(e){}})();</script>
+<style id="tutrwcss">#trw{position:fixed;inset:0;z-index:80;background:rgba(6,9,26,.78);display:flex;align-items:center;justify-content:center;padding:16px}#trw .bx{background:#151a3a;border:3px solid var(--yel);border-radius:18px;max-width:420px;width:100%;padding:22px 20px;text-align:center;color:#fff;box-shadow:0 10px 40px rgba(0,0,0,.6);animation:trwIn .35s ease-out}#trw h3{margin:6px 0 4px;font-size:22px}#trw .ic{font-size:54px;animation:trwB 1.2s ease-in-out infinite}#trw ul{list-style:none;padding:0;margin:12px 0;text-align:left}#trw li{background:#1f2752;border-radius:10px;padding:8px 12px;margin:6px 0;font-size:14px}#trw li b{color:var(--yel)}#trw .bt{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}#trw button{border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;background:var(--yel);color:#151a3a}#trw button.q{background:#2a3366;color:#fff}@keyframes trwIn{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}@keyframes trwB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}</style>
+<script id="tutrwjs">
+/* ===== Tutorial rewards (one time each) =====
+   Intro tutorials 1-5: 1 random pack each.
+   Starter tutorials (sea, land, sky): 10 chosen cards each. They are given when the
+   starter tutorial sets localStorage 'tl_tutsea' / 'tl_tutland' / 'tl_tutsky' to '1'. */
+var TUTREW={
+ 1:{n:'Tutorial 1 · The Basics',pk:1},
+ 2:{n:'Tutorial 2 · Card Roles',pk:1},
+ 3:{n:'Tutorial 3 · Speed and Chains',pk:1},
+ 4:{n:'Tutorial 4 · Effects',pk:1},
+ 5:{n:'Tutorial 5 · The Ambush',pk:1},
+ sea:{n:'Sea starter tutorial',cards:{'SC/5':3,'SC/7':3,'SC/30':2,'Sdomain/5':1,'SSpell/2':1}},   /* Gothis, Fruit Fish, Bactegaizer, Bullet School, Smoke Screen */
+ sky:{n:'Sky starter tutorial',cards:{'SKC/16':2,'SKC/34':2,'SKC/48':3,'SKC/45':2,'SKC/47':1}},   /* Avis Irata, Nupeu, Nuelhe, Flanii, Earetric */
+ land:{n:'Land starter tutorial',cards:{'LC/48':1,'LC/44':3,'LC/31':1,'LC/32':1,'LC/33':1,'LC/46':3}} /* Talgna, Unea, Blue/Red/Yellow Fortul, Torbus */
+};
+function tutClaim(){if(!DBR||!PROF||!RDY)return;PROF.ms=PROF.ms||{};var T=PROF.ms.tut||{},up={},got=[];
+ Object.keys(TUTREW).forEach(function(k){var done=false;try{done=localStorage.getItem('tl_tut'+k)==='1'}catch(e){}if(!done||T[k])return;
+  var r=TUTREW[k];T[k]=1;up['ms/tut/'+k]=1;
+  if(r.pk){PK.packs=(PK.packs||0)+r.pk;up.packs=PK.packs}
+  if(r.cards){for(var id in r.cards){PK.owned[id]=(PK.owned[id]||0)+r.cards[id];up['owned/'+lskey(id)]=PK.owned[id]}}
+  got.push(k)});
+ if(!got.length)return;PROF.ms.tut=T;
+ DBR.update(up).then(function(){try{ui();tick();render()}catch(e){}tutNote(got)},function(e){got.forEach(function(k){delete T[k]});msg('Could not save your tutorial reward ('+((e&&e.code)||e)+'). Reload the page to try again.')})}
+function tutNote(got){var pk=0,li='';got.forEach(function(k){var r=TUTREW[k],c=0;if(r.pk)pk+=r.pk;if(r.cards)for(var id in r.cards)c+=r.cards[id];
+  li+='<li><b>'+r.n+'</b><br>'+(r.pk?'🎁 '+r.pk+' pack'+(r.pk>1?'s':''):'🃏 '+c+' new cards for your collection')+'</li>'});
+ var o=document.getElementById('trw');if(o)o.remove();o=document.createElement('div');o.id='trw';
+ o.innerHTML='<div class="bx" role="dialog" aria-label="Tutorial reward"><div class="ic">🎁</div><h3>Tutorial reward!</h3><p style="margin:0;opacity:.85">'+(got.length>1?'You finished '+got.length+' tutorials.':'You finished a tutorial.')+'</p><ul>'+li+'</ul>'+(pk?'<p style="margin:0;font-size:13px;opacity:.8">Your pack'+(pk>1?'s are':' is')+' saved in Packs. Open '+(pk>1?'them':'it')+' whenever you want.</p>':'<p style="margin:0;font-size:13px;opacity:.8">Use them to customize your starter decks.</p>')+'<div class="bt">'+(pk?'<button data-a="p">Open packs</button>':'<button data-a="d">Edit my decks</button>')+'<button class="q" data-a="x">Later</button></div></div>';
+ document.body.appendChild(o);o.onclick=function(e){var b=e.target.closest('button');if(!b&&e.target!==o)return;o.remove();if(b&&b.dataset.a==='p')location.hash='#packs';if(b&&b.dataset.a==='d')location.hash='#decks'}}
+</script>
 </body>
 </html>
