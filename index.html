@@ -474,7 +474,7 @@ nav a[aria-current=page]{color:var(--yel);background:var(--bg2);box-shadow:inset
 <li><b>Your profile picture:</b> if you upload one, it is shrunk to a small image and saved in your account. Your friends see a smaller copy next to your name.</li>
 <li><b>Online status:</b> while you have the site open, your friends can see that you are online, and afterwards when you were last online.</li>
 </ul>
-<p>If you only play the starter decks without signing in, we save nothing about you.</p>
+<p>If you only play the starter decks without signing in, we don't save your name, email or progress. While the site is open, we only keep a random guest ID and which page you are on, to count how many people are online. It is deleted when you leave.</p>
 <h2>Why we save it</h2>
 <p>To run the game: to let you sign in and keep your cards, decks and progress. We don't use your data for ads, we don't sell it, and we don't use analytics or tracking.</p>
 <h2>Cookies and browser storage</h2>
@@ -1287,7 +1287,7 @@ function row(v,i,me){var pos=i+1,md='#'+pos;
   return '<div class="lbr'+(pos<=3?' t'+pos:'')+(me?' me':'')+'" style="animation-delay:'+Math.min(i,20)*0.03+'s"><div class="lbp">'+md+'</div>'+av(v)+'<div class="lbn"><b>'+E(v.n||'Tamer')+(me?' (you)':'')+'</b>'+tb(v.w)+' <small style="color:var(--mut)">Lv '+(v.lv||1)+'</small></div><div class="lbv"><b>'+(key==='w'?(v.w||0):(v.lv||1))+'</b><small>'+(key==='w'?'online wins':'level')+'</small></div></div>'}
 function render(){var el=document.getElementById('lbl');if(!el)return;document.getElementById('lbtiers').innerHTML=TIERS.map(function(t){return '<span style="color:'+t.c+'">'+t.e+' '+t.n+' · '+t.m+'+ wins</span>'}).join('');
   var u=window.firebase&&firebase.apps&&firebase.apps.length&&firebase.auth().currentUser;
-  if(!u){el.innerHTML='<p class="s" style="text-align:center">Sign in with Google to see the leaderboard and climb the ranks.</p>';document.getElementById('lbme').innerHTML='';return}
+  if(!u||u.isAnonymous){el.innerHTML='<p class="s" style="text-align:center">Sign in with Google to see the leaderboard and climb the ranks.</p>';document.getElementById('lbme').innerHTML='';return}
   if(busy)return;busy=true;el.innerHTML='<p class="s" style="text-align:center">Loading…</p>';
   firebase.database().ref('lb').orderByChild(key).limitToLast(100).once('value').then(function(sn){busy=false;var L=[];sn.forEach(function(c){var v=c.val()||{};v.uid=c.key;L.push(v)});
     L.sort(function(a,b){return (b[key]||0)-(a[key]||0)||(b.w||0)-(a.w||0)});var mi=-1;L.forEach(function(v,i){if(v.uid===u.uid)mi=i});
@@ -1561,5 +1561,18 @@ function tutNote(got){var pk=0,li='';got.forEach(function(k){var r=TUTREW[k],c=0
  document.getElementById('wlcsk').addEventListener('click',function(){done();w.hidden=true;document.body.style.overflow='';location.hash='#play'});
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!w.hidden){done();w.hidden=true;document.body.style.overflow=''}});
 }catch(e){}})();
-</script></body>
+</script><script id="guestpresence">
+/* Counts guests (people not signed in with Google) for the admin page. Uses anonymous sign-in; the rest of the site treats anonymous users as signed out. */
+(function(){var cur=null,hb=null,conn=null;
+function clear(){clearInterval(hb);hb=null;if(conn){try{conn.off()}catch(e){}conn=null}if(cur){try{cur.onDisconnect().cancel();cur.remove().catch(function(){})}catch(e){}cur=null}}
+function watch(){firebase.auth().onAuthStateChanged(function(u){clear();
+  if(!u){firebase.auth().signInAnonymously().catch(function(){});return}
+  if(!u.isAnonymous)return;
+  var db=firebase.database(),T=firebase.database.ServerValue.TIMESTAMP,pg=location.pathname.split('/').pop()||'index.html',me=db.ref('visitors/'+u.uid);cur=me;
+  conn=db.ref('.info/connected');conn.on('value',function(s){if(s.val()!==true||cur!==me)return;me.onDisconnect().remove();me.set({ts:T,pg:pg}).catch(function(){})});
+  hb=setInterval(function(){if(cur===me)me.update({ts:T}).catch(function(){})},60000)})}
+(function wait(n){try{if(window.firebase&&firebase.apps&&firebase.apps.length&&firebase.database){watch();return}}catch(e){}if(n<120)setTimeout(function(){wait(n+1)},1000)})(0);
+})();
+</script>
+</body>
 </html>

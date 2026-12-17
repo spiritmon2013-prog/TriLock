@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TriLock Admin</title>
+<link rel="icon" href="favicon.png">
+<style>
+:root{--bg:#0a1533;--panel:#12224d;--line:#253a73;--txt:#eef2ff;--mut:#a9b6dd;--b:#4A8BF5;--r:#F2453A;--y:#FFD23F;--g:#3fd68a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid var(--line);background:#0d1a40;position:sticky;top:0;z-index:5}
+.logo{font-weight:900;font-size:24px;letter-spacing:.5px}.logo .t{color:var(--b)}.logo .l{color:var(--r)}.logo small{color:var(--y);font-size:14px;margin-left:8px;letter-spacing:2px}
+main{max-width:1280px;margin:0 auto;padding:20px 24px 60px}
+h2{font-size:18px;margin:28px 0 10px;display:flex;align-items:center;gap:10px}
+h2 .live{width:10px;height:10px;border-radius:50%;background:var(--g);box-shadow:0 0 0 4px rgba(63,214,138,.2)}
+.btn{background:var(--y);color:#0a1533;border:0;border-radius:10px;padding:10px 16px;font-weight:800;font-size:14px;cursor:pointer;min-height:40px}
+.btn.o{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.st{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.st b{display:block;font-size:30px;line-height:1.1}.st span{color:var(--mut);font-size:13px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mut);font-weight:600;position:sticky;top:0;background:var(--panel);cursor:pointer;user-select:none}
+td.w{white-space:normal;min-width:260px}
+tr:last-child td{border-bottom:0}
+.pic{width:28px;height:28px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:8px;background:#1d2f63}
+.on{color:var(--g);font-weight:700}.mut{color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+input[type=search]{background:#0d1a40;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 12px;font-size:14px;min-width:240px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px}
+.card{padding:12px 14px;border-bottom:1px solid var(--line)}.card:last-child{border-bottom:0}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#1d2f63;color:var(--y);margin-right:6px}
+.msg{padding:40px 20px;text-align:center;color:var(--mut)}
+.err{background:#3a1420;border:1px solid var(--r);color:#ffd5d0;border-radius:12px;padding:12px 16px;margin:12px 0}
+details summary{cursor:pointer;color:var(--mut);font-size:13px}
+pre{white-space:pre-wrap;word-break:break-word;font-size:12px;color:var(--mut);margin:6px 0 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><span class="t">Tri</span><span class="l">Lock</span><small>ADMIN</small></div>
+  <div class="row" style="margin:0">
+    <span id="who" class="mut"></span>
+    <button class="btn o" id="refresh" hidden>Refresh accounts</button>
+    <button class="btn" id="login">Sign in with Google</button>
+    <button class="btn o" id="logout" hidden>Sign out</button>
+  </div>
+</header>
+<main>
+  <div id="gate" class="msg">Sign in with the admin Google account to see the dashboard.</div>
+  <div id="errs"></div>
+  <div id="dash" hidden>
+    <div class="stats">
+      <div class="st"><b id="sOn">–</b><span>Signed-in players online</span></div>
+      <div class="st"><b id="sGu">–</b><span>Guests online</span></div>
+      <div class="st"><b id="sPl">–</b><span>Players in a match</span></div>
+      <div class="st"><b id="sQ">–</b><span>Waiting in casual queue</span></div>
+      <div class="st"><b id="sAcc">–</b><span>Accounts</span></div>
+      <div class="st"><b id="sNew">–</b><span>Active in last 24 h</span></div>
+      <div class="st"><b id="sGames">–</b><span>Games played (all)</span></div>
+      <div class="st"><b id="sPacks">–</b><span>Packs opened (all)</span></div>
+      <div class="st"><b id="sRep">–</b><span>Player reports</span></div>
+      <div class="st"><b id="sBug">–</b><span>Bug reports</span></div>
+    </div>
+
+    <h2><span class="live"></span>Live now <span class="mut" id="liveT" style="font-size:13px;font-weight:400"></span></h2>
+    <div class="cols">
+      <div class="box"><table><thead><tr><th>Online player</th><th>Level</th><th>Doing</th></tr></thead><tbody id="tOn"></tbody></table></div>
+      <div class="box"><table><thead><tr><th>Match room</th><th>Players</th><th>Status</th></tr></thead><tbody id="tRooms"></tbody></table></div>
+    </div>
+    <div class="box" style="margin-top:16px"><table><thead><tr><th>Guests online, by page</th><th>Count</th></tr></thead><tbody id="tGu"></tbody></table></div>
+
+    <h2>All accounts</h2>
+    <div class="row"><input type="search" id="q" placeholder="Search nickname or ID" aria-label="Search accounts"><span class="mut" id="accN"></span></div>
+    <div class="box" style="max-height:620px"><table><thead><tr id="accH"></tr></thead><tbody id="tAcc"></tbody></table></div>
+
+    <div class="cols" style="margin-top:8px">
+      <div><h2>Player reports</h2><div class="box" id="lRep" style="max-height:520px"></div></div>
+      <div><h2>Bug reports</h2><div class="box" id="lBug" style="max-height:520px"></div></div>
+    </div>
+  </div>
+</main>
+<script>
+(function(){
+var ADMIN='trilocktcg@gmail.com';
+var FBC={apiKey:"AIzaSyD5qiai8zwH6MUb4ySmiOswSQHj5vGiZQE",authDomain:"trilocktcg-d5a4a.firebaseapp.com",databaseURL:"https://trilocktcg-d5a4a-default-rtdb.europe-west1.firebasedatabase.app",projectId:"trilocktcg-d5a4a",storageBucket:"trilocktcg-d5a4a.firebasestorage.app",messagingSenderId:"213344653425",appId:"1:213344653425:web:fdc3492eda88c718f1cbd0"};
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function ago(t){if(!t)return '–';var m=Math.round((Date.now()-t)/60000);if(m<1)return 'just now';if(m<60)return m+' min ago';var h=Math.round(m/60);if(h<48)return h+' h ago';return Math.round(h/24)+' days ago'}
+function when(t){if(!t)return '–';var d=new Date(t);return d.toLocaleDateString()+' '+d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}
+var PL={},PR={},ONL={},GU={},QU={},ROOMS={},LIS=[],timer=null,sortK='seen',sortD=-1;
+function name(u){var p=PL[u]||{},r=PR[u]||{};return p.nk||r.name||p.name||(u?u.slice(0,8):'?')}
+function pic(u){var p=PL[u]||{},r=PR[u]||{},s=r.pic||p.pic||'';return /^data:image\//.test(s)||/^https:\/\//.test(s)?s:''}
+function avatar(u){var s=pic(u);return s?'<img class="pic" alt="" src="'+esc(s)+'">':'<span class="pic" style="display:inline-block"></span>'}
+function err(t){$('errs').insertAdjacentHTML('beforeend','<div class="err">'+esc(t)+'</div>')}
+function denied(where){err('Could not read "'+where+'". The Firebase rules have not given the admin account access yet. Add the admin rule in the Firebase console (Realtime Database → Rules), then reload.')}
+
+function listen(path,cb){var r=firebase.database().ref(path);var f=function(s){cb(s.val()||{})};r.on('value',f,function(){denied(path)});LIS.push(function(){r.off('value',f)})}
+
+function paintLive(){
+  var cut=Date.now()-180000,on=Object.keys(ONL),q=Object.keys(QU);
+  var gu=Object.keys(GU).filter(function(u){return GU[u]&&GU[u].ts>cut});
+  var inRoom={},playing=0,rows=[];
+  Object.keys(ROOMS).forEach(function(code){var ps=ROOMS[code]||{},ks=Object.keys(ps);if(!ks.length)return;playing+=ks.length;
+    ks.forEach(function(u){inRoom[u]=code});
+    var st=ks.length>=2?'<span class="on">Playing / ready</span>':'<span class="mut">Waiting for opponent</span>';
+    rows.push('<tr><td>'+esc(code)+'</td><td>'+ks.map(function(u){return esc(name(u))}).join(' vs ')+'</td><td>'+st+'</td></tr>')});
+  $('sOn').textContent=on.length;$('sGu').textContent=gu.length;$('sPl').textContent=playing;$('sQ').textContent=q.length;
+  $('tOn').innerHTML=on.length?on.map(function(u){var p=PL[u]||{};var doing=inRoom[u]?'In room '+esc(inRoom[u]):QU[u]?'In casual queue':'Browsing';
+    return '<tr><td>'+avatar(u)+esc(name(u))+'</td><td>'+(p.level||Math.floor((p.xp||0)/100)+1)+'</td><td>'+doing+'</td></tr>'}).join(''):'<tr><td colspan="3" class="mut">Nobody signed in right now.</td></tr>';
+  $('tRooms').innerHTML=rows.length?rows.join(''):'<tr><td colspan="3" class="mut">No match rooms open.</td></tr>';
+  var by={};gu.forEach(function(u){var pg=(GU[u]&&GU[u].pg)||'home';by[pg]=(by[pg]||0)+1});
+  var ks=Object.keys(by).sort(function(a,b){return by[b]-by[a]});
+  $('tGu').innerHTML=ks.length?ks.map(function(k){return '<tr><td>'+esc(k==='index.html'?'Home':k==='play.html'?'Game screen':k)+'</td><td>'+by[k]+'</td></tr>'}).join(''):'<tr><td colspan="2" class="mut">No guests right now.</td></tr>';
+  $('liveT').textContent='updated '+new Date().toLocaleTimeString();
+}
+
+function pollRooms(){
+  var u=firebase.auth().currentUser;if(!u)return;
+  u.getIdToken().then(function(tok){var base=FBC.databaseURL+'/rooms';
+    return fetch(base+'.json?shallow=true&auth='+tok).then(function(r){if(r.status===401||r.status===403){throw 'deny'}return r.json()}).then(function(keys){
+      keys=Object.keys(keys||{}).filter(function(k){return k!=='online'&&k!=='casualq'});
+      return Promise.all(keys.slice(0,200).map(function(k){return fetch(base+'/'+encodeURIComponent(k)+'/peers.json?auth='+tok).then(function(r){return r.json()}).then(function(v){return[k,v||{}]}).catch(function(){return[k,{}]})}))
+    }).then(function(arr){ROOMS={};arr.forEach(function(a){if(Object.keys(a[1]).length)ROOMS[a[0]]=a[1]});paintLive()});
+  }).catch(function(e){if(e==='deny'&&!pollRooms.warned){pollRooms.warned=1;denied('rooms')}});
+}
+
+var COLS=[['nick','Player'],['level','Lvl'],['xp','XP'],['games','Games'],['wins','Wins'],['coins','Coins'],['packs','Packs left'],['opened','Packs opened'],['cards','Cards'],['decks','Decks'],['seen','Last seen'],['uid','ID']];
+function accRows(){var out=[];Object.keys(PL).forEach(function(u){var p=PL[u]||{},r=PR[u]||{};var cards=0;for(var k in (p.owned||{}))cards+=+p.owned[k]||0;
+  out.push({uid:u,nick:name(u),level:p.level||Math.floor((p.xp||0)/100)+1,xp:p.xp||0,games:p.games||0,wins:p.wins||0,coins:p.coins||0,packs:p.packs||0,opened:p.opened||0,cards:cards,decks:Object.keys(p.decks||{}).length,seen:ONL[u]?Date.now()+1:(r.seen||0)})});return out}
+function paintAcc(){
+  var rows=accRows(),q=$('q').value.trim().toLowerCase();
+  var games=0,packs=0,day=0;rows.forEach(function(r){games+=r.games;packs+=r.opened;if(r.seen>Date.now()-864e5)day++});
+  $('sAcc').textContent=rows.length;$('sGames').textContent=games;$('sPacks').textContent=packs;$('sNew').textContent=day;
+  if(q)rows=rows.filter(function(r){return r.nick.toLowerCase().indexOf(q)>=0||r.uid.toLowerCase().indexOf(q)>=0});
+  rows.sort(function(a,b){var x=a[sortK],y=b[sortK];return (typeof x==='string'?x.localeCompare(y):x-y)*sortD});
+  $('accN').textContent=rows.length+' shown';
+  $('accH').innerHTML=COLS.map(function(c){return '<th data-k="'+c[0]+'">'+c[1]+(sortK===c[0]?(sortD<0?' ▼':' ▲'):'')+'</th>'}).join('');
+  $('tAcc').innerHTML=rows.length?rows.map(function(r){return '<tr><td>'+avatar(r.uid)+esc(r.nick)+'</td><td>'+r.level+'</td><td>'+r.xp+'</td><td>'+r.games+'</td><td>'+r.wins+'</td><td>'+r.coins+'</td><td>'+r.packs+'</td><td>'+r.opened+'</td><td>'+r.cards+'</td><td>'+r.decks+'</td><td>'+(ONL[r.uid]?'<span class="on">Online now</span>':esc(ago(r.seen)))+'</td><td class="mut">'+esc(r.uid)+'</td></tr>'}).join(''):'<tr><td colspan="12" class="mut">No accounts yet.</td></tr>';
+}
+$('accH').addEventListener('click',function(e){var th=e.target.closest('th');if(!th)return;var k=th.dataset.k;if(sortK===k)sortD=-sortD;else{sortK=k;sortD=k==='nick'||k==='uid'?1:-1}paintAcc()});
+$('q').addEventListener('input',paintAcc);
+
+function loadAcc(){
+  var db=firebase.database();
+  return Promise.all([db.ref('players').once('value'),db.ref('profiles').once('value')]).then(function(a){PL=a[0].val()||{};PR=a[1].val()||{};paintAcc();paintLive();paintRep()},function(){denied('players / profiles')});
+}
+
+var REP={},BUG={};
+function paintRep(){
+  var r=Object.keys(REP).map(function(k){var v=REP[k]||{};v.k=k;return v}).sort(function(a,b){return (b.ts||0)-(a.ts||0)});
+  $('sRep').textContent=r.length;
+  $('lRep').innerHTML=r.length?r.map(function(v){return '<div class="card"><b>'+esc(name(v.from))+'</b> reported <b>'+esc(name(v.target))+'</b><div class="mut" style="font-size:13px">'+esc(when(v.ts))+' · reported ID '+esc(v.target||'?')+'</div></div>'}).join(''):'<div class="msg">No player reports.</div>';
+  var b=Object.keys(BUG).map(function(k){var v=BUG[k]||{};v.k=k;return v}).sort(function(a,b){return (b.t||0)-(a.t||0)});
+  $('sBug').textContent=b.length;
+  $('lBug').innerHTML=b.length?b.map(function(v){var extra={};for(var k in v)if(['uid','n','cat','msg','t','k'].indexOf(k)<0)extra[k]=v[k];
+    return '<div class="card"><span class="tag">'+esc(v.cat||'?')+'</span><b>'+esc(v.n||name(v.uid))+'</b> <span class="mut" style="font-size:13px">'+esc(when(v.t))+'</span><div style="margin-top:6px;white-space:pre-wrap">'+esc(v.msg)+'</div>'+(Object.keys(extra).length?'<details><summary>Game details</summary><pre>'+esc(JSON.stringify(extra,null,2))+'</pre></details>':'')+'</div>'}).join(''):'<div class="msg">No bug reports.</div>';
+}
+
+function start(){
+  $('gate').hidden=true;$('dash').hidden=false;$('refresh').hidden=false;
+  listen('rooms/online/peers',function(v){ONL=v;paintLive();paintAcc()});
+  listen('rooms/casualq/peers',function(v){QU=v;paintLive()});
+  listen('visitors',function(v){GU=v;paintLive()});
+  listen('reports',function(v){REP=v;paintRep()});
+  listen('bugs',function(v){BUG=v;paintRep()});
+  loadAcc();pollRooms();timer=setInterval(pollRooms,10000);
+}
+function stop(){LIS.forEach(function(f){f()});LIS=[];clearInterval(timer);$('dash').hidden=true;$('refresh').hidden=true;$('errs').innerHTML=''}
+
+function init(){
+  firebase.initializeApp(FBC);
+  $('login').onclick=function(){firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(e){if(e&&e.code==='auth/popup-blocked')firebase.auth().signInWithRedirect(new firebase.auth.GoogleAuthProvider());else err('Sign-in failed: '+((e&&e.code)||e))})};
+  $('logout').onclick=function(){firebase.auth().signOut()};
+  $('refresh').onclick=loadAcc;
+  firebase.auth().onAuthStateChanged(function(u){stop();
+    var ok=u&&!u.isAnonymous&&u.email&&u.email.toLowerCase()===ADMIN;
+    $('login').hidden=!!(u&&!u.isAnonymous);$('logout').hidden=!(u&&!u.isAnonymous);
+    $('who').textContent=u&&!u.isAnonymous?u.email:'';
+    if(ok)start();else{$('gate').hidden=false;$('gate').textContent=u&&!u.isAnonymous?'This account is not the admin account. Sign out and use '+ADMIN+'.':'Sign in with the admin Google account to see the dashboard.'}
+  });
+}
+var FB='https://www.gstatic.com/firebasejs/10.12.5/firebase-';
+function load(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+load(FB+'app-compat.js').then(function(){return load(FB+'auth-compat.js')}).then(function(){return load(FB+'database-compat.js')}).then(init,function(){$('gate').textContent='Could not load Firebase. Check your connection or ad blocker.'});
+})();
+</script>
+</body>
+</html>

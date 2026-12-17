@@ -3645,7 +3645,7 @@ window.__bug=function(){if(document.getElementById('bugm'))return;var m=document
     var b=e.target.closest('[data-b]');if(e.target===m||(b&&b.dataset.b==='x')){m.remove();return}
     if(b&&b.dataset.b==='s'){var txt=document.getElementById('bugt').value.trim();if(!cat){say('Pick what kind of problem it is.');return}if(txt.length<5){say('Please describe what happened.');return}
       if(Date.now()-lastSent<60000){say('You just sent a report. Please wait a minute before sending another.');return}
-      var u=null;try{u=firebase.auth().currentUser}catch(x){}if(!u){say('Sign in with Google on the TriLock home page to send reports.');return}
+      var u=null;try{u=firebase.auth().currentUser}catch(x){}if(!u||u.isAnonymous){say('Sign in with Google on the TriLock home page to send reports.');return}
       var d={uid:u.uid,n:String((window.__me&&window.__me.n)||'').slice(0,20),cat:cat,msg:txt.slice(0,1000),t:firebase.database.ServerValue.TIMESTAMP};
       if(document.getElementById('bugi').checked){var I=info();for(var k in I)d[k]=I[k]}else d.mode=info().mode;
       b.disabled=true;say('Sending…','#cfd8f5');
@@ -4563,5 +4563,18 @@ function paint(){var a=null;try{a=cur()}catch(e){}var k=a&&a.k!=null?String(a.k)
  if(k){var M=document.querySelectorAll('.fc[data-k="'+k+'"]');for(var j=0;j<M.length;j++)M[j].classList.add('atkO')}}
 var oA=window.__arw;window.__arw=function(att){now=att;til=Date.now()+1600;try{paint()}catch(e){}if(oA)return oA.apply(this,arguments)};
 setInterval(paint,150)})();
+</script>
+<script id="guestpresence">
+/* Counts guests (people not signed in with Google) for the admin page. Uses anonymous sign-in; the rest of the site treats anonymous users as signed out. */
+(function(){var cur=null,hb=null,conn=null;
+function clear(){clearInterval(hb);hb=null;if(conn){try{conn.off()}catch(e){}conn=null}if(cur){try{cur.onDisconnect().cancel();cur.remove().catch(function(){})}catch(e){}cur=null}}
+function watch(){firebase.auth().onAuthStateChanged(function(u){clear();
+  if(!u){firebase.auth().signInAnonymously().catch(function(){});return}
+  if(!u.isAnonymous)return;
+  var db=firebase.database(),T=firebase.database.ServerValue.TIMESTAMP,pg=location.pathname.split('/').pop()||'index.html',me=db.ref('visitors/'+u.uid);cur=me;
+  conn=db.ref('.info/connected');conn.on('value',function(s){if(s.val()!==true||cur!==me)return;me.onDisconnect().remove();me.set({ts:T,pg:pg}).catch(function(){})});
+  hb=setInterval(function(){if(cur===me)me.update({ts:T}).catch(function(){})},60000)})}
+(function wait(n){try{if(window.firebase&&firebase.apps&&firebase.apps.length&&firebase.database){watch();return}}catch(e){}if(n<120)setTimeout(function(){wait(n+1)},1000)})(0);
+})();
 </script>
 </body></html>
