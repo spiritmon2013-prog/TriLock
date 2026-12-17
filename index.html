@@ -123,7 +123,7 @@ select{background:var(--bg2);color:var(--tx);border:1px solid var(--line);border
 #v-packs.lock>:not(h1):not(#pklock){display:none}
 #pklock{display:none}#v-packs.lock #pklock{display:block}
 #au img{width:28px;height:28px;border-radius:50%;vertical-align:middle;display:block}
-#au.pic{padding:2px!important;background:var(--bg2);border-color:var(--line)}
+#au.pic{padding:2px!important;background:var(--bg2);border-color:var(--line)}#au.pic{position:relative;padding:0!important;width:54px;height:54px;border-radius:50%;border:3px solid #000!important;background:conic-gradient(#2f7bff,#ff4b3e,#ffd23f,#2f7bff)!important;box-shadow:0 4px 0 #000,0 0 16px rgba(255,210,63,.35);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s,box-shadow .15s}#au.pic:hover,#au.pic:focus-visible{transform:translateY(-3px) scale(1.07);box-shadow:0 6px 0 #000,0 0 22px rgba(255,210,63,.7)}#au.pic.here{box-shadow:0 4px 0 #000,0 0 0 4px var(--yel),0 0 22px rgba(255,210,63,.7)}#au.pic img,#au .pfi{width:44px;height:44px;border-radius:50%;border:2px solid #000;object-fit:cover;display:block}#au .pfi{display:flex;align-items:center;justify-content:center;background:#151a3a;color:#ffd23f;font:900 22px "Arial Black",sans-serif}#au .plv{position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#ffd23f;color:#151a3a;border:2px solid #000;border-radius:10px;font:900 11px/1.2 system-ui,sans-serif;font-style:normal;padding:1px 6px}
 .pf .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #000}
 #v-decks.lock>:not(h1):not(#dklock){display:none}
 #dklock{display:none}#v-decks.lock #dklock{display:block}
@@ -276,7 +276,7 @@ nav a[aria-current=page]{color:var(--yel);background:var(--bg2);box-shadow:inset
 <body>
 <header>
 <div class="brand"><a class="logo" href="#home" aria-label="TriLock TCG home"><b>Tri</b><b>Lock</b> <b>TCG</b></a><div class="hsub"><a href="#missions" class="hb" id="hbm"><span aria-hidden="true">🎯</span> Missions<i id="msb" hidden>0</i></a><a href="#shop" class="hb" id="hbs"><span aria-hidden="true">🛒</span> Shop</a><a href="#ranks" class="hb" id="hbr"><span aria-hidden="true">🏆</span> Ranks</a><span class="coin" id="hcoin" title="Your coins" hidden><span class="cn" aria-hidden="true"></span><b>0</b></span></div></div>
-<nav id="nav"><a href="#play">Play</a><a href="#packs" id="pkic" aria-label="Packs" title="Packs"><svg viewBox="0 0 24 30" width="20" height="25" aria-hidden="true"><path d="M4 3h16l1.5 3-1.5 3v15l1.5 3H2.5L4 24V9L2.5 6z" fill="#3d7bff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 11l1.6 3.4 3.7.4-2.8 2.5.8 3.7-3.3-1.9-3.3 1.9.8-3.7-2.8-2.5 3.7-.4z" fill="#ffd23f" stroke="#000" stroke-width="1" stroke-linejoin="round"/></svg><span id="pkb" hidden>0</span></a><a href="#cards">Collection</a><a href="#decks">Decks</a><a href="#rules">Rules</a><a href="#profile">Profile</a></nav>
+<nav id="nav"><a href="#play">Play</a><a href="#packs" id="pkic" aria-label="Packs" title="Packs"><svg viewBox="0 0 24 30" width="20" height="25" aria-hidden="true"><path d="M4 3h16l1.5 3-1.5 3v15l1.5 3H2.5L4 24V9L2.5 6z" fill="#3d7bff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 11l1.6 3.4 3.7.4-2.8 2.5.8 3.7-3.3-1.9-3.3 1.9.8-3.7-2.8-2.5 3.7-.4z" fill="#ffd23f" stroke="#000" stroke-width="1" stroke-linejoin="round"/></svg><span id="pkb" hidden>0</span></a><a href="#cards">Collection</a><a href="#decks">Decks</a><a href="#rules">Rules</a></nav>
 <button class="btn p" id="au" hidden style="padding:6px 16px;font-size:14px;border-width:2px">Sign in</button>
 </header>
 <main>
@@ -526,7 +526,7 @@ function route(){
   document.querySelectorAll('.hb').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+h)});
   window.scrollTo(0,0);if((h==='missions'||h==='shop')&&window.__ms)window.__ms();if(h==='cards'&&window.__rd)render();if(h==='profile'&&window.__ui)window.__ui();if(h==='decks'&&window.__dk)window.__dk();if(h==='ranks'&&window.__lb)window.__lb();
 }
-window.addEventListener('hashchange',route);route();
+window.addEventListener('hashchange',route);window.addEventListener('hashchange',function(){var a=document.getElementById('au');if(a&&a.classList.contains('pic'))a.classList.toggle('here',location.hash==='#profile')});route();
 
 var info={
   nila:['Nila (blue circle)','beats Ralka and loses to Hema.','a-nila'],
@@ -1065,7 +1065,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-blin
 function ui(){
   var au=$('au');au.hidden=!LIVE;
   if(LIVE){
-    if(USER){au.className='btn pic';au.setAttribute('aria-label','Open your profile');au.innerHTML=pic()?imgTag(pic(),'',1):'Profile';au.onclick=function(){location.hash='#profile'}}
+    if(USER){au.className='btn pic';au.setAttribute('aria-label','Open your profile');var _nm=((PROF&&(PROF.nk||PROF.name))||'?').trim(),_lv=1;try{_lv=myLv()}catch(e){}au.title='Your profile';au.innerHTML=(pic()?imgTag(pic(),'',1):'<span class="pfi">'+esc(_nm.charAt(0).toUpperCase())+'</span>')+'<i class="plv">Lv '+_lv+'</i>';au.classList.toggle('here',location.hash==='#profile');au.onclick=function(){location.hash='#profile'}}
     else{au.className='btn p';au.removeAttribute('aria-label');au.textContent='Sign in';au.onclick=signIn}
   }
   $('v-packs').classList.toggle('lock',LIVE&&!USER);$('v-decks').classList.toggle('lock',LIVE&&!USER);if($('dsl'))$('dsl').textContent=used();
