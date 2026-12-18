@@ -4487,6 +4487,26 @@ var OUT={
  {t:'You did it all!',x:function(){return 'That was the last lesson, '+NM()+'. The Vunamas are your friends now! Build your team and go explore Ropasia!'}}],
 4:[{gr:'Rrrumble!!',t:'Training complete!',x:'Triggers, Conditions, Special Attacks and Special Defenses: you used them all like a real Tamer!'},
  {t:'You\'re ready',x:'You\'re ready, Tamer. Let\'s go find that <b>pack of Vunamas</b> and show them what you\'ve got!'}]};
+/* end-of-tutorial sign-in nudge: guests get asked once; after that the Guide reminds them */
+function SGD(){try{var u=window.firebase&&firebase.auth&&firebase.auth().currentUser;return !!(u&&!u.isAnonymous)}catch(e){return false}}
+var DROP={1:'That Vunama just dropped a <b>pack</b>!',2:'That Vunama just dropped a <b>pack</b>!',3:'The Golem just dropped a <b>pack</b>!',4:'The Golem just dropped a <b>pack</b>!',5:'The Vunamas left a <b>pack</b> behind!',6:'Those are great cards!',7:'Those are great cards!',8:'Those are great cards!'};
+function sgStep(fin){if(SGD())return fin();
+ var asked=false;try{asked=localStorage.getItem('tl_sgask')==='1'}catch(e){}
+ if(asked)return story([{t:'Don\'t lose them!',x:DROP[TUTN]+' Remember to <b>sign in</b> so you can keep your rewards.'}],0,fin);
+ try{localStorage.setItem('tl_sgask','1')}catch(e){}
+ if(fc0)fc0.remove();if(dim){dim.remove();dim=null}
+ dim=document.createElement('div');dim.id='tutDim';document.body.appendChild(dim);
+ var d=document.createElement('div');d.id='tutFC';
+ d.innerHTML=SPK({sp:'The Guide'})+'<h3>Keep your progress?</h3><p>You\'re not signed in. Sign in with <b>Google</b> to keep your progress and your rewards, on any device.</p><p class="sgm" style="display:none;color:#ffb4a8"></p><div class="bt"><button data-tk="g">Sign in with Google</button><button class="q" data-tk="x">Not now</button></div>';
+ document.body.appendChild(d);fc0=d;var busy=0;
+ d.onclick=function(e){var b=e.target.closest('button');if(!b||busy)return;
+  if(b.dataset.tk==='x')return fin();
+  if(b.dataset.tk==='c')return fin();
+  busy=1;b.textContent='Signing in…';
+  try{firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).then(function(){busy=0;fin()},function(er){busy=0;b.textContent='Sign in with Google';
+   if(er&&(er.code==='auth/popup-closed-by-user'||er.code==='auth/cancelled-popup-request'))return;
+   var m=d.querySelector('.sgm');m.style.display='block';m.innerHTML='Couldn\'t open the sign-in window. You can sign in later from the top of the home page.';
+   d.querySelector('.bt').innerHTML='<button data-tk="c">Continue ▸</button>'})}catch(x){busy=0;fin()}}}
 var winShown=0;
 function story(list,k,fin){if(k>=list.length)return fin();var s=list[k];if(fc0)fc0.remove();if(dim){dim.remove();dim=null}
  if(s.gr)growl(s.gr);dim=document.createElement('div');dim.id='tutDim';document.body.appendChild(dim);
@@ -4494,7 +4514,7 @@ function story(list,k,fin){if(k>=list.length)return fin();var s=list[k];if(fc0)f
  document.body.appendChild(d);fc0=d;d.onclick=function(e){if(e.target.closest('button')){if(s.ask){var v=(document.getElementById('tutNm')||{}).value||'';v=v.trim();if(!v){nudge();return}try{localStorage.setItem('tl_name',v)}catch(x){}}story(list,k+1,fin)}}}
 function win(){if(winShown||!G||!G.over)return;winShown=1;hide();q('.tuthl').forEach(function(e){e.classList.remove('tuthl')});
  var ok=G.over.w===0;try{window.__tutWas=localStorage.getItem('tl_tut'+TUTN)==='1';if(ok){localStorage.setItem('tl_tut'+TUTN,'1');var SK={6:'sea',7:'land',8:'sky'}[TUTN];if(SK)localStorage.setItem('tl_tut'+SK,'1')}}catch(e){}
- if(ok&&OUT[TUTN])story(OUT[TUTN],0,vic);else vic();
+ if(ok&&OUT[TUTN])story(OUT[TUTN],0,function(){sgStep(vic)});else if(ok)sgStep(vic);else vic();
  function vic(){if(fc0)fc0.remove();if(dim){dim.remove();dim=null}
  dim=document.createElement('div');dim.id='tutDim';document.body.appendChild(dim);
  var L={1:'<p>You learned how to <b>Set</b>, <b>summon</b>, <b>attack</b>, <b>defend</b>, use <b>ADV</b> and use a <b>Spell</b> from your Mana Zone.</p>',
