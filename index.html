@@ -888,9 +888,9 @@ function frStop(){FS.on.forEach(function(x){try{x[0].off('value',x[1])}catch(e){
 function frListen(path,key){var r=frR().child(path),h=r.on('value',function(sn){FS[key]=sn.val()||{};frRender();try{msAll()}catch(e){}},function(){FRMSG='Friends are not available yet.';frRender()});FS.on.push([r,h])}
 var PRES=null;
 function presOn(uid){if(PRES&&PRES.uid===uid)return;presOff();var db=firebase.database(),T=firebase.database.ServerValue.TIMESTAMP,cr=db.ref('.info/connected'),mine=null;
-  var h=cr.on('value',function(s){if(s.val()!==true)return;mine=db.ref('profiles/'+uid+'/conn').push();PRES.mine=mine;mine.onDisconnect().remove();try{var on=db.ref('rooms/online/peers/'+uid);on.onDisconnect().remove();on.set({ok:1,d:'',h:0})}catch(e){}db.ref('profiles/'+uid+'/seen').onDisconnect().set(T);mine.set(true).catch(function(){})});
+  var h=cr.on('value',function(s){if(s.val()!==true)return;mine=db.ref('profiles/'+uid+'/conn').push();PRES.mine=mine;mine.onDisconnect().remove();try{var on=db.ref('rooms/online/peers/'+uid).push();if(PRES)PRES.on=on;on.onDisconnect().remove();on.set(T)}catch(e){}db.ref('profiles/'+uid+'/seen').onDisconnect().set(T);mine.set(true).catch(function(){})});
   PRES={uid:uid,cr:cr,h:h,mine:null}}
-function presOff(){if(!PRES)return;try{PRES.cr.off('value',PRES.h);if(PRES.mine){PRES.mine.onDisconnect().cancel();PRES.mine.remove()}try{firebase.database().ref('rooms/online/peers/'+PRES.uid).remove()}catch(e){}firebase.database().ref('profiles/'+PRES.uid+'/seen').set(firebase.database.ServerValue.TIMESTAMP)}catch(e){}PRES=null}
+function presOff(){if(!PRES)return;try{PRES.cr.off('value',PRES.h);if(PRES.mine){PRES.mine.onDisconnect().cancel();PRES.mine.remove()}try{if(PRES.on){PRES.on.onDisconnect().cancel();PRES.on.remove()}}catch(e){}firebase.database().ref('profiles/'+PRES.uid+'/seen').set(firebase.database.ServerValue.TIMESTAMP)}catch(e){}PRES=null}
 function frStart(){
   if(!(LIVE&&USER&&PROF&&RDY)){if(FS.uid)frStop();return}
   if(FS.uid===USER.uid)return;frStop();FS.uid=USER.uid;var me=USER.uid,pr=frR().child('profiles/'+me);
@@ -1412,6 +1412,7 @@ window.__coinSfx=function(){try{if(localStorage.getItem('tl_mute')==='1')return}
 </style>
 <script id="packfxjs">
 (function(){
+function HD(id){var P=window.__pk,t=P&&P.TH&&P.TH[id];return t?t.replace(/^th\//,''):''}
 var AC=null;function ac(){try{if(localStorage.getItem('tl_mute')==='1')return null}catch(e){}if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(AC.state==='suspended')AC.resume();return AC}
 function noise(dur,f0,f1,vol,type){var a=ac();if(!a)return;var n=Math.floor(a.sampleRate*dur),b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
  var s=a.createBufferSource();s.buffer=b;var f=a.createBiquadFilter();f.type=type||'bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(f0,a.currentTime);f.frequency.exponentialRampToValueAtTime(f1,a.currentTime+dur);var g=a.createGain();g.gain.value=vol;s.connect(f);f.connect(g);g.connect(a.destination);s.start()}
