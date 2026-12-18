@@ -3322,11 +3322,11 @@ function mk(c){var d=document.createElement('div');d.className='pbg '+c;document
 function fill(d,n,p,emo){var k=n+'|'+(p||'').length+'|'+emo;if(d.dataset.k===k)return;d.dataset.k=k;
   d.innerHTML='<div class="pa"'+(p?' style="background-image:url('+p+')"':'')+'>'+(p?'':(emo||E((String(n).trim().charAt(0)||'?').toUpperCase())))+'</div><b>'+E(n)+'</b>'}
 function placeL(d,z,mat){var r=z.getBoundingClientRect(),m=mat.getBoundingClientRect(),l=m.left+12,w=Math.min(240,r.left-8-l),h=r.height;
-  if(w<40||h<40){d.classList.remove('vis');return}
+  if(w<40||h<26){d.classList.remove('vis');return}
   var tiny=h<84||w<70,s=Math.max(30,Math.min(w-8,tiny?h-6:h-38,140));d.classList.toggle('tiny',tiny);d.style.left=l+'px';d.style.top=r.top+'px';d.style.width=w+'px';d.style.height=h+'px';
   var a=d.querySelector('.pa');a.style.width=a.style.height=s+'px';a.style.fontSize=Math.round(s*.45)+'px';d.classList.add('vis')}
 function place(d,z,mat){var r=z.getBoundingClientRect(),m=mat.getBoundingClientRect(),l=r.right+8,w=Math.min(240,m.right-14-l),h=r.height;
-  if(w<50||h<40){d.classList.remove('vis');return}
+  if(w<50||h<26){d.classList.remove('vis');return}
   var tiny=h<84,s=Math.max(30,Math.min(w-12,tiny?h-6:h-38,140));d.classList.toggle('tiny',tiny);d.style.left=l+'px';d.style.top=r.top+'px';d.style.width=w+'px';d.style.height=h+'px';
   var a=d.querySelector('.pa');a.style.width=a.style.height=s+'px';a.style.fontSize=Math.round(s*.45)+'px';d.classList.add('vis')}
 function tick(){if(!document.body||!document.body.classList.contains('play')){if(A){A.classList.remove('vis');B.classList.remove('vis')}return}
@@ -4752,15 +4752,24 @@ html body #vsBar #mnT svg,html body #mpM>.t svg,#tutMB>.ib svg{flex:none!importa
 @media (max-height:520px){html body #vsBar #mnT,html body #mpM>.t,#tutMB>.ib{width:38px!important;height:38px!important}#tutMB{left:52px}#tutMB .pm{top:44px}#tutMB .pm button{width:190px;font-size:13px;padding:7px 10px}
  html body #vsBar.mnopen{justify-items:stretch}html body #vsBar.mnopen>#mnT{justify-self:start!important}}
 html body #vsBar.mnopen>#mnT{justify-self:start!important}
+html body #vsBar{left:var(--mx,8px)!important;top:var(--my,6px)!important}
+html body #mpM{left:var(--mx,8px)!important;top:var(--my,3px)!important}
+#tutMB{left:calc(var(--mx,8px) + 52px)!important;top:var(--my,6px)!important}
+@media (max-height:520px){html body #vsBar #mnT,html body #mpM>.t,#tutMB>.ib{width:34px!important;height:34px!important;border-radius:10px!important}#tutMB{left:calc(var(--mx,8px) + 40px)!important}#tutMB .pm{top:40px}
+ html body #vsBar #mnT svg,html body #mpM>.t svg,#tutMB>.ib svg{width:19px!important;height:19px!important;min-width:19px!important}}
 /* tutorial box sits under the left buttons */
-html body.tut #tutFC.act{top:60px!important;left:8px!important}
-@media (max-height:520px){html body.tut #tutFC.act{top:50px!important}}
+html body.tut #tutFC.act{top:calc(var(--my,6px) + 54px)!important;left:var(--mx,8px)!important}
+@media (max-height:520px){html body.tut #tutFC.act{top:calc(var(--my,6px) + 42px)!important}}
 html body #vsBar.mnopen>button:not(#mnT){background:#0a1233!important;color:#fff;border:2px solid #2a3a7c!important;border-radius:10px!important;opacity:1}
 html body #vsBar.mnopen>button.tutm{background:#2a2410!important;border-color:#ffd54a!important;color:#ffd54a!important}
 html body #vsBar.mnopen>button:disabled{opacity:.5}
 @media (max-height:520px){html body #vsBar.mnopen{display:grid!important;grid-template-columns:repeat(2,180px);gap:4px 6px;justify-items:stretch;background:rgba(6,10,30,.92);padding:6px;border-radius:14px;border:2px solid #2a3a7c}
  html body #vsBar.mnopen>#mnT{grid-column:1/-1;justify-self:end}
  html body #vsBar.mnopen>button:not(#mnT){width:auto!important;margin:0!important}}
+@media (max-height:520px){html body.site.play .ar.mat{--R:clamp(44px,min(calc((100dvh - 94px)/3.1),calc((100vw - 60px)/7.2)),200px)!important}
+ html body .mat .xm,html body .mat .g-oxl,html body .mat .g-mxl{width:calc(var(--W)*.42)!important}}
+@media (max-height:350px){html body .pbg .pa{width:40px!important;height:40px!important;font-size:18px!important}html body .lpx{font-size:15px}}
+@media (max-height:310px){html body .pbg .pa{width:32px!important;height:32px!important;font-size:15px!important;border-width:2px!important}html body .lpx{font-size:13px;padding:1px 5px}html body .lpx small{font-size:6px}}
 </style>
 <script id="tutmenujs">/* left side: the game Menu and a separate tutorial menu, both as symbol buttons */
 (function(){function q(s){return document.querySelector(s)}
@@ -4779,7 +4788,7 @@ function build(){var w=document.createElement('div');w.id='tutMB';
  document.addEventListener('click',function(e){if(!e.target.closest('#tutMB'))w.classList.remove('open')})}
 function paint(){var t=q('#tmTip'),f=q('#tmFast');if(!t)return;var hid=!!q('#tutRe'),act=q('#tutFC.act');t.textContent=hid?'Show tip':'Hide tip';t.style.display=(hid||act)?'':'none';
  var fb=q('#tutTools [data-t=ff]');if(f)f.textContent='Fast enemy turn: '+(fb&&fb.classList.contains('on')?'ON':'OFF')}
-setInterval(function(){iconize();if(document.body.classList.contains('tut')&&document.body.classList.contains('play')&&!q('#tutMB'))build();var w=q('#tutMB');if(w)w.style.display=document.body.classList.contains('play')?'':'none';paint()},300)})();</script>
+setInterval(function(){iconize();var bd=q('.ar.mat');if(bd&&document.body.classList.contains('play')){var r=bd.getBoundingClientRect(),ds=document.documentElement.style;ds.setProperty('--mx',Math.round(r.left+10)+'px');ds.setProperty('--my',Math.round(r.top+10)+'px')}if(document.body.classList.contains('tut')&&document.body.classList.contains('play')&&!q('#tutMB'))build();var w=q('#tutMB');if(w)w.style.display=document.body.classList.contains('play')?'':'none';paint()},300)})();</script>
 <script id="lpxjs">/* LP next to each profile picture (reads the numbers the game already shows) */
 (function(){var el={},last={};function mk(s){var d=document.createElement('div');d.className='lpx '+s;d.innerHTML=(s==='op'?'<i class="nm"></i>':'')+'<b>0</b><small>LP</small>';document.body.appendChild(d);return d}
 function tick(){var on=document.body.classList.contains('play');var r=document.body.classList.contains('fr')?document.getElementById('fV'):document.getElementById('vs');var v={};
