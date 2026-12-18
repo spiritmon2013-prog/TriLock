@@ -4797,6 +4797,35 @@ function build(){var w=document.createElement('div');w.id='tutMB';
 function paint(){var t=q('#tmTip'),f=q('#tmFast');if(!t)return;var hid=!!q('#tutRe'),act=q('#tutFC.act');t.textContent=hid?'Show tip':'Hide tip';t.style.display=(hid||act)?'':'none';
  var fb=q('#tutTools [data-t=ff]');if(f)f.textContent='Fast enemy turn: '+(fb&&fb.classList.contains('on')?'ON':'OFF')}
 setInterval(function(){iconize();var bd=q('.ar.mat');if(bd&&document.body.classList.contains('play')){var r=bd.getBoundingClientRect(),ds=document.documentElement.style;ds.setProperty('--mx',Math.round(r.left+10)+'px');ds.setProperty('--my',Math.round(r.top+10)+'px')}if(document.body.classList.contains('tut')&&document.body.classList.contains('play')&&!q('#tutMB'))build();var w=q('#tutMB');if(w)w.style.display=document.body.classList.contains('play')?'':'none';paint()},300)})();</script>
+<style id="mzocss">
+#mzB{display:none}
+@media (max-height:520px){
+body.play #mzB{display:flex;position:fixed;z-index:9700;top:var(--my,6px);width:34px;height:34px;box-sizing:border-box;align-items:center;justify-content:center;border-radius:10px;border:2px solid #000;box-shadow:0 3px 0 #000;background:#1aa6d9;color:#fff;cursor:pointer;padding:0}
+#mzB svg{width:19px;height:19px;flex:none}
+#mzB i{position:absolute;right:-8px;top:-7px;font:900 10px/1 system-ui,Arial,sans-serif;font-style:normal;background:#ffd54a;color:#1a1300;border:2px solid #000;border-radius:999px;padding:2px 4px;white-space:nowrap}
+body.mzo #mzB{background:#7fdcff;color:#06223a}
+#mzBg{display:none}
+body.mzo #mzBg{display:block;position:fixed;inset:0;z-index:9500;background:rgba(4,8,24,.88);backdrop-filter:blur(3px)}
+#mzBg h5{position:absolute;left:5vw;margin:0;font:900 13px/1 "Arial Black","Trebuchet MS",sans-serif;letter-spacing:.08em;color:#7fdcff;text-shadow:0 2px 0 #000}
+#mzBg h5.o{top:calc(var(--my,6px) + 11px);left:calc(var(--mx,8px) + 128px);color:#ffb4a8}#mzBg h5.m{top:calc(59vh - 19px)}
+#mzBg button{position:absolute;right:12px;top:calc(var(--my,6px));width:38px;height:38px;border-radius:50%;border:2px solid #000;background:#e63946;color:#fff;font:900 20px/1 system-ui,Arial,sans-serif;box-shadow:0 3px 0 #000;cursor:pointer}
+body.mzo .mat .g-omn .zmn,body.mzo .mat .g-mmn .zmn{position:fixed!important;left:5vw!important;right:5vw!important;width:auto!important;z-index:9550!important;margin:0!important;box-shadow:0 0 0 3px #000,0 10px 30px rgba(0,0,0,.6)}
+body.mzo .mat .g-omn .zmn{top:calc(var(--my,6px) + 44px)!important;--mh:calc(59vh - var(--my,6px) - 76px)!important;height:calc(59vh - var(--my,6px) - 68px)!important}
+body.mzo .mat .g-mmn .zmn{top:59vh!important;--mh:calc(41vh - 18px)!important;height:calc(41vh - 10px)!important}
+body.mzo .hand,body.mzo .g-mhr,body.mzo .zhn{visibility:hidden}
+}
+</style>
+<script id="mzojs">/* phones: the Mana Zones open as a big view from a button */
+(function(){var B,G,IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M12 2 20 9l-8 13L4 9z"/><path d="M4 9h16M12 2v20"/></svg>';
+function ph(){return innerHeight<=520&&document.body.classList.contains('play')}
+function open(o){document.body.classList.toggle('mzo',o)}
+function build(){B=document.createElement('button');B.id='mzB';B.title='Mana Zones';B.setAttribute('aria-label','Mana Zones');B.innerHTML=IC+'<i>0</i>';B.onclick=function(e){e.stopPropagation();open(!document.body.classList.contains('mzo'))};document.body.appendChild(B);
+ G=document.createElement('div');G.id='mzBg';G.innerHTML='<h5 class="o">OPPONENT\u2019S MANA</h5><h5 class="m">YOUR MANA</h5><button aria-label="Close">\u2715</button>';G.onclick=function(){open(false)};document.body.appendChild(G)}
+document.addEventListener('click',function(e){if(!ph()||document.body.classList.contains('mzo'))return;var z=e.target.closest&&e.target.closest('.g-mmn .zmn,.g-omn .zmn');if(z){e.preventDefault();e.stopPropagation();open(true)}},true);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')open(false)});
+setInterval(function(){if(!B)build();if(!ph()){if(document.body.classList.contains('mzo'))open(false);return}
+ var t=!!document.querySelector('#tutMB')&&document.body.classList.contains('tut');var mx=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mx'))||8;B.style.left=(mx+(t?80:40))+'px';
+ var cs=document.querySelectorAll('.g-mmn .zmn .mc'),fr=document.querySelectorAll('.g-mmn .zmn .mc:not(.r)').length,i=B.querySelector('i'),s=fr+'/'+cs.length;if(i.textContent!==s)i.textContent=s;i.style.display=cs.length?'':'none'},300)})();</script>
 <script id="lpxjs">/* LP next to each profile picture (reads the numbers the game already shows) */
 (function(){var el={},last={};function mk(s){var d=document.createElement('div');d.className='lpx '+s;d.innerHTML=(s==='op'?'<i class="nm"></i>':'')+'<b>0</b><small>LP</small>';document.body.appendChild(d);return d}
 function tick(){var on=document.body.classList.contains('play');var r=document.body.classList.contains('fr')?document.getElementById('fV'):document.getElementById('vs');var v={};
