@@ -1360,7 +1360,7 @@ function vsHtml(g,S){
 visor=(q,own)=>{const K=['B','R','Y','W','G'],T={},A={},AR={},AA={};K.forEach(k=>{T[k]=0;A[k]=0});q.mana.forEach(m=>{const vis=own||!m.down,k=m.down?'G':m.c.t;T[k]++;if(!m.rest)A[k]++;if(vis&&!m.down)(m.c.a||[]).forEach(a=>{AR[a]=(AR[a]||0)+1;if(!m.rest)AA[a]=(AA[a]||0)+1})});
    const ex={};q.reserve.forEach(t=>ex[t]=(ex[t]||0)+1);
    return '<div class="vis" title="available / total (spent = total - available)">'+K.filter(k=>T[k]).map(k=>'<span class="vc" style="--tc:'+(TC[k]||'#8b90a0')+'">'+(k=='G'?'\u25bc':(SH[k]||k))+' <b>'+A[k]+'</b>/'+T[k]+(T[k]-A[k]?' <i>-'+(T[k]-A[k])+'</i>':'')+'</span>').join('')+Object.keys(AR).sort().map(a=>'<span class="vc ar">'+AIC(a)+' <b>'+(AA[a]||0)+'</b>/'+AR[a]+'</span>').join('')+(q.reserve.length?'<span class="vc ex">Extra '+Object.keys(ex).map(t=>(ICO[t]?IC(t):esc(t))+'\u00d7'+ex[t]).join(' ')+'</span>':'')+'</div>'},
-bar=(n,l)=>'<span>'+n+' '+l+'</span><span class="lp"><i style="width:'+Math.min(100,l/30)+'%"></i></span>',
+bar=(n,l)=>'<span class="lpn">'+n+' <b>'+l+'</b> LP</span>',
  ZN=(cls,title,hint,body,n)=>'<div class="z '+cls+'"><h4>'+title+(n!==undefined?'<span>'+n+'</span>':'')+'</h4>'+(hint?'<p class="zh">'+hint+'</p>':'')+body+'</div>',
  chip=t=>ICO[t]?'<span class="chip ico">'+IC(t)+'</span>':'<span class="chip" style="--tc:'+(TC[t]||'#8b90a0')+'">\u25c6</span>',
  art=c=>IMG[norm(c.n)]?'<img alt="'+esc(c.n)+'" src="'+IMG[norm(c.n)]+'">':'<div class="noimg"><b>'+(SH[c.t]||'')+' '+esc(c.n)+'</b><br>'+RI(c.r)+', cost '+ci(c.cost||'0')+'<br>'+esc(desc(c))+'</div>',
@@ -1544,7 +1544,7 @@ function vsRender(){const g=G,box=$('vs');if(!g)return;
 visor=(q,own)=>{const K=['B','R','Y','W','G'],T={},A={},AR={},AA={};K.forEach(k=>{T[k]=0;A[k]=0});q.mana.forEach(m=>{const vis=own||!m.down,k=m.down?'G':m.c.t;T[k]++;if(!m.rest)A[k]++;if(vis&&!m.down)(m.c.a||[]).forEach(a=>{AR[a]=(AR[a]||0)+1;if(!m.rest)AA[a]=(AA[a]||0)+1})});
    const ex={};q.reserve.forEach(t=>ex[t]=(ex[t]||0)+1);
    return '<div class="vis" title="available / total (spent = total - available)">'+K.filter(k=>T[k]).map(k=>'<span class="vc" style="--tc:'+(TC[k]||'#8b90a0')+'">'+(k=='G'?'\u25bc':(SH[k]||k))+' <b>'+A[k]+'</b>/'+T[k]+(T[k]-A[k]?' <i>-'+(T[k]-A[k])+'</i>':'')+'</span>').join('')+Object.keys(AR).sort().map(a=>'<span class="vc ar">'+AIC(a)+' <b>'+(AA[a]||0)+'</b>/'+AR[a]+'</span>').join('')+(q.reserve.length?'<span class="vc ex">Extra '+Object.keys(ex).map(t=>(ICO[t]?IC(t):esc(t))+'\u00d7'+ex[t]).join(' ')+'</span>':'')+'</div>'},
-bar=(n,l)=>'<span>'+n+' '+l+'</span><span class="lp"><i style="width:'+Math.min(100,l/30)+'%"></i></span>',
+bar=(n,l)=>'<span class="lpn">'+n+' <b>'+l+'</b> LP</span>',
  ZN=(cls,title,hint,body,n)=>'<div class="z '+cls+'"><h4>'+title+(n!==undefined?'<span>'+n+'</span>':'')+'</h4>'+(hint?'<p class="zh">'+hint+'</p>':'')+body+'</div>',
  chip=t=>ICO[t]?'<span class="chip ico">'+IC(t)+'</span>':'<span class="chip" style="--tc:'+(TC[t]||'#8b90a0')+'">\u25c6</span>',
  art=c=>IMG[norm(c.n)]?'<img alt="'+esc(c.n)+'" src="'+IMG[norm(c.n)]+'">':'<div class="noimg"><b>'+(SH[c.t]||'')+' '+esc(c.n)+'</b><br>'+RI(c.r)+', cost '+ci(c.cost||'0')+'<br>'+esc(desc(c))+'</div>',
@@ -3560,7 +3560,7 @@ function addB(){document.body?document.body.appendChild(btn):setTimeout(addB,200
 var muted=false,last=0,hist=[];
 function badge(side){return document.querySelector('.pbg.'+side+'.vis .pa')}
 setInterval(function(){var on=document.body&&document.body.classList.contains('play')&&!document.getElementById('me')&&!document.getElementById('mi')&&!window.__replaying;btn.classList.toggle('vis',!!on);if(!on){var m=document.getElementById('emm');if(m)m.remove();return}
-  var b=badge('me');if(b){var r=b.getBoundingClientRect();btn.style.left=Math.max(2,r.left-26)+'px';btn.style.top=(r.top-18)+'px'}else{btn.style.left='12px';btn.style.top=(innerHeight-70)+'px'}},300);
+  var b=badge('me');if(b){var r=b.getBoundingClientRect();btn.style.left=r.left+'px';btn.style.top=r.top+'px';btn.style.setProperty('width',r.width+'px','important');btn.style.setProperty('height',r.height+'px','important')}else{btn.style.left='12px';btn.style.top=(innerHeight-70)+'px'}},300);
 window.__bubble=function(s,t){bubble(s,t)};function bubble(side,text){var b=badge(side),d=document.createElement('div');d.className='ebl '+side;d.textContent=text;document.body.appendChild(d);
   var r=b?b.getBoundingClientRect():{left:side==='me'?14:innerWidth-80,right:side==='me'?80:innerWidth-14,top:side==='me'?innerHeight-90:14,bottom:side==='me'?innerHeight-24:80},w=d.offsetWidth,h=d.offsetHeight,x,y;
   if(side==='me'){x=r.left;y=r.top-h-16}else{x=r.right-w;y=r.bottom+16}
@@ -4675,7 +4675,8 @@ window.addEventListener('hashchange',function(){setTimeout(function(){put(false)
 })();
 </script>
 <style id="tutphcss">
-#tutFC .tn .tt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tutFC .tn .tt{flex:1;min-width:0}
+@media (max-height:520px){#tutFC .tn .tt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 #tutFC .tn i{white-space:nowrap}
 @media (max-height:520px){
 #tutTools{left:auto;right:150px;transform:none;top:8px}
@@ -4687,5 +4688,10 @@ window.addEventListener('hashchange',function(){setTimeout(function(){put(false)
 #tutFC.act{cursor:pointer}
 #tutRe{position:fixed;z-index:9600;top:10px;left:10px;font:900 14px system-ui,Arial,sans-serif;padding:8px 14px;border-radius:999px;border:3px solid #000;background:#ffd54a;color:#1a1300;box-shadow:0 3px 0 #000;cursor:pointer;animation:tutSl .3s ease-out}
 @media (max-height:520px){#tutRe{top:8px;left:8px;font-size:12px;padding:6px 11px}}
+#emb{opacity:0!important;border-radius:50%!important;padding:0!important;min-width:0!important;box-shadow:none!important;cursor:pointer}
+.mid .lpn{font:900 16px/1 "Arial Black","Trebuchet MS",sans-serif;color:#fff;padding:5px 12px;border-radius:999px;border:2px solid #000;background:#20306e;box-shadow:0 2px 0 #000;white-space:nowrap}
+.mid .lpn b{color:#ffd54a;font-size:1.15em}
+.mid .lpn+.lpn{margin-left:10px}
+@media (max-height:520px){#tutSk{top:8px!important;bottom:auto!important;left:8px!important}#tutFC.act{top:42px}#tutRe{top:42px}.mid .lpn{font-size:13px;padding:4px 10px}}
 </style>
 </body></html>
