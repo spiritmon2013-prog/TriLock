@@ -30,13 +30,26 @@ tr:last-child td{border-bottom:0}
 .on{color:var(--g);font-weight:700}.mut{color:var(--mut)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
 input[type=search]{background:#0d1a40;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 12px;font-size:14px;min-width:240px}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px}.cols.c4{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
 .card{padding:12px 14px;border-bottom:1px solid var(--line)}.card:last-child{border-bottom:0}
 .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#1d2f63;color:var(--y);margin-right:6px}
 .msg{padding:40px 20px;text-align:center;color:var(--mut)}
 .err{background:#3a1420;border:1px solid var(--r);color:#ffd5d0;border-radius:12px;padding:12px 16px;margin:12px 0}
 details summary{cursor:pointer;color:var(--mut);font-size:13px}
 pre{white-space:pre-wrap;word-break:break-word;font-size:12px;color:var(--mut);margin:6px 0 0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.seg button{background:transparent;color:var(--mut);border:0;padding:8px 14px;font-weight:700;cursor:pointer;font-size:13px}.seg button.on{background:var(--y);color:#0a1533}
+.bars{padding:12px 16px}.bar{display:grid;grid-template-columns:minmax(90px,1.3fr) 1fr 62px;gap:10px;align-items:center;margin:7px 0;font-size:14px}.bar .tr{background:#0d1a40;border-radius:6px;height:16px;overflow:hidden}.bar .fi{height:100%;border-radius:6px;background:var(--b)}.bar .n{text-align:right;color:var(--mut)}.bar .n b{color:var(--txt)}
+.bh{padding:12px 16px 0;font-weight:800;font-size:14px;color:var(--y)}
+.src{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:#1d2f63;color:#cfe0ff}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--mut)}.dot.s{background:var(--g)}
+tr.ck{cursor:pointer}tr.ck:hover td{background:#17295a}
+.ev{display:grid;grid-template-columns:110px 190px 1fr;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line);font-size:14px;align-items:center}.ev:last-child{border-bottom:0}.ev .t{color:var(--mut);font-size:13px}.ev a{color:var(--txt);cursor:pointer;text-decoration:underline dotted}
+#dlg{position:fixed;inset:0;background:rgba(4,10,28,.75);display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;z-index:20;overflow:auto}#dlg[hidden]{display:none}
+#dlg .in{background:var(--panel);border:1px solid var(--line);border-radius:16px;max-width:860px;width:100%;padding:20px 22px}
+#dlg .hd{display:flex;gap:14px;align-items:center}#dlg .hd img,#dlg .hd .pic{width:56px;height:56px}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:14px 0}.kv div{background:#0d1a40;border-radius:10px;padding:8px 12px}.kv span{display:block;color:var(--mut);font-size:12px}.kv b{font-size:15px;word-break:break-word}
+.lk{display:grid;grid-template-columns:120px 1fr auto;gap:10px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line);font-size:14px}.lk:last-child{border-bottom:0}.lk code{color:#cfe0ff;word-break:break-all}
+.help{color:var(--mut);font-size:13px;margin:-4px 0 10px}
 </style>
 </head>
 <body>
@@ -62,20 +75,39 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:12px;color:var(--mut);m
       <div class="st"><b id="sNew">–</b><span>Active in last 24 h</span></div>
       <div class="st"><b id="sGames">–</b><span>Games played (all)</span></div>
       <div class="st"><b id="sPacks">–</b><span>Packs opened (all)</span></div>
+      <div class="st"><b id="sVis">–</b><span>Visitors today</span></div>
+      <div class="st"><b id="sNewV">–</b><span>New visitors, 7 days</span></div>
+      <div class="st"><b id="sConv">–</b><span>Guests who made an account</span></div>
       <div class="st"><b id="sRep">–</b><span>Player reports</span></div>
       <div class="st"><b id="sBug">–</b><span>Bug reports</span></div>
     </div>
 
     <h2><span class="live"></span>Live now <span class="mut" id="liveT" style="font-size:13px;font-weight:400"></span></h2>
-    <div class="cols">
-      <div class="box"><table><thead><tr><th>Online player</th><th>Level</th><th>Doing</th></tr></thead><tbody id="tOn"></tbody></table></div>
-      <div class="box"><table><thead><tr><th>Match room</th><th>Players</th><th>Status</th></tr></thead><tbody id="tRooms"></tbody></table></div>
+    <p class="help">Everyone with the site open right now, signed in or not, and what they are doing. Click a name for the full history.</p>
+    <div class="box" style="max-height:520px"><table><thead><tr><th>Who</th><th>Doing now</th><th>Device</th><th>Came from</th><th>On the site for</th></tr></thead><tbody id="tLive"></tbody></table></div>
+    <div class="box" style="margin-top:16px"><table><thead><tr><th>Match room</th><th>Players</th><th>Status</th></tr></thead><tbody id="tRooms"></tbody></table></div>
+
+    <h2>Where visitors come from</h2>
+    <div class="row"><div class="seg" id="per"><button data-d="1">Today</button><button data-d="7" class="on">7 days</button><button data-d="30">30 days</button><button data-d="0">All time</button></div><span class="mut" id="perN"></span></div>
+    <p class="help">"Direct / unknown" means no website told us where they came from. Phone apps like TikTok and Discord often hide it, so use the tagged links further down in your bios and posts.</p>
+    <div class="cols c4">
+      <div class="box"><div class="bh">Source (first visit)</div><div class="bars" id="bSrc"></div></div>
+      <div class="box"><div class="bh">Device</div><div class="bars" id="bDev"></div><div class="bh">Phone or computer system</div><div class="bars" id="bOs"></div></div>
+      <div class="box"><div class="bh">Time zone (rough location)</div><div class="bars" id="bTz"></div></div>
+      <div class="box"><div class="bh">Language</div><div class="bars" id="bLang"></div><div class="bh">First page they saw</div><div class="bars" id="bLand"></div></div>
     </div>
-    <div class="box" style="margin-top:16px"><table><thead><tr><th>Guests online, by page</th><th>Count</th></tr></thead><tbody id="tGu"></tbody></table></div>
+
+    <h2>Activity</h2>
+    <div class="row"><div class="seg" id="evF"><button data-f="all" class="on">Everyone</button><button data-f="acc">Signed-in only</button><button data-f="gu">Guests only</button></div><input type="search" id="evQ" placeholder="Filter by player or action" aria-label="Filter activity"><span class="mut" id="evN"></span></div>
+    <div class="box" id="lEv" style="max-height:560px"></div>
 
     <h2>All accounts</h2>
     <div class="row"><input type="search" id="q" placeholder="Search nickname or ID" aria-label="Search accounts"><span class="mut" id="accN"></span></div>
     <div class="box" style="max-height:620px"><table><thead><tr id="accH"></tr></thead><tbody id="tAcc"></tbody></table></div>
+
+    <h2>Tagged links for your bios and posts</h2>
+    <p class="help">Put these in your TikTok, YouTube, Reddit, X and Discord bios. Anyone who opens the site through them is counted under that name above, even when the app hides where they came from.</p>
+    <div class="box" id="lLinks"></div>
 
     <div class="cols" style="margin-top:8px">
       <div><h2>Player reports</h2><div class="box" id="lRep" style="max-height:520px"></div></div>
@@ -83,42 +115,65 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:12px;color:var(--mut);m
     </div>
   </div>
 </main>
+<div id="dlg" hidden><div class="in" id="dlgIn"></div></div>
 <script>
 (function(){
 var ADMIN='trilocktcg@gmail.com';
+var SITE='https://spiritmon2013-prog.github.io/TriLock/';
 var SET1=295; /* number of different cards in Set 1, for the % column */
+var KEEP=30*864e5; /* activity log is kept 30 days (as the privacy page says) */
 var FBC={apiKey:"AIzaSyD5qiai8zwH6MUb4ySmiOswSQHj5vGiZQE",authDomain:"trilocktcg-d5a4a.firebaseapp.com",databaseURL:"https://trilocktcg-d5a4a-default-rtdb.europe-west1.firebasedatabase.app",projectId:"trilocktcg-d5a4a",storageBucket:"trilocktcg-d5a4a.firebasestorage.app",messagingSenderId:"213344653425",appId:"1:213344653425:web:fdc3492eda88c718f1cbd0"};
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function ago(t){if(!t)return '–';var m=Math.round((Date.now()-t)/60000);if(m<1)return 'just now';if(m<60)return m+' min ago';var h=Math.round(m/60);if(h<48)return h+' h ago';return Math.round(h/24)+' days ago'}
+function dur(t){if(!t)return '–';var m=Math.max(0,Math.round((Date.now()-t)/60000));if(m<1)return 'under 1 min';if(m<60)return m+' min';return Math.floor(m/60)+' h '+(m%60)+' min'}
 function when(t){if(!t)return '–';var d=new Date(t);return d.toLocaleDateString()+' '+d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}
-var PL={},PR={},ONL={},GU={},QU={},ROOMS={},LIS=[],timer=null,sortK='seen',sortD=-1;
-function name(u){var p=PL[u]||{},r=PR[u]||{};return p.nk||r.name||p.name||(u?u.slice(0,8):'?')}
+function hm(t){if(!t)return '';var d=new Date(t),td=new Date();var s=d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});return d.toDateString()===td.toDateString()?s:d.toLocaleDateString([], {day:'numeric',month:'short'})+' '+s}
+var PL={},PR={},ONL={},GU={},QU={},ROOMS={},ACT={},SRC={},EV={},LIS=[],timer=null,sortK='seen',sortD=-1,PER=7,EVF='all';
+/* --- names --- */
+function guestOf(acc){var s=SRC[acc];return s&&s.guest||''}
+function accOfGuest(g){for(var u in SRC)if(SRC[u]&&SRC[u].guest===g)return u;return ''}
+function isAcc(u){return !!(PL[u]||PR[u]||(SRC[u]&&SRC[u].acc)||(ACT[u]&&ACT[u].s))}
+function name(u){var p=PL[u]||{},r=PR[u]||{};if(p.nk||r.name||p.name)return p.nk||r.name||p.name;if(!u)return '?';var a=accOfGuest(u);if(a)return name(a)+' (as guest)';return isAcc(u)?u.slice(0,8):'Guest '+u.slice(-4).toUpperCase()}
 function pic(u){var p=PL[u]||{},r=PR[u]||{},s=r.pic||p.pic||'';return /^data:image\//.test(s)||/^https:\/\//.test(s)?s:''}
 function avatar(u){var s=pic(u);return s?'<img class="pic" alt="" src="'+esc(s)+'">':'<span class="pic" style="display:inline-block"></span>'}
+function who(u){return '<a data-u="'+esc(u)+'" style="color:inherit;cursor:pointer">'+avatar(u)+esc(name(u))+'</a>'+(isAcc(u)?'':' <span class="mut" style="font-size:12px">not signed in</span>')}
+/* --- sources --- */
+var NICE={tiktok:'TikTok',youtube:'YouTube',reddit:'Reddit',x:'X / Twitter',discord:'Discord',instagram:'Instagram',facebook:'Facebook',google:'Google search',bing:'Bing',duckduckgo:'DuckDuckGo',whatsapp:'WhatsApp',telegram:'Telegram',snapchat:'Snapchat',github:'GitHub',direct:'Direct / unknown'};
+function norm(h){h=String(h||'').toLowerCase();if(!h)return '';
+  if(/(^|\.)youtube\.com$|youtu\.be$/.test(h))return 'youtube';if(/(^|\.)tiktok\.com$/.test(h))return 'tiktok';if(/(^|\.)reddit\.com$|redd\.it$/.test(h))return 'reddit';
+  if(/^t\.co$|(^|\.)twitter\.com$|(^|\.)x\.com$/.test(h))return 'x';if(/discord(app)?\.(com|gg)$/.test(h))return 'discord';if(/instagram\.com$/.test(h))return 'instagram';
+  if(/facebook\.com$|fb\.com$/.test(h))return 'facebook';if(/(^|\.)google\./.test(h))return 'google';if(/bing\.com$/.test(h))return 'bing';if(/duckduckgo/.test(h))return 'duckduckgo';if(/github\.com$/.test(h))return 'github';return h}
+function srcKey(s){if(!s)return 'direct';return norm(s.tag)||s.app||norm(s.ref)||'direct'}
+function srcName(k){return NICE[k]||k}
+function srcOf(u){var s=SRC[u];if(!s)return '';var k=srcKey(s);if(k==='direct'&&s.guest&&SRC[s.guest])k=srcKey(SRC[s.guest]);return k}
+function firstTs(u){var s=SRC[u];if(!s)return 0;var g=s.guest&&SRC[s.guest];return Math.min(s.ts||Infinity,g&&g.ts||Infinity)||0}
+var SECN={home:'Home',play:'Play menu',cards:'Collection',decks:'Decks',missions:'Missions',shop:'Shop',ranks:'Ranks',rules:'Rules and tutorials',tutz:'Rules and tutorials',news:'News',packs:'Packs',profile:'Profile',privacy:'Privacy page',terms:'Terms page'};
+function landName(l){l=String(l||'');if(/^play\.html/.test(l))return 'Game screen';var h=(l.split('#')[1]||'home');return SECN[h]||'Home'}
+var LANGN={en:'English',es:'Spanish',pt:'Portuguese',fr:'French',de:'German',it:'Italian',nl:'Dutch',ca:'Catalan',ja:'Japanese',ko:'Korean',zh:'Chinese',ru:'Russian',pl:'Polish',tr:'Turkish',ar:'Arabic',hi:'Hindi',id:'Indonesian',fil:'Filipino',tl:'Filipino',vi:'Vietnamese',th:'Thai',sv:'Swedish',uk:'Ukrainian',ro:'Romanian'};
+function tzNice(z){if(!z)return 'Unknown';var p=z.split('/');return (p[p.length-1]||z).replace(/_/g,' ')}
 function err(t){$('errs').insertAdjacentHTML('beforeend','<div class="err">'+esc(t)+'</div>')}
-function denied(where){err('Could not read "'+where+'". The Firebase rules have not given the admin account access yet. Add the admin rule in the Firebase console (Realtime Database → Rules), then reload.')}
+var warned={};function denied(where){if(warned[where])return;warned[where]=1;err('Could not read "'+where+'". The Firebase rules do not let the admin account read it yet. Add the new rules (see the instructions), then reload this page.')}
+function listen(path,cb,q){var r=q||firebase.database().ref(path);var f=function(s){cb(s.val()||{})};r.on('value',f,function(){denied(path)});LIS.push(function(){r.off('value',f)})}
 
-function listen(path,cb){var r=firebase.database().ref(path);var f=function(s){cb(s.val()||{})};r.on('value',f,function(){denied(path)});LIS.push(function(){r.off('value',f)})}
-
+/* --- live --- */
 function paintLive(){
-  var cut=Date.now()-180000,on=Object.keys(ONL),q=Object.keys(QU);
-  var gu=Object.keys(GU).filter(function(u){return GU[u]&&GU[u].ts>cut});
+  var cut=Date.now()-180000,on=Object.keys(ONL),q=Object.keys(QU),gu=Object.keys(GU).filter(function(u){return GU[u]&&GU[u].ts>cut});
   var inRoom={},playing=0,rows=[];
-  Object.keys(ROOMS).forEach(function(code){var ps=ROOMS[code]||{},ks=Object.keys(ps);if(!ks.length)return;playing+=ks.length;
-    ks.forEach(function(u){inRoom[u]=code});
+  Object.keys(ROOMS).forEach(function(code){var ps=ROOMS[code]||{},ks=Object.keys(ps);if(!ks.length)return;playing+=ks.length;ks.forEach(function(u){inRoom[u]=code});
     var st=ks.length>=2?'<span class="on">Playing / ready</span>':'<span class="mut">Waiting for opponent</span>';
     rows.push('<tr><td>'+esc(code)+'</td><td>'+ks.map(function(u){return esc(name(u))}).join(' vs ')+'</td><td>'+st+'</td></tr>')});
   $('sOn').textContent=on.length;$('sGu').textContent=gu.length;$('sPl').textContent=playing;$('sQ').textContent=q.length;
-  $('tOn').innerHTML=on.length?on.map(function(u){var p=PL[u]||{};var doing=inRoom[u]?'In room '+esc(inRoom[u]):QU[u]?'In casual queue':'Browsing';
-    return '<tr><td>'+avatar(u)+esc(name(u))+'</td><td>'+(p.level||Math.floor((p.xp||0)/100)+1)+'</td><td>'+doing+'</td></tr>'}).join(''):'<tr><td colspan="3" class="mut">Nobody signed in right now.</td></tr>';
+  var all={};on.forEach(function(u){all[u]=1});gu.forEach(function(u){all[u]=1});Object.keys(ACT).forEach(function(u){if(ACT[u]&&ACT[u].ts>Date.now()-150000)all[u]=1});
+  var list=Object.keys(all).map(function(u){var a=ACT[u]||{},g=GU[u];var d=a.a||(inRoom[u]?'In room '+inRoom[u]:QU[u]?'In casual queue':g?(g.pg==='play.html'?'Game screen':'Browsing the site'):'Browsing the site');
+    if(QU[u]&&!/match|Tutorial|CPU/.test(d))d='Looking for a casual match';
+    return {u:u,d:d,acc:isAcc(u),dev:a.d||(SRC[u]?(SRC[u].dt+' '+SRC[u].os):''),src:a.src?srcName(norm(a.src)||a.src):(srcOf(u)?srcName(srcOf(u)):''),st:a.st||0}})
+   .sort(function(x,y){return (y.acc-x.acc)||(x.st-y.st)});
+  $('tLive').innerHTML=list.length?list.map(function(r){var game=/Tutorial|CPU|match/.test(r.d);
+    return '<tr class="ck" data-u="'+esc(r.u)+'"><td><span class="dot'+(r.acc?' s':'')+'"></span>'+avatar(r.u)+esc(name(r.u))+'</td><td>'+(game?'<b>'+esc(r.d)+'</b>':esc(r.d))+'</td><td>'+esc(r.dev||'–')+'</td><td>'+(r.src?'<span class="src">'+esc(r.src)+'</span>':'<span class="mut">–</span>')+'</td><td>'+(r.st?esc(dur(r.st)):'<span class="mut">–</span>')+'</td></tr>'}).join(''):'<tr><td colspan="5" class="mut">Nobody on the site right now.</td></tr>';
   $('tRooms').innerHTML=rows.length?rows.join(''):'<tr><td colspan="3" class="mut">No match rooms open.</td></tr>';
-  var by={};gu.forEach(function(u){var pg=(GU[u]&&GU[u].pg)||'home';by[pg]=(by[pg]||0)+1});
-  var ks=Object.keys(by).sort(function(a,b){return by[b]-by[a]});
-  $('tGu').innerHTML=ks.length?ks.map(function(k){return '<tr><td>'+esc(k==='index.html'?'Home':k==='play.html'?'Game screen':k)+'</td><td>'+by[k]+'</td></tr>'}).join(''):'<tr><td colspan="2" class="mut">No guests right now.</td></tr>';
   $('liveT').textContent='updated '+new Date().toLocaleTimeString();
 }
-
 function pollRooms(){
   var u=firebase.auth().currentUser;if(!u)return;
   u.getIdToken().then(function(tok){var base=FBC.databaseURL+'/rooms';
@@ -126,30 +181,82 @@ function pollRooms(){
       keys=Object.keys(keys||{}).filter(function(k){return k!=='online'&&k!=='casualq'});
       return Promise.all(keys.slice(0,200).map(function(k){return fetch(base+'/'+encodeURIComponent(k)+'/peers.json?auth='+tok).then(function(r){return r.json()}).then(function(v){return[k,v||{}]}).catch(function(){return[k,{}]})}))
     }).then(function(arr){ROOMS={};arr.forEach(function(a){if(Object.keys(a[1]).length)ROOMS[a[0]]=a[1]});paintLive()});
-  }).catch(function(e){if(e==='deny'&&!pollRooms.warned){pollRooms.warned=1;denied('rooms')}});
+  }).catch(function(e){if(e==='deny')denied('rooms')});
 }
 
-var COLS=[['nick','Player'],['level','Lvl'],['xp','XP'],['games','Games'],['wins','Wins'],['coins','Coins'],['packs','Packs left'],['opened','Packs opened'],['uniq','Unique cards'],['cards','Total cards'],['decks','Decks'],['seen','Last seen'],['uid','ID']];
-function accRows(){var out=[];Object.keys(PL).forEach(function(u){var p=PL[u]||{},r=PR[u]||{};var cards=0,uniq=0;for(var k in (p.owned||{})){var c=+p.owned[k]||0;cards+=c;if(c>0)uniq++}
-  out.push({uid:u,nick:name(u),level:p.level||Math.floor((p.xp||0)/100)+1,xp:p.xp||0,games:p.games||0,wins:p.wins||0,coins:p.coins||0,packs:p.packs||0,opened:p.opened||0,cards:cards,uniq:uniq,decks:Object.keys(p.decks||{}).length,seen:ONL[u]?Date.now()+1:(r.seen||0)})});return out}
+/* --- sources --- */
+function bars(el,map,total){var ks=Object.keys(map).sort(function(a,b){return map[b]-map[a]});var mx=ks.length?map[ks[0]]:1;
+  $(el).innerHTML=ks.length?ks.slice(0,12).map(function(k,i){var pct=total?Math.round(map[k]/total*100):0;var col=['var(--b)','var(--r)','var(--y)','var(--g)'][i%4];
+    return '<div class="bar"><span title="'+esc(k)+'" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(k)+'</span><div class="tr"><div class="fi" style="width:'+Math.max(3,map[k]/mx*100)+'%;background:'+col+'"></div></div><span class="n"><b>'+map[k]+'</b> '+pct+'%</span></div>'}).join(''):'<div class="mut" style="padding:6px 0">No visits in this period yet.</div>'}
+function paintSrc(){
+  var cut=PER?Date.now()-PER*864e5:0,S={},Dv={},Os={},Tz={},Lg={},Ld={},n=0,acc=0;
+  Object.keys(SRC).forEach(function(u){var s=SRC[u];if(!s)return;
+    if(s.acc&&s.guest&&SRC[s.guest])return; /* already counted as that guest */
+    if((s.ts||0)<cut)return;n++;var k=srcName(srcKey(s));S[k]=(S[k]||0)+1;
+    var d=s.dt||'?';Dv[d]=(Dv[d]||0)+1;var o=(s.os||'?')+(s.br&&/app$/.test(s.br)?' ('+s.br+')':'');Os[o]=(Os[o]||0)+1;
+    var z=tzNice(s.tz);Tz[z]=(Tz[z]||0)+1;var l=(s.lang||'?').split('-')[0];l=LANGN[l]||l;Lg[l]=(Lg[l]||0)+1;var ld=landName(s.land);Ld[ld]=(Ld[ld]||0)+1});
+  $('perN').textContent=n+' visitor'+(n===1?'':'s');
+  bars('bSrc',S,n);bars('bDev',Dv,n);bars('bOs',Os,n);bars('bTz',Tz,n);bars('bLang',Lg,n);bars('bLand',Ld,n);
+  var day=new Date();day.setHours(0,0,0,0);var vis={};Object.keys(EV).forEach(function(k){var e=EV[k];if(e&&e.t>=day.getTime())vis[accOfGuest(e.u)||e.u]=1});Object.keys(ACT).forEach(function(u){vis[accOfGuest(u)||u]=1});
+  $('sVis').textContent=Object.keys(vis).length;
+  var nw=0,cv=0;Object.keys(SRC).forEach(function(u){var s=SRC[u];if(!s)return;if(s.guest)cv++;if(!(s.acc&&s.guest)&&(s.ts||0)>Date.now()-7*864e5)nw++});
+  $('sNewV').textContent=nw;$('sConv').textContent=cv;
+}
+$('per').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;PER=+b.dataset.d;[].forEach.call($('per').children,function(x){x.classList.toggle('on',x===b)});paintSrc()});
+
+/* --- activity --- */
+function evList(){return Object.keys(EV).map(function(k){var e=EV[k]||{};e.k=k;return e}).filter(function(e){return e.t}).sort(function(a,b){return b.t-a.t})}
+function evRow(e,noName){var u=accOfGuest(e.u)||e.u;
+  return '<div class="ev"><span class="t">'+esc(hm(e.t))+'</span>'+(noName?'':'<span><span class="dot'+(isAcc(u)?' s':'')+'"></span><a data-u="'+esc(u)+'">'+esc(name(e.u))+'</a></span>')+'<span>'+esc(e.e)+'</span></div>'}
+function paintEv(){var q=$('evQ').value.trim().toLowerCase(),L=evList();
+  if(EVF!=='all')L=L.filter(function(e){var a=isAcc(accOfGuest(e.u)||e.u);return EVF==='acc'?a:!a});
+  if(q)L=L.filter(function(e){return (name(e.u)+' '+e.e).toLowerCase().indexOf(q)>=0});
+  $('evN').textContent=L.length+' in the last 30 days';
+  $('lEv').innerHTML=L.length?L.slice(0,400).map(function(e){return evRow(e)}).join(''):'<div class="msg">No activity yet. It appears here once the new site update is live.</div>'}
+$('evF').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;EVF=b.dataset.f;[].forEach.call($('evF').children,function(x){x.classList.toggle('on',x===b)});paintEv()});
+$('evQ').addEventListener('input',paintEv);
+function prune(){var db=firebase.database();db.ref('ev').orderByChild('t').endAt(Date.now()-KEEP).limitToFirst(500).once('value').then(function(s){var up={};s.forEach(function(c){up[c.key]=null});if(Object.keys(up).length)return db.ref('ev').update(up)}).catch(function(){})}
+
+/* --- accounts --- */
+var COLS=[['nick','Player'],['src','Came from'],['dev','Device'],['first','First visit'],['level','Lvl'],['games','Games'],['wins','Wins'],['coins','Coins'],['packs','Packs left'],['opened','Packs opened'],['uniq','Unique cards'],['cards','Total cards'],['decks','Decks'],['seen','Last seen']];
+function accRows(){var out=[];Object.keys(PL).forEach(function(u){var p=PL[u]||{},r=PR[u]||{},s=SRC[u]||{};var cards=0,uniq=0;for(var k in (p.owned||{})){var c=+p.owned[k]||0;cards+=c;if(c>0)uniq++}
+  out.push({uid:u,nick:name(u),src:srcOf(u)?srcName(srcOf(u)):'',dev:s.dt?s.dt+' '+s.os:'',first:firstTs(u),level:p.level||Math.floor((p.xp||0)/100)+1,xp:p.xp||0,games:p.games||0,wins:p.wins||0,coins:p.coins||0,packs:p.packs||0,opened:p.opened||0,cards:cards,uniq:uniq,decks:Object.keys(p.decks||{}).length,seen:ONL[u]?Date.now()+1:(r.seen||0)})});return out}
 function paintAcc(){
   var rows=accRows(),q=$('q').value.trim().toLowerCase();
   var games=0,packs=0,day=0;rows.forEach(function(r){games+=r.games;packs+=r.opened;if(r.seen>Date.now()-864e5)day++});
   $('sAcc').textContent=rows.length;$('sGames').textContent=games;$('sPacks').textContent=packs;$('sNew').textContent=day;
   if(q)rows=rows.filter(function(r){return r.nick.toLowerCase().indexOf(q)>=0||r.uid.toLowerCase().indexOf(q)>=0});
   rows.sort(function(a,b){var x=a[sortK],y=b[sortK];return (typeof x==='string'?x.localeCompare(y):x-y)*sortD});
-  $('accN').textContent=rows.length+' shown';
+  $('accN').textContent=rows.length+' shown. Click a player for details.';
   $('accH').innerHTML=COLS.map(function(c){return '<th data-k="'+c[0]+'">'+c[1]+(sortK===c[0]?(sortD<0?' ▼':' ▲'):'')+'</th>'}).join('');
-  $('tAcc').innerHTML=rows.length?rows.map(function(r){return '<tr><td>'+avatar(r.uid)+esc(r.nick)+'</td><td>'+r.level+'</td><td>'+r.xp+'</td><td>'+r.games+'</td><td>'+r.wins+'</td><td>'+r.coins+'</td><td>'+r.packs+'</td><td>'+r.opened+'</td><td>'+r.uniq+' <span class="mut">('+Math.round(r.uniq/SET1*100)+'%)</span></td><td>'+r.cards+'</td><td>'+r.decks+'</td><td>'+(ONL[r.uid]?'<span class="on">Online now</span>':esc(ago(r.seen)))+'</td><td class="mut">'+esc(r.uid)+'</td></tr>'}).join(''):'<tr><td colspan="13" class="mut">No accounts yet.</td></tr>';
+  $('tAcc').innerHTML=rows.length?rows.map(function(r){return '<tr class="ck" data-u="'+esc(r.uid)+'"><td>'+avatar(r.uid)+esc(r.nick)+'</td><td>'+(r.src?'<span class="src">'+esc(r.src)+'</span>':'<span class="mut">–</span>')+'</td><td>'+esc(r.dev||'–')+'</td><td>'+esc(r.first?when(r.first):'–')+'</td><td>'+r.level+'</td><td>'+r.games+'</td><td>'+r.wins+'</td><td>'+r.coins+'</td><td>'+r.packs+'</td><td>'+r.opened+'</td><td>'+r.uniq+' <span class="mut">('+Math.round(r.uniq/SET1*100)+'%)</span></td><td>'+r.cards+'</td><td>'+r.decks+'</td><td>'+(ONL[r.uid]?'<span class="on">Online now</span>':esc(ago(r.seen)))+'</td></tr>'}).join(''):'<tr><td colspan="14" class="mut">No accounts yet.</td></tr>';
 }
-$('accH').addEventListener('click',function(e){var th=e.target.closest('th');if(!th)return;var k=th.dataset.k;if(sortK===k)sortD=-sortD;else{sortK=k;sortD=k==='nick'||k==='uid'?1:-1}paintAcc()});
+$('accH').addEventListener('click',function(e){var th=e.target.closest('th');if(!th)return;var k=th.dataset.k;if(sortK===k)sortD=-sortD;else{sortK=k;sortD=k==='nick'||k==='src'||k==='dev'?1:-1}paintAcc()});
 $('q').addEventListener('input',paintAcc);
 
-function loadAcc(){
-  var db=firebase.database();
-  return Promise.all([db.ref('players').once('value'),db.ref('profiles').once('value')]).then(function(a){PL=a[0].val()||{};PR=a[1].val()||{};paintAcc();paintLive();paintRep()},function(){denied('players / profiles')});
-}
+/* --- player details --- */
+function openP(u){var p=PL[u]||{},r=PR[u]||{},s=SRC[u]||{},g=s.guest||'',gs=g?SRC[g]||{}:{},a=ACT[u],f=s.ts&&gs.ts?(gs.ts<s.ts?gs:s):s.ts?s:gs;
+  var ids=[u];if(g)ids.push(g);var L=evList().filter(function(e){return ids.indexOf(e.u)>=0});
+  var kv=function(k,v){return '<div><span>'+esc(k)+'</span><b>'+(v==null||v===''?'–':esc(v))+'</b></div>'};
+  var cards=0,uniq=0;for(var k in (p.owned||{})){var c=+p.owned[k]||0;cards+=c;if(c>0)uniq++}
+  var src=srcOf(u)||srcKey(f);
+  $('dlgIn').innerHTML='<div class="hd">'+avatar(u)+'<div style="flex:1"><div style="font-size:22px;font-weight:900">'+esc(name(u))+'</div><div class="mut" style="font-size:13px">'+(isAcc(u)?'Account':'Guest (not signed in)')+' · ID '+esc(u)+(g?' · was guest '+esc(g.slice(-4).toUpperCase())+' before signing in':'')+'</div></div><button class="btn o" id="dlgX">Close</button></div>'+
+   (a&&a.ts>Date.now()-150000?'<div class="st" style="margin-top:14px"><span>Doing now</span><b style="font-size:20px">'+esc(a.a||'On the site')+'</b></div>':'')+
+   '<div class="kv">'+kv('Came from',srcName(src))+kv('Link tag',f.tag)+kv('Website that sent them',f.ref)+kv('Opened in app',f.app)+kv('First page',f.land?landName(f.land):'')+kv('First visit',f.ts?when(f.ts):'')+
+   kv('Device',(s.dt||gs.dt||'')+' '+(s.os||gs.os||''))+kv('Browser',s.br||gs.br)+kv('Screen',(s.sw||gs.sw)?(s.sw||gs.sw)+' x '+(s.sh||gs.sh):'')+kv('Language',s.lang||gs.lang)+kv('Time zone',s.tz||gs.tz?tzNice(s.tz||gs.tz):'')+
+   (isAcc(u)?kv('Level',p.level||Math.floor((p.xp||0)/100)+1)+kv('Games / wins',(p.games||0)+' / '+(p.wins||0))+kv('Packs opened',p.opened||0)+kv('Cards',uniq+' unique, '+cards+' total')+kv('Last seen',ONL[u]?'Online now':ago(r.seen)):'')+'</div>'+
+   '<h2 style="margin-top:6px">History, last 30 days</h2><div class="box" style="max-height:420px">'+(L.length?L.map(function(e){return evRow(e,true)}).join(''):'<div class="msg">No activity recorded yet.</div>')+'</div>';
+  $('dlg').hidden=false;$('dlgX').onclick=function(){$('dlg').hidden=true}}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-u]');if(t&&!t.closest('#dlg .hd')){openP(t.dataset.u)}});
+$('dlg').addEventListener('click',function(e){if(e.target===$('dlg'))$('dlg').hidden=true});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')$('dlg').hidden=true});
 
+/* --- tagged links --- */
+function paintLinks(){var L=[['TikTok','tiktok'],['YouTube','youtube'],['Reddit','reddit'],['X / Twitter','x'],['Discord','discord'],['Instagram','instagram']];
+  $('lLinks').innerHTML=L.map(function(l){var u=SITE+'?from='+l[1];return '<div class="lk"><b>'+esc(l[0])+'</b><code>'+esc(u)+'</code><button class="btn o" data-cp="'+esc(u)+'">Copy</button></div>'}).join('')+'<div class="lk"><b>Your own</b><code>'+esc(SITE)+'?from=<i>any-word</i></code><span class="mut" style="font-size:13px">e.g. ?from=flyer</span></div>'}
+$('lLinks').addEventListener('click',function(e){var b=e.target.closest('[data-cp]');if(!b)return;var t=b.dataset.cp;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied'},function(){prompt('Copy this link:',t)});setTimeout(function(){b.textContent='Copy'},1500)});
+
+/* --- reports --- */
 var REP={},BUG={};
 function paintRep(){
   var r=Object.keys(REP).map(function(k){var v=REP[k]||{};v.k=k;return v}).sort(function(a,b){return (b.ts||0)-(a.ts||0)});
@@ -160,17 +267,25 @@ function paintRep(){
   $('lBug').innerHTML=b.length?b.map(function(v){var extra={};for(var k in v)if(['uid','n','cat','msg','t','k'].indexOf(k)<0)extra[k]=v[k];
     return '<div class="card"><span class="tag">'+esc(v.cat||'?')+'</span><b>'+esc(v.n||name(v.uid))+'</b> <span class="mut" style="font-size:13px">'+esc(when(v.t))+'</span><div style="margin-top:6px;white-space:pre-wrap">'+esc(v.msg)+'</div>'+(Object.keys(extra).length?'<details><summary>Game details</summary><pre>'+esc(JSON.stringify(extra,null,2))+'</pre></details>':'')+'</div>'}).join(''):'<div class="msg">No bug reports.</div>';
 }
-
+function paintAll(){paintLive();paintAcc();paintSrc();paintEv();paintRep()}
+function loadAcc(){
+  var db=firebase.database();
+  return Promise.all([db.ref('players').once('value'),db.ref('profiles').once('value')]).then(function(a){PL=a[0].val()||{};PR=a[1].val()||{};paintAll()},function(){denied('players / profiles')});
+}
 function start(){
   $('gate').hidden=true;$('dash').hidden=false;$('refresh').hidden=false;
+  var db=firebase.database();
   listen('rooms/online/peers',function(v){ONL=v;paintLive();paintAcc()});
   listen('rooms/casualq/peers',function(v){QU=v;paintLive()});
   listen('visitors',function(v){GU=v;paintLive()});
+  listen('act',function(v){ACT=v;paintLive();paintSrc()});
+  listen('src',function(v){SRC=v;paintAll()});
+  listen('ev',function(v){EV=v;paintEv();paintSrc()},db.ref('ev').orderByChild('t').startAt(Date.now()-KEEP).limitToLast(3000));
   listen('reports',function(v){REP=v;paintRep()});
   listen('bugs',function(v){BUG=v;paintRep()});
-  loadAcc();pollRooms();timer=setInterval(pollRooms,10000);
+  paintLinks();loadAcc();pollRooms();prune();timer=setInterval(function(){pollRooms();paintLive()},10000);
 }
-function stop(){LIS.forEach(function(f){f()});LIS=[];clearInterval(timer);$('dash').hidden=true;$('refresh').hidden=true;$('errs').innerHTML=''}
+function stop(){LIS.forEach(function(f){f()});LIS=[];clearInterval(timer);$('dash').hidden=true;$('refresh').hidden=true;$('errs').innerHTML='';warned={}}
 
 function init(){
   firebase.initializeApp(FBC);
@@ -184,6 +299,8 @@ function init(){
     if(ok)start();else{$('gate').hidden=false;$('gate').textContent=u&&!u.isAnonymous?'This account is not the admin account. Sign out and use '+ADMIN+'.':'Sign in with the admin Google account to see the dashboard.'}
   });
 }
+window.__adm={init:init,start:start,set:function(k,v){({PL:function(){PL=v},PR:function(){PR=v},ONL:function(){ONL=v},GU:function(){GU=v},QU:function(){QU=v},ACT:function(){ACT=v},SRC:function(){SRC=v},EV:function(){EV=v}})[k]();},paint:function(){paintLinks();paintAll()}};
+if(window.__ADMIN_PREVIEW)return;
 var FB='https://www.gstatic.com/firebasejs/10.12.5/firebase-';
 function load(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 load(FB+'app-compat.js').then(function(){return load(FB+'auth-compat.js')}).then(function(){return load(FB+'database-compat.js')}).then(init,function(){$('gate').textContent='Could not load Firebase. Check your connection or ad blocker.'});

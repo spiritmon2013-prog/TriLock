@@ -4591,4 +4591,63 @@ function draw(){var v=document.getElementById('fV'),ms=v&&!v.hidden?v.querySelec
 window.__mpArrow=draw;addEventListener('resize',draw);addEventListener('scroll',draw,true);setInterval(function(){if(document.querySelector('#fV i.mpar')||document.getElementById('mparsvg'))draw()},400);
 })();
 </script>
+<script id="trackjs">
+/* Admin stats: where visitors came from, device, what they are doing now, and a short activity log.
+   Writes act/{uid} (live, removed on leave), src/{uid} (first visit, written once), ev/{push} (log, pruned after 30 days by the admin page).
+   No IP address, no location lookup, no outside analytics. */
+(function(){
+var PG=(location.pathname.split('/').pop()||'index.html'),GAME=PG==='play.html';
+var SEC={home:'Home',play:'Play menu',cards:'Collection',decks:'Decks',missions:'Missions',shop:'Shop',ranks:'Ranks',rules:'Rules and tutorials',news:'News',packs:'Packs',profile:'Profile',privacy:'Privacy page',terms:'Terms page',friends:'Friends'};
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function host(u){try{return new URL(u).hostname.replace(/^www\./,'').toLowerCase()}catch(e){return ''}}
+function app(ua){
+  if(/musical_ly|BytedanceWebview|TikTok|trill/i.test(ua))return 'tiktok';
+  if(/Instagram/i.test(ua))return 'instagram';if(/FBAN|FBAV|FB_IAB/i.test(ua))return 'facebook';
+  if(/Reddit/i.test(ua))return 'reddit';if(/Discord/i.test(ua))return 'discord';if(/Twitter/i.test(ua))return 'x';
+  if(/Snapchat/i.test(ua))return 'snapchat';if(/WhatsApp/i.test(ua))return 'whatsapp';if(/Telegram/i.test(ua))return 'telegram';if(/YouTube/i.test(ua))return 'youtube';return ''}
+function device(){var ua=navigator.userAgent||'',t='Computer';
+  if(/iPad|Tablet/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)||(/Android/i.test(ua)&&!/Mobile/i.test(ua)))t='Tablet';else if(/Mobi|iPhone|Android/i.test(ua))t='Phone';
+  var os=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'iOS':/Android/.test(ua)?'Android':/Windows/.test(ua)?'Windows':/CrOS/.test(ua)?'ChromeOS':/Mac OS X/.test(ua)?'Mac':/Linux/.test(ua)?'Linux':'Other';
+  var a=app(ua),b=a?a+' app':/Edg\//.test(ua)?'Edge':/OPR\/|Opera/.test(ua)?'Opera':/SamsungBrowser/.test(ua)?'Samsung':/Firefox|FxiOS/.test(ua)?'Firefox':/Chrome|CriOS/.test(ua)?'Chrome':/Safari/.test(ua)?'Safari':'Other';
+  return {t:t,os:os,b:b,w:Math.round(screen.width),h:Math.round(screen.height)}}
+/* where they came from: ?from=tiktok (or utm_source) beats the referrer; in-app browsers often send no referrer */
+var qs=new URLSearchParams(location.search),tag=(qs.get('from')||qs.get('utm_source')||qs.get('src')||'').toLowerCase().replace(/[^a-z0-9_.-]/g,'').slice(0,30);
+var rf=host(document.referrer);if(rf===location.hostname.replace(/^www\./,''))rf='';
+var D=device(),inapp=app(navigator.userAgent||'');
+var first=null;try{first=JSON.parse(ls('tl_src')||'null')}catch(e){}
+if(!first){first={ts:Date.now(),tag:tag,ref:rf,app:inapp,camp:(qs.get('utm_campaign')||'').slice(0,40),land:PG+(location.hash||''),lang:(navigator.language||'').slice(0,12),tz:(function(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){return ''}})()};ls('tl_src',JSON.stringify(first))}
+var newSession=false;try{if(!sessionStorage.getItem('tl_ses')){sessionStorage.setItem('tl_ses',String(Date.now()));newSession=true}}catch(e){}
+var sesT=+((function(){try{return sessionStorage.getItem('tl_ses')}catch(e){return 0}})())||Date.now();
+function srcLabel(s){return s.tag||s.app||s.ref||'direct'}
+var now={tag:tag,ref:rf,app:inapp};
+/* what they are doing */
+function doing(){
+  if(!GAME){var h=(location.hash||'#home').slice(1);if(h==='tutz')h='rules';var w=document.getElementById('wlc');if(w&&!w.hidden&&w.offsetParent!==null)return 'Welcome screen';return SEC[h]||'Home'}
+  var t=(location.search.match(/[?&]tut=(\d)\b/)||[])[1],m=t?'Tutorial '+t:document.body.classList.contains('fr')?(/[?&]casual=1/.test(location.search)?'Casual match':'Friend match'):'Game vs CPU';
+  var over=document.querySelector('.banner.over b,#fV .pn.ov b');if(over)return m+' - '+(/you win/i.test(over.textContent||'')?'won':'finished');
+  var tn=0;try{tn=(typeof G!=='undefined'&&G&&G.turn)||0}catch(e){}
+  return m+(tn?' - turn '+tn:' - getting ready')}
+var db=null,uid=null,signed=false,me=null,conn=null,last='',lastEv='',evN=0,hb=null,hb2=null;
+function ev(e){if(!db||!uid||evN>=60||e===lastEv)return;lastEv=e;evN++;try{db.ref('ev').push({u:uid,s:signed?1:0,e:String(e).slice(0,80),t:firebase.database.ServerValue.TIMESTAMP}).catch(function(){})}catch(x){}}
+function put(force){if(!me)return;var a=doing();if(!force&&a===last)return;
+  var gameEnd=/ - (won|finished)$/.test(a),prev=last;last=a;
+  me.set({ts:firebase.database.ServerValue.TIMESTAMP,a:a,pg:PG,s:signed?1:0,d:D.t+' '+D.os,src:srcLabel(first),st:sesT}).catch(function(){});
+  if(gameEnd)ev(a);else if(!/ - turn \d+$/.test(a)||!/ - turn \d+$/.test(prev)||prev.split(' - ')[0]!==a.split(' - ')[0])ev(a.replace(/ - turn \d+$/,' - started').replace(/ - getting ready$/,' - opened'))}
+function clear(){clearInterval(hb);clearInterval(hb2);hb=hb2=null;if(conn){try{conn.off()}catch(e){}conn=null}if(me){try{me.onDisconnect().cancel();me.remove().catch(function(){})}catch(e){}me=null}}
+function begin(u){clear();uid=u.uid;signed=!u.isAnonymous;db=firebase.database();last='';
+  if(!signed)ls('tl_guid',uid);
+  /* first-visit record, once per account; links a guest ID to the Google account it became */
+  var rec={ts:first.ts,tag:first.tag,ref:first.ref,app:first.app,camp:first.camp,land:first.land,lang:first.lang,tz:first.tz,dt:D.t,os:D.os,br:D.b,sw:D.w,sh:D.h,acc:signed?1:0,at:firebase.database.ServerValue.TIMESTAMP};
+  var g=ls('tl_guid');if(signed&&g&&g!==uid)rec.guest=g;
+  db.ref('src/'+uid).set(rec).catch(function(){});
+  if(signed&&g&&g!==uid&&!ls('tl_lk_'+uid)){ls('tl_lk_'+uid,'1');ev('Signed in with Google')}
+  me=db.ref('act/'+uid);
+  conn=db.ref('.info/connected');conn.on('value',function(s){if(s.val()!==true)return;me.onDisconnect().remove();put(true)});
+  if(newSession){newSession=false;var c=now.tag||now.app||now.ref;ev('Opened the site'+(c?' (from '+c+')':'')+' on '+D.t)}
+  hb=setInterval(function(){put(false)},5000);
+  hb2=setInterval(function(){if(me)me.update({ts:firebase.database.ServerValue.TIMESTAMP}).catch(function(){})},60000)}
+window.addEventListener('hashchange',function(){setTimeout(function(){put(false)},50)});
+(function wait(n){try{if(window.firebase&&firebase.apps&&firebase.apps.length&&firebase.database&&firebase.auth){firebase.auth().onAuthStateChanged(function(u){if(u)begin(u);else clear()});return}}catch(e){}if(n<120)setTimeout(function(){wait(n+1)},1000)})(0);
+})();
+</script>
 </body></html>
