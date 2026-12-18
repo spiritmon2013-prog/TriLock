@@ -4697,5 +4697,11 @@ html body .mat .xm{width:calc(var(--W)*.6)!important}
 .mat .g-oxl,.mat .g-mxl{width:calc(var(--W)*.6)!important}
 html body .mat .zmn .mrow>span.s{display:none!important}
 html body .mat .xm>i{display:none!important}
+@media (max-height:520px){html body .pbg .pa{width:46px!important;height:46px!important;font-size:21px!important;border-width:3px!important}}
 </style>
+<script id="phshortjs">/* phones held sideways: shorter turn banner and phase button */
+(function(){function fix(){if(innerHeight>520)return;
+ document.querySelectorAll('.mat .banner').forEach(function(b){var w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){var t=n.nodeValue,u=t.replace(/Turn (\d+)/g,'T$1').replace(/Main Phase/g,'MP').replace(/Battle Phase/g,'BP').replace(/End Phase/g,'EP');if(u!==t)n.nodeValue=u}});
+ document.querySelectorAll('.mat button[data-v=bp]').forEach(function(b){if(b.textContent==='Go to Battle Phase')b.textContent='Go to BP'})}
+setInterval(fix,250)})();</script>
 </body></html>
