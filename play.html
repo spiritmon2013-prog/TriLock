@@ -4698,19 +4698,23 @@ html body .mat .xm{width:calc(var(--W)*.6)!important}
 html body .mat .zmn .mrow>span.s{display:none!important}
 html body .mat .xm>i{display:none!important}
 @media (max-height:520px){html body .pbg .pa{width:46px!important;height:46px!important;font-size:21px!important;border-width:3px!important}}
-.zmn h4 .mzv{display:inline-flex;gap:4px;margin-left:4px;letter-spacing:0;text-transform:none}
+.zmn h4 .mzv{display:inline-flex;gap:4px;white-space:nowrap;margin-left:4px;letter-spacing:0;text-transform:none}
 .zmn h4 .mzc{display:inline-flex;align-items:center;gap:3px;padding:0 6px;border-radius:999px;background:var(--tc);color:#fff;font:900 13px/19px system-ui,Arial,sans-serif;border:1.5px solid #000;text-shadow:0 1px 0 #000}
 .zmn h4 .mzc b{font-size:14px}
 .zmn h4 .mzc.no{filter:grayscale(.7) brightness(.7)}
+.zmn h4 .mzc.mza{background:#0f3a3a;border-color:#6bd1c3;color:#dffaf5}
+.zmn h4 .mzc .ic,.zmn h4 .mzc img{width:1.15em;height:1.15em;vertical-align:-.2em}
 .zmn h4 .mzc.tot{background:#0a1550;border-color:#7fdcff;color:#7fdcff}
 @media (max-height:520px){.zmn h4 .mzc{font-size:10px;line-height:14px;padding:0 5px}.zmn h4 .mzc b{font-size:11px}}
 </style>
 <script id="mzcjs">/* simple mana summary in the Mana Zone label: free / total for each Type */
 function MZC(q,own){try{var K=['B','R','Y','W','G'],T={},A={},all=0,free=0;K.forEach(function(k){T[k]=0;A[k]=0});
- q.mana.forEach(function(m){var k=m.down?'G':m.c.t;if(T[k]===undefined){T[k]=0;A[k]=0}T[k]++;all++;if(!m.rest){A[k]++;free++}});
+ var AR={},AA={};q.mana.forEach(function(m){var k=m.down?'G':m.c.t;if(T[k]===undefined){T[k]=0;A[k]=0}T[k]++;all++;if(!m.rest){A[k]++;free++}
+  if(!m.down)(m.c.a||[]).forEach(function(a){AR[a]=(AR[a]||0)+1;if(!m.rest)AA[a]=(AA[a]||0)+1})});
  if(!all)return '';
  var h='<span class="mzc tot" title="Free mana / total mana">'+free+'/'+all+' free</span>';
  K.forEach(function(k){if(!T[k])return;h+='<span class="mzc'+(A[k]?'':' no')+'" style="--tc:'+(TC[k]||'#8b90a0')+'" title="'+({B:'Nila',R:'Ralka',Y:'Hema',W:'Alba',G:'Face down'}[k])+': '+A[k]+' free of '+T[k]+'">'+(k=='G'?'\u25bc':(SH[k]||k))+' <b>'+A[k]+'</b>/'+T[k]+'</span>'});
+ Object.keys(AR).sort().forEach(function(a){h+='<span class="mzc mza'+(AA[a]?'':' no')+'" title="'+a+' archetype: '+(AA[a]||0)+' free of '+AR[a]+'">'+AIC(a)+' <b>'+(AA[a]||0)+'</b>/'+AR[a]+'</span>'});
  return '</span><span class="mzv">'+h}catch(e){return ''}}
 </script>
 <script id="phshortjs">/* phones held sideways: shorter turn banner and phase button */
