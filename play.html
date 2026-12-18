@@ -1412,8 +1412,8 @@ function mpArena(g,s){g.bz=!!(g.pay||g.tq||g.sq||g.tsel||g.resp||g.pend||g.gpend
  let h;try{h=vsHtml(g,s)}finally{for(const k in sv)g[k]=sv[k];g.log=L0;delete g.bz}
  if(g.wcq)h+=g.wcq.seat===s?'<div class="pn"><b>'+esc(g.wcq.m.c.n)+' can use Warcry: every creature that can attack must attack this turn. Use it?</b><br><button class="sm" data-v="wy">Use Warcry</button><button class="sm o" data-v="wn">No</button></div>':'<div class="pn"><b>Your opponent is deciding whether to use Warcry\u2026</b></div>';
  if(g.over)h+='<div class="pn ov"><b>'+(g.over.w<0?'Draw':g.over.w===s?'You win!':'You lose')+' ('+esc(g.over.why)+')</b><br><button class="sm" data-v="rm">Rematch</button></div>';
- const IM=mpIM();return h.replace(/data:image\/[a-z+]+;base64,[A-Za-z0-9+\/=]+/g,u=>IM.has(u)?'@I:'+IM.get(u):u)}
-let _im=null;function mpIM(){if(!_im){_im=new Map();for(const k in IMG)_im.set(IMG[k],k)}return _im}
+ const IM=mpIM();return h.replace(/data:image\/[a-z+]+;base64,[A-Za-z0-9+\/=]+/g,u=>IM.has(u)?'@I:'+IM.get(u):u).replace(/(src=)(["'])([^"']+)\2/g,(m,s,q,u)=>IM.has(u)?s+q+'@I:'+IM.get(u)+q:m)}
+function mpIM(){const m=new Map();for(const k in IMG)m.set(IMG[k],k);return m}
 function* mpResp(g,who,ms,ctx,first){const p=g.p[who],t=g.chain&&g.chain[g.chain.length-1];if(t&&t.pi===who)return null;
  const sv=g.chain;if(first)g.chain=[first];
  const opts=options(g,who,ms).filter(o=>useful(g,who,o.ops)&&!!plan(p,parseCost(o.cost),o.m)&&(ctx!='sum'||o.ops.some(x=>x.op=='negsum'||x.op=='dsy'||x.op=='keg')));g.chain=sv;

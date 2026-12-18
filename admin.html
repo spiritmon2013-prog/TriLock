@@ -86,6 +86,7 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:12px;color:var(--mut);m
 <script>
 (function(){
 var ADMIN='trilocktcg@gmail.com';
+var SET1=295; /* number of different cards in Set 1, for the % column */
 var FBC={apiKey:"AIzaSyD5qiai8zwH6MUb4ySmiOswSQHj5vGiZQE",authDomain:"trilocktcg-d5a4a.firebaseapp.com",databaseURL:"https://trilocktcg-d5a4a-default-rtdb.europe-west1.firebasedatabase.app",projectId:"trilocktcg-d5a4a",storageBucket:"trilocktcg-d5a4a.firebasestorage.app",messagingSenderId:"213344653425",appId:"1:213344653425:web:fdc3492eda88c718f1cbd0"};
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -128,9 +129,9 @@ function pollRooms(){
   }).catch(function(e){if(e==='deny'&&!pollRooms.warned){pollRooms.warned=1;denied('rooms')}});
 }
 
-var COLS=[['nick','Player'],['level','Lvl'],['xp','XP'],['games','Games'],['wins','Wins'],['coins','Coins'],['packs','Packs left'],['opened','Packs opened'],['cards','Cards'],['decks','Decks'],['seen','Last seen'],['uid','ID']];
-function accRows(){var out=[];Object.keys(PL).forEach(function(u){var p=PL[u]||{},r=PR[u]||{};var cards=0;for(var k in (p.owned||{}))cards+=+p.owned[k]||0;
-  out.push({uid:u,nick:name(u),level:p.level||Math.floor((p.xp||0)/100)+1,xp:p.xp||0,games:p.games||0,wins:p.wins||0,coins:p.coins||0,packs:p.packs||0,opened:p.opened||0,cards:cards,decks:Object.keys(p.decks||{}).length,seen:ONL[u]?Date.now()+1:(r.seen||0)})});return out}
+var COLS=[['nick','Player'],['level','Lvl'],['xp','XP'],['games','Games'],['wins','Wins'],['coins','Coins'],['packs','Packs left'],['opened','Packs opened'],['uniq','Unique cards'],['cards','Total cards'],['decks','Decks'],['seen','Last seen'],['uid','ID']];
+function accRows(){var out=[];Object.keys(PL).forEach(function(u){var p=PL[u]||{},r=PR[u]||{};var cards=0,uniq=0;for(var k in (p.owned||{})){var c=+p.owned[k]||0;cards+=c;if(c>0)uniq++}
+  out.push({uid:u,nick:name(u),level:p.level||Math.floor((p.xp||0)/100)+1,xp:p.xp||0,games:p.games||0,wins:p.wins||0,coins:p.coins||0,packs:p.packs||0,opened:p.opened||0,cards:cards,uniq:uniq,decks:Object.keys(p.decks||{}).length,seen:ONL[u]?Date.now()+1:(r.seen||0)})});return out}
 function paintAcc(){
   var rows=accRows(),q=$('q').value.trim().toLowerCase();
   var games=0,packs=0,day=0;rows.forEach(function(r){games+=r.games;packs+=r.opened;if(r.seen>Date.now()-864e5)day++});
@@ -139,7 +140,7 @@ function paintAcc(){
   rows.sort(function(a,b){var x=a[sortK],y=b[sortK];return (typeof x==='string'?x.localeCompare(y):x-y)*sortD});
   $('accN').textContent=rows.length+' shown';
   $('accH').innerHTML=COLS.map(function(c){return '<th data-k="'+c[0]+'">'+c[1]+(sortK===c[0]?(sortD<0?' ▼':' ▲'):'')+'</th>'}).join('');
-  $('tAcc').innerHTML=rows.length?rows.map(function(r){return '<tr><td>'+avatar(r.uid)+esc(r.nick)+'</td><td>'+r.level+'</td><td>'+r.xp+'</td><td>'+r.games+'</td><td>'+r.wins+'</td><td>'+r.coins+'</td><td>'+r.packs+'</td><td>'+r.opened+'</td><td>'+r.cards+'</td><td>'+r.decks+'</td><td>'+(ONL[r.uid]?'<span class="on">Online now</span>':esc(ago(r.seen)))+'</td><td class="mut">'+esc(r.uid)+'</td></tr>'}).join(''):'<tr><td colspan="12" class="mut">No accounts yet.</td></tr>';
+  $('tAcc').innerHTML=rows.length?rows.map(function(r){return '<tr><td>'+avatar(r.uid)+esc(r.nick)+'</td><td>'+r.level+'</td><td>'+r.xp+'</td><td>'+r.games+'</td><td>'+r.wins+'</td><td>'+r.coins+'</td><td>'+r.packs+'</td><td>'+r.opened+'</td><td>'+r.uniq+' <span class="mut">('+Math.round(r.uniq/SET1*100)+'%)</span></td><td>'+r.cards+'</td><td>'+r.decks+'</td><td>'+(ONL[r.uid]?'<span class="on">Online now</span>':esc(ago(r.seen)))+'</td><td class="mut">'+esc(r.uid)+'</td></tr>'}).join(''):'<tr><td colspan="13" class="mut">No accounts yet.</td></tr>';
 }
 $('accH').addEventListener('click',function(e){var th=e.target.closest('th');if(!th)return;var k=th.dataset.k;if(sortK===k)sortD=-sortD;else{sortK=k;sortD=k==='nick'||k==='uid'?1:-1}paintAcc()});
 $('q').addEventListener('input',paintAcc);
