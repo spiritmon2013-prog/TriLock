@@ -4808,6 +4808,7 @@ function paint(){var t=q('#tmTip'),f=q('#tmFast');if(!t)return;var hid=!!q('#tut
 setInterval(function(){iconize();var bd=q('.ar.mat');if(bd&&document.body.classList.contains('play')){var r=bd.getBoundingClientRect(),ds=document.documentElement.style;ds.setProperty('--mx',Math.round(r.left+10)+'px');ds.setProperty('--my',Math.round(r.top+10)+'px')}if(document.body.classList.contains('tut')&&document.body.classList.contains('play')&&!q('#tutMB'))build();var w=q('#tutMB');if(w)w.style.display=document.body.classList.contains('play')?'':'none';paint()},300)})();</script>
 <style id="mzocss">
 #mzB{display:none}
+#mzBg{display:none}
 @media (max-height:520px){
 body.play #mzB{display:flex;position:fixed;z-index:9700;width:34px;height:34px;box-sizing:border-box;align-items:center;justify-content:center;border-radius:10px;border:2px solid #000;box-shadow:0 3px 0 #000;background:#1aa6d9;color:#fff;cursor:pointer;padding:0}
 #mzB svg{width:19px;height:19px;flex:none}
