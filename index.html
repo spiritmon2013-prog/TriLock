@@ -875,7 +875,7 @@ function signIn(){msg('');var pr=new firebase.auth.GoogleAuthProvider();
 function pic(){return(PROF&&PROF.pic)||null}
 function imgTag(u,alt,ref){return '<img'+(ref?' referrerpolicy="no-referrer"':'')+' alt="'+alt+'" src="'+esc(u)+'">'}
 function fillPD(){var s=$('pdk');if(!s)return;var v=s.value,o='',first='',lk=0;
-  for(var i=1;i<=10;i++){var d=DK[i];if(!d||!dkNum(d))continue;var off=PRELAUNCH&&i>3;if(off)lk++;if(!off&&!first)first=String(i);o+='<option value="'+i+'"'+(off?' disabled':'')+'>'+esc(d.name||('Deck '+i))+(off?' (unlocks at launch)':'')+'</option>'}
+  for(var i=1;i<=10;i++){var d=DK[i];if(!d||!dkNum(d))continue;var off=PRELAUNCH&&i>3&&!isAdm();if(off)lk++;if(!off&&!first)first=String(i);o+='<option value="'+i+'"'+(off?' disabled':'')+'>'+esc(d.name||('Deck '+i))+(off?' (unlocks at launch)':'')+'</option>'}
   if(!o){STD.forEach(function(sd,i){o+='<option value="'+(i+1)+'">'+esc(sd.n)+'</option>'});if(!first)first='1'}s.innerHTML=o;var ok=Array.prototype.some.call(s.options,function(x){return x.value===v&&!x.disabled});s.value=ok?v:first;
   var pd=$('pdn');if(pd)pd.textContent=lk?lk+' deck'+(lk>1?'s':'')+' unlock'+(lk>1?'':'s')+' at launch.':'';syncPD()}
 function syncPD(){var s=$('pdk'),q=s&&s.value?'?deck='+s.value:'',a=$('pcpu'),b=$('pfr'),cs=$('pcas');try{var px=$('pdx'),v=s&&s.value,dd=v?(USER?DK[v]:null):null;if(!dd&&v&&STD[v-1]&&!(USER&&DK[v]))dd={cards:STD[v-1].c,box:STD[v-1].b,ace:STD[v-1].a};if(px)px.innerHTML=dd?boxHTML(dd):''}catch(e){}if(a)a.href='play.html'+q;if(b)b.href='play.html'+q+'#friends';if(cs)cs.href='play.html'+q+'#casual'}
@@ -1126,8 +1126,20 @@ function load(v){
     STD.forEach(function(sd,i){for(var id in sd.c){if((PK.owned[id]||0)<sd.c[id]){PK.owned[id]=sd.c[id];up['owned/'+lskey(id)]=sd.c[id];ch=1}}
       var sl=String(i+1);if(none&&!(DK[sl]&&dkNum(DK[sl]))){var cc={},cs={};for(var j in sd.c){cc[j]=sd.c[j];cs[lskey(j)]=sd.c[j]}DK[sl]={name:sd.n,cards:cc,back:'classic',dice:'classic',box:sd.b,ace:sd.a};up['decks/'+sl]={name:sd.n,cards:cs,back:'classic',dice:'classic',box:sd.b,ace:sd.a};ch=1}});
     if(ch&&DBR)DBR.update(up).catch(function(e){msg('Could not add the starter decks ('+((e&&e.code)||e)+'). Reload the page to try again.')})})();
+  try{admUnlock()}catch(e){}
   RDY=true;if(PROF.games>PROF.seen&&PROF.games>0)playedToday();ui();tick();try{render()}catch(e){}try{tutClaim()}catch(e){}
 }
+/* Admin account (trilocktcg@gmail.com): every card x3, all cosmetics and emote lines, 99 packs, 999999 coins, all deck slots usable. Topped up on every sign-in. */
+function isAdm(){return !!(USER&&USER.email&&String(USER.email).toLowerCase()==='trilocktcg@gmail.com')}
+function admUnlock(){if(!isAdm()||!DBR)return;var up={};
+ for(var k in K2I){var id=K2I[k];if((PK.owned[id]||0)<3){PK.owned[id]=3;up['owned/'+k]=3}}
+ if((PK.packs||0)<99){PK.packs=99;PK.next=null;up.packs=99;up.next=null}
+ if((PROF.coins||0)<999999){PROF.coins=999999;up.coins=999999}
+ PROF.cos=PROF.cos||{};var add=function(key){if(!PROF.cos[key]){PROF.cos[key]=1;up['cos/'+key]=1}};
+ var M=window.__COSMETA||{};(M.B||[]).forEach(function(x){add('b_'+x.id)});(M.D||[]).forEach(function(x){add('d_'+x.id)});
+ try{BOXES.forEach(function(b){if(b.g!=='free')add('x_'+b.id)})}catch(e){}
+ try{LINES.forEach(function(l){if(!l.f)add('l_'+l.id)})}catch(e){}
+ if(Object.keys(up).length)DBR.update(up).catch(function(){})}
 
 function savePic(d){PROF&&(PROF.pic=d);ui();if(LIVE&&USER&&DBR&&RDY){DBR.update({pic:d}).catch(function(e){msg('Could not save the picture ('+((e&&e.code)||e)+').')});
   smallPic(d,function(sp){firebase.database().ref('profiles/'+USER.uid).update({pic:sp}).catch(function(){})})}}
