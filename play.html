@@ -4150,7 +4150,7 @@ function draw(){var s=st();if(fc0)fc0.remove();if(dim){dim.remove();dim=null}
  var modal=s.ok||s.quiz;if(modal&&!s.hl){dim=document.createElement('div');dim.id='tutDim';document.body.appendChild(dim)}
  var d=document.createElement('div');d.id='tutFC';if(!modal)d.className='act';
  if(s.gr&&!s._g){s._g=1;growl(s.gr)}
- var h='<div class="tn">'+TNAME+'<i>'+num(cur)+'</i>'+(modal?'':'<button class="mn" data-tk="mn" title="Minimize">'+(mini?'▢':'–')+'</button>')+(back?'<button class="bk" data-tk="bk" title="See earlier cards">◀ Back</button>':'')+'</div>'+SPK(s)+'<h3>'+XS(s.t)+'</h3><p>'+(s.pic?s.pic():'')+XS(s.x)+'</p>';
+ var h='<div class="tn"><span class="tt">'+TSHORT()+'</span><i>'+num(cur)+'</i>'+(modal?'':'<button class="mn" data-tk="mn" title="Minimize">'+(mini?'▢':'–')+'</button>')+(back?'<button class="bk" data-tk="bk" title="See earlier cards">◀ Back</button>':'')+'</div>'+SPK(s)+'<h3>'+XS(s.t)+'</h3><p>'+(s.pic?s.pic():'')+XS(s.x)+'</p>';
  if(s.ok)h+='<div class="bt"><button data-tk="ok">Got it ▸</button></div>';
  else if(s.quiz){h+='<div class="bt">'+s.opts.map(function(o,j){return '<button class="q'+(quizNo===j?' no':'')+'" data-tk="q'+j+'">'+o[0]+'</button>'}).join('')+'</div>';if(quizNo!=null)h+='<div class="why">'+s.opts[quizNo][2]+'</div>'}
  else if(s.free)h+='<div class="go">Your battle!</div>'+(tipTxt?'<div class="tipb">'+tipTxt+'</div>':'')+'<div class="bt"><button class="q" data-tk="tip">Tip</button></div>';
@@ -4507,10 +4507,11 @@ function sgStep(fin){if(SGD())return fin();
    if(er&&(er.code==='auth/popup-closed-by-user'||er.code==='auth/cancelled-popup-request'))return;
    var m=d.querySelector('.sgm');m.style.display='block';m.innerHTML='Couldn\'t open the sign-in window. You can sign in later from the top of the home page.';
    d.querySelector('.bt').innerHTML='<button data-tk="c">Continue ▸</button>'})}catch(x){busy=0;fin()}}}
+function TSHORT(){return innerHeight<=520?TNAME.replace(/ · .*/,''):TNAME}
 var winShown=0;
 function story(list,k,fin){if(k>=list.length)return fin();var s=list[k];if(fc0)fc0.remove();if(dim){dim.remove();dim=null}
  if(s.gr)growl(s.gr);dim=document.createElement('div');dim.id='tutDim';document.body.appendChild(dim);
- var d=document.createElement('div');d.id='tutFC';d.innerHTML='<div class="tn">'+TNAME+'<i>'+(k+1)+' / '+list.length+'</i></div>'+SPK({sp:s.sp||'The Guide'})+'<h3>'+XS(s.t)+'</h3><p>'+XS(s.x)+'</p>'+(s.ask?'<input id="tutNm" maxlength="16" placeholder="Your name" autocomplete="off">':'')+'<div class="bt"><button data-tk="ok">'+(s.ask?'That\'s me ▸':k+1<list.length?'Next ▸':'Got it ▸')+'</button></div>';
+ var d=document.createElement('div');d.id='tutFC';d.innerHTML='<div class="tn"><span class="tt">'+TSHORT()+'</span><i>'+(k+1)+' / '+list.length+'</i></div>'+SPK({sp:s.sp||'The Guide'})+'<h3>'+XS(s.t)+'</h3><p>'+XS(s.x)+'</p>'+(s.ask?'<input id="tutNm" maxlength="16" placeholder="Your name" autocomplete="off">':'')+'<div class="bt"><button data-tk="ok">'+(s.ask?'That\'s me ▸':k+1<list.length?'Next ▸':'Got it ▸')+'</button></div>';
  document.body.appendChild(d);fc0=d;d.onclick=function(e){if(e.target.closest('button')){if(s.ask){var v=(document.getElementById('tutNm')||{}).value||'';v=v.trim();if(!v){nudge();return}try{localStorage.setItem('tl_name',v)}catch(x){}}story(list,k+1,fin)}}}
 function win(){if(winShown||!G||!G.over)return;winShown=1;hide();q('.tuthl').forEach(function(e){e.classList.remove('tuthl')});
  var ok=G.over.w===0;try{window.__tutWas=localStorage.getItem('tl_tut'+TUTN)==='1';if(ok){localStorage.setItem('tl_tut'+TUTN,'1');var SK={6:'sea',7:'land',8:'sky'}[TUTN];if(SK)localStorage.setItem('tl_tut'+SK,'1')}}catch(e){}
@@ -4670,4 +4671,15 @@ window.addEventListener('hashchange',function(){setTimeout(function(){put(false)
 (function wait(n){try{if(window.firebase&&firebase.apps&&firebase.apps.length&&firebase.database&&firebase.auth){firebase.auth().onAuthStateChanged(function(u){if(u)begin(u);else clear()});return}}catch(e){}if(n<120)setTimeout(function(){wait(n+1)},1000)})(0);
 })();
 </script>
+<style id="tutphcss">
+#tutFC .tn .tt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tutFC .tn i{white-space:nowrap}
+@media (max-height:520px){
+#tutTools{left:auto;right:150px;transform:none;top:8px}
+#tutTools button{font-size:11px;padding:5px 9px}
+#tutFC .tn{gap:6px}
+#tutFC .tn .mn,#tutFC .tn .bk{flex:none!important;min-width:0!important;width:auto!important;font:900 11px/1.2 system-ui!important;padding:3px 8px!important;border-radius:8px!important;box-shadow:0 2px 0 #000!important}
+#tutFC .tn .bk{margin-left:0!important}
+}
+</style>
 </body></html>
