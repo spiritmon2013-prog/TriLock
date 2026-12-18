@@ -3338,8 +3338,8 @@ function tick(){if(!document.body||!document.body.classList.contains('play')){if
   var mat=zs[0].closest('.ar')||root,me=window.__me||{};
   fill(A,me.n||'You',me.p||'','');
   if(fr)fill(B,window.__oppN||'Opponent',window.__oppP||'','');else fill(B,window.__cpuN||'CPU',window.__cpuP||'',window.__cpuP?'':'CPU');
-  place(B,zs[0],mat);
   var xs=Array.prototype.filter.call(root.querySelectorAll('.xm'),function(z){return z.offsetParent&&z.getBoundingClientRect().height>0}).sort(function(a,b){return a.getBoundingClientRect().top-b.getBoundingClientRect().top});
+  place(B,(xs.length>1&&xs[0].getBoundingClientRect().left>zs[0].getBoundingClientRect().left)?xs[0]:zs[0],mat);
   if(xs.length)placeL(A,xs[xs.length-1],mat);else place(A,zs[zs.length-1],mat);
   var bn=root.querySelector('.banner'),over=bn&&bn.classList.contains('over'),myT=bn&&bn.classList.contains('me');
   A.classList.toggle('on',!!bn&&!over&&!!myT);B.classList.toggle('on',!!bn&&!over&&!myT)}
@@ -4770,6 +4770,11 @@ html body #vsBar.mnopen>button:disabled{opacity:.5}
  html body .mat .xm,html body .mat .g-oxl,html body .mat .g-mxl{width:calc(var(--W)*.42)!important}}
 @media (max-height:350px){html body .pbg .pa{width:40px!important;height:40px!important;font-size:18px!important}html body .lpx{font-size:15px}}
 @media (max-height:310px){html body .pbg .pa{width:32px!important;height:32px!important;font-size:15px!important;border-width:2px!important}html body .lpx{font-size:13px;padding:1px 5px}html body .lpx small{font-size:6px}}
+/* opponent's reserve on the other side of their Mana Zone (mirror of yours) */
+html body .mat .g-oxl{grid-area:2/3!important;justify-self:start!important}
+/* both menu buttons the same size and lined up */
+html body #vsBar #mnT,html body #mpM>.t,#tutMB>.ib{box-sizing:border-box!important;margin:0!important}
+#tutMB{line-height:0}
 </style>
 <script id="tutmenujs">/* left side: the game Menu and a separate tutorial menu, both as symbol buttons */
 (function(){function q(s){return document.querySelector(s)}
