@@ -4736,7 +4736,25 @@ html body .zmn h4 .mzv{display:none!important}
 body.tut #tutTools,body.tut #tutSk,body.tut #tutRe{display:none!important}
 html body.tut #tutFC.act{top:14px}
 @media (max-height:520px){html body.tut #tutFC.act{top:8px}}
-#vsBar .tutm{border-color:#ffd54a!important;color:#ffd54a!important}
+/* menus on the left, as symbols */
+html body #vsBar{left:8px!important;right:auto!important;top:6px!important;align-items:flex-start!important}
+html body #vsBar #mnT,html body #mpM>.t,#tutMB>.ib{width:44px!important;height:44px!important;padding:0!important;display:flex!important;align-items:center;justify-content:center;border-radius:12px!important;border:2px solid #000!important;box-shadow:0 3px 0 #000!important;min-width:0!important;min-height:0!important;line-height:1!important}
+html body #vsBar #mnT,html body #mpM>.t{background:#e63946!important;color:#fff!important}
+#tutMB{position:fixed;z-index:9700;left:60px;top:6px}
+html body #vsBar{z-index:9700!important}html body #mpM{z-index:9700!important}
+#tutMB>.ib{background:#ffd54a;color:#1a1300;cursor:pointer}
+html body #vsBar #mnT svg,html body #mpM>.t svg,#tutMB>.ib svg{flex:none!important;width:22px!important;height:22px!important;min-width:22px!important;display:block!important}
+#tutMB.open>.ib{background:#fff3c4}
+#tutMB .pm{display:none;position:absolute;left:0;top:50px;flex-direction:column;gap:4px;background:rgba(6,10,30,.94);padding:6px;border-radius:14px;border:2px solid #ffd54a}
+#tutMB.open .pm{display:flex}
+#tutMB .pm button{width:210px;text-align:left;font:800 14px system-ui,Arial,sans-serif;padding:9px 12px;border-radius:10px;border:2px solid #4a4220;background:#1d1a0c;color:#ffd54a;cursor:pointer}
+#tutMB .pm #tmSkip{color:#ff9a8a;border-color:#5a2a2a;background:#241012}
+@media (max-height:520px){html body #vsBar #mnT,html body #mpM>.t,#tutMB>.ib{width:38px!important;height:38px!important}#tutMB{left:52px}#tutMB .pm{top:44px}#tutMB .pm button{width:190px;font-size:13px;padding:7px 10px}
+ html body #vsBar.mnopen{justify-items:stretch}html body #vsBar.mnopen>#mnT{justify-self:start!important}}
+html body #vsBar.mnopen>#mnT{justify-self:start!important}
+/* tutorial box sits under the left buttons */
+html body.tut #tutFC.act{top:60px!important;left:8px!important}
+@media (max-height:520px){html body.tut #tutFC.act{top:50px!important}}
 html body #vsBar.mnopen>button:not(#mnT){background:#0a1233!important;color:#fff;border:2px solid #2a3a7c!important;border-radius:10px!important;opacity:1}
 html body #vsBar.mnopen>button.tutm{background:#2a2410!important;border-color:#ffd54a!important;color:#ffd54a!important}
 html body #vsBar.mnopen>button:disabled{opacity:.5}
@@ -4744,18 +4762,24 @@ html body #vsBar.mnopen>button:disabled{opacity:.5}
  html body #vsBar.mnopen>#mnT{grid-column:1/-1;justify-self:end}
  html body #vsBar.mnopen>button:not(#mnT){width:auto!important;margin:0!important}}
 </style>
-<script id="tutmenujs">/* tutorial: Show tip, Fast, Words and Skip tutorial inside the Menu */
+<script id="tutmenujs">/* left side: the game Menu and a separate tutorial menu, both as symbol buttons */
 (function(){function q(s){return document.querySelector(s)}
-function add(bar,id,fn){var b=document.createElement('button');b.className='o sm tutm';b.id=id;b.onclick=function(e){e.stopPropagation();fn();bar.classList.remove('mnopen');paint()};var t=q('#mnT');bar.insertBefore(b,t?t.nextSibling:bar.firstChild);return b}
-function paint(){var t=q('#mnTip'),f=q('#mnFast');if(!t)return;var hid=!!q('#tutRe'),act=q('#tutFC.act');t.textContent=hid?'Show tip':'Hide tip';t.style.display=(hid||act)?'':'none';
- var fb=q('#tutTools [data-t=ff]');if(f&&fb)f.textContent='Fast enemy turn: '+(fb.classList.contains('on')?'ON':'OFF')}
-setInterval(function(){if(!document.body.classList.contains('tut'))return;var bar=q('#vsBar');if(!bar||!q('#mnT'))return;
- if(!q('#mnTip')){
-  add(bar,'mnSkip',function(){var s=q('#tutSk');if(s)s.click()}).textContent='Skip tutorial';
-  add(bar,'mnWords',function(){var w=q('#tutTools [data-t=gl]');if(w)w.click()}).textContent='Words to know';
-  add(bar,'mnFast',function(){var w=q('#tutTools [data-t=ff]');if(w)w.click()});
-  add(bar,'mnTip',function(){var re=q('#tutRe');if(re){re.click();return}var h=q('#tutFC.act h3');if(h)h.click()});
- }paint()},400)})();</script>
+var IC_MENU='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
+var IC_TUT='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>';
+function iconize(){var t=q('#mnT');if(t&&!t.dataset.ic){t.dataset.ic=1;t.innerHTML=IC_MENU;t.title='Menu';t.setAttribute('aria-label','Menu')}
+ var m=q('#mpMt');if(m&&!m.dataset.ic){m.dataset.ic=1;m.innerHTML=IC_MENU;m.title='Menu';m.setAttribute('aria-label','Menu')}}
+function build(){var w=document.createElement('div');w.id='tutMB';
+ w.innerHTML='<button class="ib" id="tmT" title="Tutorial" aria-label="Tutorial menu">'+IC_TUT+'</button><div class="pm"><button id="tmTip"></button><button id="tmFast"></button><button id="tmWords">Words to know</button><button id="tmSkip">Skip tutorial</button></div>';
+ document.body.appendChild(w);
+ q('#tmT').onclick=function(e){e.stopPropagation();var bar=q('#vsBar');if(bar)bar.classList.remove('mnopen');w.classList.toggle('open');paint()};
+ q('#tmTip').onclick=function(){var re=q('#tutRe');if(re)re.click();else{var h=q('#tutFC.act h3');if(h)h.click()}w.classList.remove('open')};
+ q('#tmFast').onclick=function(){var b=q('#tutTools [data-t=ff]');if(b)b.click();setTimeout(paint,50)};
+ q('#tmWords').onclick=function(){var b=q('#tutTools [data-t=gl]');if(b)b.click();w.classList.remove('open')};
+ q('#tmSkip').onclick=function(){w.classList.remove('open');var s=q('#tutSk');if(s)s.click()};
+ document.addEventListener('click',function(e){if(!e.target.closest('#tutMB'))w.classList.remove('open')})}
+function paint(){var t=q('#tmTip'),f=q('#tmFast');if(!t)return;var hid=!!q('#tutRe'),act=q('#tutFC.act');t.textContent=hid?'Show tip':'Hide tip';t.style.display=(hid||act)?'':'none';
+ var fb=q('#tutTools [data-t=ff]');if(f)f.textContent='Fast enemy turn: '+(fb&&fb.classList.contains('on')?'ON':'OFF')}
+setInterval(function(){iconize();if(document.body.classList.contains('tut')&&document.body.classList.contains('play')&&!q('#tutMB'))build();var w=q('#tutMB');if(w)w.style.display=document.body.classList.contains('play')?'':'none';paint()},300)})();</script>
 <script id="lpxjs">/* LP next to each profile picture (reads the numbers the game already shows) */
 (function(){var el={},last={};function mk(s){var d=document.createElement('div');d.className='lpx '+s;d.innerHTML=(s==='op'?'<i class="nm"></i>':'')+'<b>0</b><small>LP</small>';document.body.appendChild(d);return d}
 function tick(){var on=document.body.classList.contains('play');var r=document.body.classList.contains('fr')?document.getElementById('fV'):document.getElementById('vs');var v={};
