@@ -2949,7 +2949,7 @@ function importDecks(v){
   Object.keys(dd).sort(function(a,b){return a-b}).forEach(function(s){var d=dd[s]||{},c={},n=0;
     for(var k in (d.cards||{}))if(K[k]){c[K[k]]=d.cards[k];n+=d.cards[k]}
     if(!n)return;if(pre()&&+s>STARTERS){locked++;return}
-    add.push({id:'site-'+s,name:d.name||('Deck '+s),cards:c,box:d.box||null,back:d.back||null,dice:d.dice||null,ace:d.ace?K[lsk(d.ace)]||null:null,share:!!d.share})});
+    add.push({id:'site-'+s,name:d.name||('Deck '+s),cards:c,box:d.box||null,back:d.back||null,dice:d.dice||null,em:d.em||null,ace:d.ace?K[lsk(d.ace)]||null:null,share:!!d.share})});
   var lk=locked?locked+' of your decks unlock at the official launch.':'';
   if(!add.length){useStarters(lk?lk+' Playing with the starter decks.':'');return}
   try{var bg=document.getElementById('rBig'),bn=document.getElementById('rBigN');if(bg&&bn){bg.checked=true;bn.value=50}}catch(e){}
@@ -3555,6 +3555,8 @@ function lt(l,side){var o=nameOf(side==='me'?'op':'me');return l.t.replace('{op}
 var E=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 function lineOf(id){var l=null;LINES.forEach(function(x){if(x.id===id)l=x});return l}
 function owns(l){return !l.x&&(l.f||!!(window.__cos&&window.__cos['l_'+l.id]))}
+function carried(){var free=LINES.filter(function(l){return l.f}).map(function(l){return l.id});try{var fr=document.body.classList.contains('fr'),el=document.getElementById(fr?'fD':'pA'),id=el&&(fr?el.value:(el.dataset.v||el.value));
+  var d=(typeof DECKS!=='undefined'?DECKS:[]).filter(function(x){return x.id===id})[0];if(d&&d.em&&d.em.length){var a=d.em.filter(function(i){var l=lineOf(i);return l&&owns(l)}).slice(0,7);if(a.length)return a}}catch(e){}return free}
 var btn=document.createElement('button');btn.id='emb';btn.type='button';btn.title='Say something';btn.setAttribute('aria-label','Emote lines');btn.innerHTML='<svg class="ico" viewBox="0 0 24 24" width="1.15em" height="1.15em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4z"/></svg>';
 function addB(){document.body?document.body.appendChild(btn):setTimeout(addB,200)}addB();
 var muted=false,last=0,hist=[];
@@ -3575,8 +3577,8 @@ function say(id,rep){var l=lineOf(id);if(!l||!(rep||owns(l)))return;var t=Date.n
   last=t;hist.push(t);bubble('me',lt(l,'me'));var oe=document.getElementById('emr');if(oe)oe.remove();var m=document.getElementById('emm');if(m)m.remove();btn.classList.add('cd');setTimeout(function(){btn.classList.remove('cd')},3000);
   if(document.body.classList.contains('fr')){try{var rm=window.__rmGet&&window.__rmGet();if(rm)rm.emit('emo',{i:id}).catch(function(){})}catch(e){}}else cpuReply(l)}
 function menu(){var o=document.getElementById('emm');if(o){o.remove();return}var m=document.createElement('div');m.id='emm';var fr=document.body.classList.contains('fr');
-  var ls=LINES.filter(function(l){return !l.x}),ow=ls.filter(owns),lk=ls.filter(function(l){return !owns(l)});
-  m.innerHTML='<h4>Say something</h4><div class="eml">'+ow.concat(lk).map(function(l){var ok=owns(l);return '<button type="button" class="el'+(ok?'':' lk')+'" data-el="'+l.id+'">'+E(lt(l,'me'))+(l.r?' <small class="e2">2-part</small>':'')+'</button>'}).join('')+'</div><div class="emx">'+(fr?'<button type="button" data-mu="1">'+(muted?'Unmute opponent':'Mute opponent')+'</button>':'<span></span>')+'<a href="index.html#shop">Get more lines</a></div>';
+  var ow=carried().map(lineOf).filter(Boolean),lk=[];
+  m.innerHTML='<h4>Say something</h4><div class="eml">'+ow.concat(lk).map(function(l){var ok=owns(l);return '<button type="button" class="el'+(ok?'':' lk')+'" data-el="'+l.id+'">'+E(lt(l,'me'))+(l.r?' <small class="e2">2-part</small>':'')+'</button>'}).join('')+'</div><div class="emx">'+(fr?'<button type="button" data-mu="1">'+(muted?'Unmute opponent':'Mute opponent')+'</button>':'<span></span>')+'<a href="index.html#decks">Change lines</a></div>';
   document.body.appendChild(m);var r=btn.getBoundingClientRect(),w=m.offsetWidth,h=m.offsetHeight;m.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left))+'px';m.style.top=Math.max(8,r.top-h-10)+'px'}
 btn.addEventListener('click',function(e){e.stopPropagation();menu()});
 document.addEventListener('click',function(e){var m=document.getElementById('emm');if(!m)return;var b=e.target.closest('#emm [data-el]');if(b){if(!b.classList.contains('lk'))say(b.dataset.el);return}

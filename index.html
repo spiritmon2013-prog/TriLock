@@ -318,6 +318,53 @@ nav a[aria-current=page]{color:var(--yel);background:var(--bg2);box-shadow:inset
 #pkm .pkm-q{position:absolute;top:8px;right:12px;background:none;border:0;color:var(--mut,#a9b4d8);font:700 28px/1 sans-serif;cursor:pointer}
 @media (max-width:420px){#pkm .pkm-t img{width:42px;height:42px}#pkm .pkm-t{font-size:12px}}
 </style>
+<style id="emcss">
+.lnbx{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:6px}
+.lnb2{position:relative;background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:12px 10px 10px;display:flex;flex-direction:column;gap:8px;justify-content:space-between;min-height:118px}
+.lnb2.c1{border-color:#3a6fd8}.lnb2.c2{border-color:#c9473f}.lnb2.c3{border-color:#c9a227}.lnb2.c4{border-color:#7a5bd0}
+.lnb2 .lt{font-weight:800;font-size:15px;line-height:1.25}
+.lnb2 .lr{font-size:12px;color:var(--mut)}
+.lnb2 .lnk{position:absolute;top:-9px;left:10px;background:var(--yel);color:#1a1200;font:800 10px/1 sans-serif;padding:3px 7px;border-radius:8px;text-transform:uppercase}
+.lnb2 .buy{align-self:flex-start;padding:6px 14px}
+#dkei{color:var(--yel);width:96px}
+.emh{margin:0 0 10px;color:var(--mut)}.emh b{color:var(--yel)}#emc{float:right;font-weight:800;color:var(--tx)}
+.emg{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1}
+.emo{background:#f3f0ff;color:#141428;border:3px solid transparent;border-radius:16px;padding:8px 12px;font:800 14px/1.2 sans-serif;cursor:pointer;opacity:.55;transition:opacity .15s,transform .15s,border-color .15s}
+.emo.on{opacity:1;border-color:var(--yel);transform:translateY(-2px);box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.emo small{font-size:10px;color:#7a5bd0}
+.emh2{grid-column:1/-1;margin:12px 0 0}.emh2 a{color:var(--yel)}
+#cpmg:has(.emg){display:block}
+
+.lnhint{margin:0 0 8px;color:var(--mut);font-size:13px}
+.lnbx{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.lnb2{cursor:pointer;outline:none}
+.lnb2.duo{grid-column:span 2;border:3px solid transparent;background:linear-gradient(var(--bg2),var(--bg2)) padding-box,linear-gradient(135deg,#ffd23f,#d96bd0,#5aa0ff) border-box;padding-top:16px}
+.lnb2.duo .lnk{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(90deg,#ffd23f,#ff9bd2);color:#2a0b2e;font-size:11px;padding:4px 9px;top:-11px}
+.lnb2 .scn{display:flex;flex-direction:column;gap:6px;padding:4px 2px}
+.lnb2 .lbb{position:relative;max-width:88%;padding:7px 10px;border-radius:14px;border:2.5px solid #000;font:900 13px/1.25 system-ui,"Segoe UI",sans-serif;box-shadow:0 4px 10px rgba(0,0,0,.45)}
+.lnb2 .lbb.me{align-self:flex-start;background:#fff;color:#111;margin-bottom:6px}
+.lnb2 .lbb.me::before{content:"";position:absolute;left:10px;bottom:-12px;border:9px solid transparent;border-top:12px solid #000;border-bottom:0}.lnb2 .lbb.me::after{content:"";position:absolute;left:13.5px;bottom:-7.5px;border:5.5px solid transparent;border-top:8px solid #fff;border-bottom:0}
+.lnb2 .lbb.op{align-self:flex-end;background:#ffe7e7;color:#111;margin-top:4px}
+.lnb2 .lbb.op::before{content:"";position:absolute;right:10px;top:-12px;border:9px solid transparent;border-bottom:12px solid #000;border-top:0}.lnb2 .lbb.op::after{content:"";position:absolute;right:13.5px;top:-7.5px;border:5.5px solid transparent;border-bottom:8px solid #ffe7e7;border-top:0}
+.lnb2 .av{display:block;width:30px;height:30px;border-radius:50%;border:3px solid #5aa0ff;background:radial-gradient(circle at 50% 38%,#cfe0ff 0 22%,transparent 23%),radial-gradient(circle at 50% 100%,#cfe0ff 0 42%,#1d2a55 43%)}
+.lnb2 .av.op{border-color:#ff5a5a;background:radial-gradient(circle at 50% 38%,#ffd0d0 0 22%,transparent 23%),radial-gradient(circle at 50% 100%,#ffd0d0 0 42%,#4a1520 43%)}
+.lnb2 .mrow2{display:flex;align-items:center;gap:6px}.lnb2 .mrow2 small{color:var(--mut);font-weight:700;font-size:11px}
+.lnb2 .orow{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-height:30px}
+.lnb2 .rch{opacity:0;padding:3px 8px;border-radius:10px;border:2px solid #000;background:#7cf3a0;color:#062;font:900 11px system-ui,sans-serif;box-shadow:0 3px 0 #2a8a4c}
+.lnb2 .lfoot{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:4px}
+.lnb2 .lfx{font-size:12px;font-weight:700;color:#ffb3e6}
+@keyframes lnPop{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes lnAv{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+@keyframes lnRc{0%{opacity:0;transform:translateY(6px) scale(.6)}15%{opacity:1;transform:none}35%{transform:scale(1.12)}45%{transform:scale(.92)}60%{opacity:1;transform:scale(1)}75%,100%{opacity:0;transform:scale(.8)}}
+.lnb2:hover .lbb.me,.lnb2:focus .lbb.me,.lnb2.pl .lbb.me{transform-origin:12px 100%;animation:lnPop .32s ease-out .15s both}
+.lnb2:hover .av.me,.lnb2:focus .av.me,.lnb2.pl .av.me{animation:lnAv .3s ease-out .12s}
+.lnb2.duo:hover .lbb.op,.lnb2.duo:focus .lbb.op,.lnb2.duo.pl .lbb.op{transform-origin:calc(100% - 12px) 0;animation:lnPop .32s ease-out 1.55s both}
+.lnb2.duo:hover .rch,.lnb2.duo:focus .rch,.lnb2.duo.pl .rch{animation:lnRc 1.1s ease-out .55s both}
+.lnb2.duo:hover .av.op,.lnb2.duo:focus .av.op,.lnb2.duo.pl .av.op{animation:lnAv .3s ease-out 1.5s}
+@media (max-width:460px){.lnb2.duo{grid-column:auto}}
+@media (prefers-reduced-motion:reduce){.lnb2 *{animation:none!important}.lnb2 .rch{opacity:0}}
+.emo small{display:inline-block;margin-left:4px;padding:2px 6px;border-radius:8px;background:linear-gradient(90deg,#ffd23f,#ff9bd2);color:#2a0b2e;font-size:10px;font-weight:900;text-transform:uppercase}
+</style>
 </head>
 <body>
 <header>
@@ -387,7 +434,7 @@ nav a[aria-current=page]{color:var(--yel);background:var(--bg2);box-shadow:inset
 <div class="mstop"><span class="coinbig"><span class="cn" aria-hidden="true"></span><b id="scoin">0</b> coins</span><a class="btn" href="#missions" style="text-decoration:none;padding:8px 18px">Earn more coins</a></div>
 <p class="am" id="shm" role="status" style="color:var(--yel)"></p>
 <h2>Deck boxes</h2><div class="cos shopg" id="shx"></div>
-<h2>Emote lines</h2><p class="s" style="margin-top:-6px">Say these from your photo during a game. Hello, Impressive, GG and Goodbye are free for everyone.</p><div class="shl" id="shl"></div>
+<h2>Emote lines</h2><p class="s" style="margin-top:-6px">Say these from your photo during a game. Each deck can carry up to 7 lines: pick them in the deck builder.</p><div class="shl" id="shl"></div>
 <h2>Card backs</h2><div class="cos shopg" id="shb"></div>
 <h2>Dice</h2><div class="cos shopg" id="shd"></div>
 <h2>Mission rewards</h2><p class="s" style="margin-top:-6px">These can't be bought. Get them from achievements and level rewards.</p><div class="cos shopg" id="shr"></div>
@@ -434,7 +481,7 @@ nav a[aria-current=page]{color:var(--yel);background:var(--bg2);box-shadow:inset
 <div class="slots" id="dks" aria-label="Deck slots"></div>
 <div class="box">
 <div class="dkh"><input id="dkn" maxlength="30" aria-label="Deck name"><span class="dkc" id="dkc">0 / 50</span><span id="dkst" style="color:var(--mut)"></span></div>
-<div class="dklook"><button type="button" class="cpb" data-k="B"><span class="cpv" id="dkbi"></span><span class="cpt"><small>Card back</small><b id="dkbn"></b><em>Tap to change</em></span></button><button type="button" class="cpb" data-k="D"><span class="cpv" id="dkdi"></span><span class="cpt"><small>Dice</small><b id="dkdn"></b><em>Tap to change</em></span></button><button type="button" class="cpb" data-k="X"><span class="cpv" id="dkxi"></span><span class="cpt"><small>Deck box</small><b id="dkxn"></b><em>Tap to change</em></span></button><select id="dkb" hidden></select><select id="dkd" hidden></select><select id="dkxb" hidden></select></div><p class="dkacel" id="dkal" style="max-width:none;margin:8px 0 0"></p><label class="dksh" id="dkshl"><input type="checkbox" id="dksh"><span class="dkst"><b>Share this deck in a room</b><small>Your friend can borrow this deck in a friend room, only for that room. One deck at a time.</small></span></label><div class="cpm" id="cpm" hidden role="dialog" aria-modal="true" aria-labelledby="cpmt"><div class="cpi"><div class="cph"><h3 id="cpmt"></h3><button type="button" class="btn" id="cpmx" aria-label="Close">✕</button></div><div class="cpg" id="cpmg"></div></div></div>
+<div class="dklook"><button type="button" class="cpb" data-k="B"><span class="cpv" id="dkbi"></span><span class="cpt"><small>Card back</small><b id="dkbn"></b><em>Tap to change</em></span></button><button type="button" class="cpb" data-k="D"><span class="cpv" id="dkdi"></span><span class="cpt"><small>Dice</small><b id="dkdn"></b><em>Tap to change</em></span></button><button type="button" class="cpb" data-k="X"><span class="cpv" id="dkxi"></span><span class="cpt"><small>Deck box</small><b id="dkxn"></b><em>Tap to change</em></span></button><button type="button" class="cpb" data-k="E"><span class="cpv" id="dkei"><svg viewBox="0 0 24 24" width="58" height="58" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><span class="cpt"><small>Emote lines</small><b id="dken"></b><em>Tap to change</em></span></button><select id="dkb" hidden></select><select id="dkd" hidden></select><select id="dkxb" hidden></select></div><p class="dkacel" id="dkal" style="max-width:none;margin:8px 0 0"></p><label class="dksh" id="dkshl"><input type="checkbox" id="dksh"><span class="dkst"><b>Share this deck in a room</b><small>Your friend can borrow this deck in a friend room, only for that room. One deck at a time.</small></span></label><div class="cpm" id="cpm" hidden role="dialog" aria-modal="true" aria-labelledby="cpmt"><div class="cpi"><div class="cph"><h3 id="cpmt"></h3><button type="button" class="btn" id="cpmx" aria-label="Close">✕</button></div><div class="cpg" id="cpmg"></div></div></div>
 <div id="dkl" style="margin-top:12px"></div>
 <div class="row" style="margin-top:12px"><button class="btn p" id="dksv" style="padding:9px 18px">Save deck</button><button class="btn" id="dkcl" style="padding:9px 18px;background:var(--bg2);color:var(--tx);border-color:var(--line)">Clear</button><select id="dkcp" aria-label="Copy this deck to an empty slot"></select></div>
 </div>
@@ -848,7 +895,7 @@ function dkLook(d){['B','D'].forEach(function(k){var sel=$(k==='B'?'dkb':'dkd'),
   COS[k].forEach(function(it){o+='<option value="'+it.id+'"'+(it.id===cur?' selected':'')+'>'+esc(it.n)+'</option>'});if(sel.innerHTML!==o)sel.innerHTML=o;sel.value=cur});
   $('dkbi').innerHTML='<img alt="" src="'+bkImg(d.back)+'">';$('dkdi').innerHTML=dicePair(d.dice);
   var xs=$('dkxb'),xc=boxOf(d.box).id,xo='';BOXES.forEach(function(b){xo+='<option value="'+b.id+'">'+esc(b.n)+'</option>'});if(xs.innerHTML!==xo)xs.innerHTML=xo;xs.value=xc;
-  $('dkxi').innerHTML=boxHTML(d,92);try{var cb=d.back||'classic',cd=d.dice||'classic';$('dkbn').textContent=(COS.B.filter(function(x){return x.id===cb})[0]||COS.B[0]).n;$('dkdn').textContent=diceName(cd);$('dkxn').textContent=boxOf(d.box).n}catch(e){}var ai=aceOf(d);$('dkal').textContent=ai?'Ace: '+CBYID[ai][1]+(d.ace&&d.cards[d.ace]?'':' (auto)')+'. Tap \u2605 on a card to change.':'Add cards, then tap \u2605 to pick an ace.'}
+  $('dkxi').innerHTML=boxHTML(d,92);try{var cb=d.back||'classic',cd=d.dice||'classic';$('dkbn').textContent=(COS.B.filter(function(x){return x.id===cb})[0]||COS.B[0]).n;$('dkdn').textContent=diceName(cd);$('dkxn').textContent=boxOf(d.box).n;$('dken').textContent=dkEm(d).length+' / '+EMAX+' lines'}catch(e){}var ai=aceOf(d);$('dkal').textContent=ai?'Ace: '+CBYID[ai][1]+(d.ace&&d.cards[d.ace]?'':' (auto)')+'. Tap \u2605 on a card to change.':'Add cards, then tap \u2605 to pick an ace.'}
 function renderDK(){
   try{var _sd=DK[dslot];$('dksh').checked=!!(_sd&&_sd.share);$('dkshl').classList.toggle('on',!!(_sd&&_sd.share))}catch(e){}
   if(!canAll())dsrc='mine';else if(!LIVE&&!window.__dkInit){dsrc='all';window.__dkInit=1}
@@ -875,7 +922,16 @@ $('dks').onclick=function(e){var b=e.target.closest('button[data-s]');if(!b)retu
 $('dkl').onclick=function(e){var b=e.target.closest('[data-z],[data-m],[data-p],[data-ace]');if(!b)return;if(b.dataset.z)zoomId(b.dataset.z);else if(b.dataset.ace){var d=dget();d.ace=b.dataset.ace;dsv[dslot]=1;renderDK();msg(CBYID[d.ace][1]+' is now the ace card. Press Save deck to keep it.')}else if(b.dataset.m)chg(b.dataset.m,-1);else if(b.dataset.p)chg(b.dataset.p,1)};
 $('dkl').onkeydown=function(e){if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.m){e.preventDefault();chg(e.target.dataset.m,-1)}};
 $('dkxb').onchange=function(){dget().box=this.value;dsv[dslot]=1;renderDK()};
-var CPK=null;function cpOpen(k){CPK=k;var d=dget(),T={B:'Choose a card back',D:'Choose dice',X:'Choose a deck box'},h='';
+var EMAX=7;function dkEm(d){var a=(d&&d.em)?d.em:LINES.filter(function(l){return l.f}).map(function(l){return l.id});
+  return a.filter(function(id){var l=LINES.filter(function(x){return x.id===id})[0];return l&&!l.x&&(l.f||!(LIVE&&USER&&PROF)||ownLine(l))}).slice(0,EMAX)}
+function emOpen(){CPK='E';var d=dget(),cur=dkEm(d),on=LIVE&&USER&&PROF;
+  var nm=function(t){return esc(t.replace('{op}','<Opponent>').replace('{OP}','YOUR NAME'))};
+  var ls=LINES.filter(function(l){return !l.x&&(l.f||(on&&ownLine(l)))});
+  var h='<p class="emh">Pick up to <b>'+EMAX+'</b> lines to carry with this deck. <span id="emc">'+cur.length+' / '+EMAX+'</span></p><div class="emg">'+
+    ls.map(function(l){var sel=cur.indexOf(l.id)>=0;return '<button type="button" class="emo'+(sel?' on':'')+'" data-em="'+l.id+'">'+nm(l.t)+(l.r?' <small>2-part</small>':'')+'</button>'}).join('')+'</div>'+
+    (ls.length<LINES.filter(function(l){return !l.x}).length?'<p class="emh2"><a href="#shop" data-emshop="1">Get more lines in the Shop</a></p>':'');
+  $('cpmt').textContent='Choose emote lines';$('cpmg').innerHTML=h;$('cpm').hidden=false}
+var CPK=null;function cpOpen(k){if(k==='E')return emOpen();CPK=k;var d=dget(),T={B:'Choose a card back',D:'Choose dice',X:'Choose a deck box'},h='';
   if(k==='X'){var cur=boxOf(d.box).id;BOXES.forEach(function(b){var dd={cards:d.cards,ace:d.ace,box:b.id},ow=ownBox(b.id);h+='<button type="button" class="cpo'+(b.id===cur?' on':'')+(ow?'':' no')+'" data-id="'+b.id+'"'+(ow?'':' data-lock="1"')+'><span class="pvb">'+boxHTML(dd,130,dkNum(d)?null:BK)+'</span><b>'+esc(b.n)+'</b><small>'+(b.id===cur?'Selected':ow?'Owned':esc(boxHow(b)))+'</small></button>'})}
   else if(k==='D'){var cd=parseDice(d.dice);['T','N'].forEach(function(part){h+='<h4 class="cps">'+(part==='T'?'Type die <small>(Nila / Ralka / Hema rolls)</small>':'Number die <small>(1\u20136 rolls)</small>')+'</h4>';
     COS.D.forEach(function(it){var ow=ownCos('D',it.id),on=cd[part]===it.id;h+='<button type="button" class="cpo cpd'+(on?' on':'')+(ow?'':' no')+'" data-id="'+it.id+'" data-part="'+part+'"'+(ow?'':' data-lock="1"')+'><span class="pvb"><img class="sq1" alt="" src="'+faceImg(it.id,part)+'"></span><b>'+esc(it.n)+'</b><small>'+(on?'Selected':ow?'Owned':esc(cosHow(it)))+'</small></button>'})})}
@@ -884,7 +940,10 @@ var CPK=null;function cpOpen(k){CPK=k;var d=dget(),T={B:'Choose a card back',D:'
   $('cpmt').textContent=T[k];$('cpmg').innerHTML=h;$('cpm').hidden=false;var on=$('cpmg').querySelector('.on');if(on)on.focus()}
 function cpClose(){$('cpm').hidden=true;CPK=null}
 document.querySelector('.dklook').addEventListener('click',function(e){var b=e.target.closest('.cpb');if(b)cpOpen(b.dataset.k)});
-$('cpmg').onclick=function(e){var b=e.target.closest('.cpo[data-id]');if(!b||!CPK)return;if(b.dataset.lock){if(CPK==='X'){var bb=boxOf(b.dataset.id);msg(bb.n+' is locked. '+boxHow(bb)+'.')}else{msg(cosOf(CPK,b.dataset.id).n+' is locked. Get it in the Shop ('+(cosOf(CPK,b.dataset.id).p||0)+' coins).')}return}var d=dget();if(CPK==='D'&&b.dataset.part){var o=parseDice(d.dice);o[b.dataset.part]=b.dataset.id;d.dice=joinDice(o);dsv[dslot]=1;renderDK();cpOpen('D');msg('Changed. Press Save deck to keep it.');return}
+$('cpmg').onclick=function(e){if(CPK==='E'){var sh=e.target.closest('[data-emshop]');if(sh){cpClose();return}var q=e.target.closest('[data-em]');if(!q)return;var d=dget(),cur=dkEm(d).slice(),id=q.dataset.em,ix=cur.indexOf(id);
+    if(ix>=0)cur.splice(ix,1);else{if(cur.length>=EMAX){msg('A deck can carry '+EMAX+' lines. Remove one first.');return}cur.push(id)}
+    d.em=cur;dsv[dslot]=1;renderDK();q.classList.toggle('on',ix<0);var c=$('emc');if(c)c.textContent=cur.length+' / '+EMAX;return}
+  var b=e.target.closest('.cpo[data-id]');if(!b||!CPK)return;if(b.dataset.lock){if(CPK==='X'){var bb=boxOf(b.dataset.id);msg(bb.n+' is locked. '+boxHow(bb)+'.')}else{msg(cosOf(CPK,b.dataset.id).n+' is locked. Get it in the Shop ('+(cosOf(CPK,b.dataset.id).p||0)+' coins).')}return}var d=dget();if(CPK==='D'&&b.dataset.part){var o=parseDice(d.dice);o[b.dataset.part]=b.dataset.id;d.dice=joinDice(o);dsv[dslot]=1;renderDK();cpOpen('D');msg('Changed. Press Save deck to keep it.');return}
   var f={B:'back',D:'dice',X:'box'}[CPK];d[f]=b.dataset.id;dsv[dslot]=1;cpClose();renderDK();msg('Changed. Press Save deck to keep it.')};
 $('cpmx').onclick=cpClose;$('cpm').addEventListener('click',function(e){if(e.target===this)cpClose()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('cpm').hidden)cpClose()});
 $('dkg').onclick=function(e){var b=e.target.closest('button[data-a]');if(b)chg(b.dataset.a,1)};
@@ -893,10 +952,10 @@ $('dkn').oninput=function(){dget().name=this.value.slice(0,30);dsv[dslot]=1;var 
 $('dm1').onclick=function(){dsrc='mine';renderDK()};$('dm2').onclick=function(){dsrc='all';renderDK()};
 $('dkb').onchange=function(){dget().back=this.value;dsv[dslot]=1;renderDK()};$('dkd').onchange=function(){dget().dice=this.value;dsv[dslot]=1;renderDK()};
 $('dkcl').onclick=function(){var d=dget();d.cards={};dsv[dslot]=1;renderDK()};
-$('dkcp').onchange=function(){var t=+this.value;if(!t)return;var d=DK[dslot];if(!d)return;DK[t]={name:d.name,cards:JSON.parse(JSON.stringify(d.cards)),back:d.back||null,dice:d.dice||null,box:d.box||null,ace:d.ace||null};dsv[t]=1;dslot=t;msg('Copied. Press Save deck to keep it.');renderDK()};
+$('dkcp').onchange=function(){var t=+this.value;if(!t)return;var d=DK[dslot];if(!d)return;DK[t]={name:d.name,cards:JSON.parse(JSON.stringify(d.cards)),back:d.back||null,dice:d.dice||null,box:d.box||null,ace:d.ace||null,em:d.em?d.em.slice():null};dsv[t]=1;dslot=t;msg('Copied. Press Save deck to keep it.');renderDK()};
 function saveDK(){var d=DK[dslot];if(!d)return;var n=dkNum(d);
   if(LIVE){if(!USER||!DBR||!RDY){msg('Sign in to save decks.');return}
-    var v=null;if(n>0){var cs={};for(var k in d.cards)cs[lskey(k)]=d.cards[k];v={name:(d.name||'Deck '+dslot).slice(0,30),cards:cs};if(d.back)v.back=d.back;if(d.dice)v.dice=d.dice;if(d.box)v.box=d.box;if(d.ace&&d.cards[d.ace])v.ace=d.ace;if(d.share)v.share=true}
+    var v=null;if(n>0){var cs={};for(var k in d.cards)cs[lskey(k)]=d.cards[k];v={name:(d.name||'Deck '+dslot).slice(0,30),cards:cs};if(d.back)v.back=d.back;if(d.dice)v.dice=d.dice;if(d.box)v.box=d.box;if(d.ace&&d.cards[d.ace])v.ace=d.ace;if(d.em)v.em=d.em.slice(0,7);if(d.share)v.share=true}
     var o={};o['decks/'+dslot]=v;if(v&&v.share){for(var ks in DK)if(+ks!==dslot&&DK[ks]&&dkNum(DK[ks])){DK[ks].share=false;o['decks/'+ks+'/share']=null}}
     DBR.update(o).then(function(){delete dsv[dslot];if(!n)delete DK[dslot];msg('Deck saved.');renderDK()},function(e){msg('Could not save the deck ('+((e&&e.code)||e)+').')})}
   else{try{localStorage.setItem('tl_dk',JSON.stringify(DK))}catch(e){}delete dsv[dslot];msg('Deck saved (preview).');renderDK()}}
@@ -1116,18 +1175,16 @@ function ownLine(l){return !!(l.f||(PROF&&PROF.cos&&PROF.cos['l_'+l.id]))}
 var LF='sale',LX=false;
 function renderLines(){var on=LIVE&&USER&&PROF&&RDY,el=$('shl');if(!el)return;
   var nm=function(t){return esc(t.replace('{op}','<Opponent>').replace('{OP}','YOUR NAME'))};
-  var paid=LINES.filter(function(l){return !l.x&&!l.f}).sort(function(a,b){return (b.r?1:0)-(a.r?1:0)}),free=LINES.filter(function(l){return l.f}),own=function(l){return on&&ownLine(l)};
-  var nOwn=paid.filter(own).length,list=paid.filter(function(l){return LF==='all'||(LF==='own'?own(l):!own(l))});
-  var lim=LX?999:8,shown=list.slice(0,lim);
-  var h='<div class="lnf"><span class="lnfree"><b>Free for everyone:</b>'+free.map(function(l){return '<i>'+nm(l.t)+'</i>'}).join('')+'</span></div>';
-  h+='<div class="lntabs" role="tablist">'+[['sale','For sale',paid.length-nOwn],['own','Owned',nOwn],['all','All',paid.length]].map(function(t){return '<button type="button" class="lnt'+(LF===t[0]?' on':'')+'" data-lf="'+t[0]+'">'+t[1]+' <small>'+t[2]+'</small></button>'}).join('')+'</div>';
-  if(!shown.length)h+='<p class="s lnempty">'+(LF==='own'?'You don’t own any lines yet. Earn coins from missions and grab a few!':'You own every line. Nice!')+'</p>';
-  h+='<div class="lng">'+shown.map(function(l,k){var ow=own(l),rp=l.r&&LINES.filter(function(x){return x.id===l.r})[0],c=['c1','c2','c3','c4'][k%4];
-    return '<div class="lnc '+c+(ow?' own':'')+(rp?' duo':'')+'">'+(rp?'<span class="lnk">Combo line</span>':'')+
-      '<div class="bub me">'+nm(l.t)+'</div>'+(rp?'<div class="bub op"><small>Opponent can reply:</small>'+nm(rp.t)+'</div>':'')+
-      '<div class="lnb">'+(ow?'<span class="ow">✓ Owned</span>':'<button class="btn p buy" data-bline="'+l.id+'"><span class="cn"></span>'+l.p+'</button>')+'</div></div>'}).join('')+'</div>';
-  if(list.length>8)h+='<p class="lnmore"><button type="button" class="btn" data-lx="1">'+(LX?'Show less':'Show all '+list.length+' lines')+'</button></p>';
-  el.innerHTML=h}
+  var own=function(l){return on&&ownLine(l)};
+  var list=LINES.filter(function(l){return !l.x&&!l.f&&!own(l)}).sort(function(a,b){return (b.r?1:0)-(a.r?1:0)||a.p-b.p});
+  if(!list.length){el.innerHTML='<p class="s lnempty">You own every line. Nice!</p>';return}
+  var ic2='<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h11v7H7l-4 3z"/><path d="M10 14v2h7l4 3V9h-3"/></svg>';
+  el.innerHTML='<p class="lnhint">Hover over a line (or tap it) to see how it looks in a game.</p><div class="lnbx">'+list.map(function(l,k){var rp=l.r&&LINES.filter(function(x){return x.id===l.r})[0],c=['c1','c2','c3','c4'][k%4];
+    return '<div class="lnb2 '+(rp?'duo':c)+'" tabindex="0">'+(rp?'<span class="lnk">'+ic2+' 2-part line</span>':'')+
+      '<div class="scn">'+(rp?'<div class="orow"><span class="rch">\u21a9 Reply</span><i class="av op"></i></div><div class="lbb op">'+nm(rp.t)+'</div>':'')+
+      '<div class="lbb me">'+nm(l.t)+'</div><div class="mrow2"><i class="av me"></i><small>You</small></div></div>'+
+      '<div class="lfoot">'+(rp?'<span class="lfx">Your opponent gets a button to answer you!</span>':'<span></span>')+'<button class="btn p buy" data-bline="'+l.id+'"><span class="cn"></span>'+l.p+'</button></div></div>'}).join('')+'</div>'}
+document.addEventListener('click',function(e){var b=e.target.closest('.lnb2');if(!b||e.target.closest('.buy'))return;b.classList.remove('pl');void b.offsetWidth;b.classList.add('pl');clearTimeout(b._pt);b._pt=setTimeout(function(){b.classList.remove('pl')},2600)});
 document.addEventListener('click',function(e){var t=e.target.closest('[data-lf]');if(t){LF=t.dataset.lf;LX=false;renderLines();return}var x=e.target.closest('[data-lx]');if(x){LX=!LX;renderLines()}});
 function buyLine(id){var l=null;LINES.forEach(function(x){if(x.id===id)l=x});if(!l||l.f)return;if(!(LIVE&&USER&&PROF&&DBR&&RDY)){$('shm').textContent='Sign in to buy things in the Shop.';return}
   if(ownLine(l))return;if((PROF.coins||0)<l.p){$('shm').textContent='You need '+(l.p-(PROF.coins||0))+' more coins. Finish missions to earn them.';return}
@@ -1169,7 +1226,7 @@ function load(v){
   else{PROF={name:v.name||randName(),level:v.level||1,xp:v.xp||0,games:v.games||0,wins:v.wins||0,pic:v.pic||null,nk:v.nk||null,fav:v.fav||{},back:v.back||null,dice:v.dice||null,streak:v.streak||0,lastPlay:v.lastPlay||null,seen:v.seen||0,coins:v.coins||0,cos:v.cos||{},ms:v.ms||{},st:v.st||{}};
     PK={packs:v.packs||0,next:v.next||null,owned:{},opened:v.opened||0};
     for(var k in (v.owned||{})){if(K2I[k])PK.owned[K2I[k]]=v.owned[k]}
-    DK={};for(var sl in (v.decks||{})){var dd=v.decks[sl],cc={};for(var ck in (dd.cards||{})){if(K2I[ck])cc[K2I[ck]]=dd.cards[ck]}DK[sl]={name:dd.name||'',cards:cc,back:dd.back||null,dice:dd.dice||null,box:dd.box||null,ace:dd.ace||null,share:!!dd.share}}}
+    DK={};for(var sl in (v.decks||{})){var dd=v.decks[sl],cc={};for(var ck in (dd.cards||{})){if(K2I[ck])cc[K2I[ck]]=dd.cards[ck]}DK[sl]={name:dd.name||'',cards:cc,back:dd.back||null,dice:dd.dice||null,box:dd.box||null,ace:dd.ace||null,em:dd.em||null,share:!!dd.share}}}
   (function(){var up={},ch=0,none=!Object.keys(DK).some(function(k){return dkNum(DK[k])>0});
     STD.forEach(function(sd,i){for(var id in sd.c){if((PK.owned[id]||0)<sd.c[id]){PK.owned[id]=sd.c[id];up['owned/'+lskey(id)]=sd.c[id];ch=1}}
       var sl=String(i+1);if(none&&!(DK[sl]&&dkNum(DK[sl]))){var cc={},cs={};for(var j in sd.c){cc[j]=sd.c[j];cs[lskey(j)]=sd.c[j]}DK[sl]={name:sd.n,cards:cc,back:'classic',dice:'classic',box:sd.b,ace:sd.a};up['decks/'+sl]={name:sd.n,cards:cs,back:'classic',dice:'classic',box:sd.b,ace:sd.a};ch=1}});
