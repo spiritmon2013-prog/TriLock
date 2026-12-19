@@ -336,9 +336,9 @@ nav a[aria-current=page]{color:var(--yel);background:var(--bg2);box-shadow:inset
 #cpmg:has(.emg){display:block}
 
 .lnhint{margin:0 0 8px;color:var(--mut);font-size:13px}
-.lnbx{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.lnbx{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
 .lnb2{cursor:pointer;outline:none}
-.lnb2.duo{grid-column:span 2;border:3px solid transparent;background:linear-gradient(var(--bg2),var(--bg2)) padding-box,linear-gradient(135deg,#ffd23f,#d96bd0,#5aa0ff) border-box;padding-top:16px}
+.lnb2.duo{border:3px solid transparent;background:linear-gradient(var(--bg2),var(--bg2)) padding-box,linear-gradient(135deg,#ffd23f,#d96bd0,#5aa0ff) border-box;padding-top:16px}
 .lnb2.duo .lnk{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(90deg,#ffd23f,#ff9bd2);color:#2a0b2e;font-size:11px;padding:4px 9px;top:-11px}
 .lnb2 .scn{display:flex;flex-direction:column;gap:6px;padding:4px 2px}
 .lnb2 .lbb{position:relative;max-width:88%;padding:7px 10px;border-radius:14px;border:2.5px solid #000;font:900 13px/1.25 system-ui,"Segoe UI",sans-serif;box-shadow:0 4px 10px rgba(0,0,0,.45)}
@@ -372,6 +372,25 @@ nav a[aria-current=page]{color:var(--yel);background:var(--bg2);box-shadow:inset
 .lnget .cn{display:inline-block;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3b0,#ffd23f 45%,#b07a00)}
 .lnb2.lock .scn{filter:grayscale(.85) brightness(.75)}.lnb2.lock{opacity:.85}
 #cosE .lnbx{display:grid}
+
+.lnb2{min-height:0;padding:10px 8px 8px;border-radius:12px;gap:5px}
+.lnb2 .scn{gap:4px;padding:2px 0}
+.lnb2 .lbb{font-size:11.5px;padding:5px 8px;border-radius:12px;border-width:2px}
+.lnb2 .lbb.me{margin-bottom:5px}
+.lnb2 .av{width:24px;height:24px;border-width:2.5px}
+.lnb2 .orow{min-height:24px}
+.lnb2 .lfx{margin:0;font-size:10.5px;line-height:1.3;font-weight:700;color:#ffb3e6}
+.lnb2 .lfoot{margin-top:2px}
+.lnb2 .lfoot .buy{padding:4px 10px;font-size:14px}
+.lnb2 .lnk{font-size:9.5px!important;padding:3px 7px!important;top:-10px!important}
+.lnb2.solo{border:3px solid transparent;background:linear-gradient(var(--bg2),var(--bg2)) padding-box,linear-gradient(135deg,#5aa0ff,#7cf3a0) border-box;padding-top:14px}
+.lnb2.solo .lnk{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(90deg,#7cf3a0,#5aa0ff);color:#062236}
+.lnb2.solo .lfx{color:#9fe9ff}
+.lnb2.solo .lbb.m2{margin-top:-1px}
+.lnb2.solo:hover .lbb.m2,.lnb2.solo:focus .lbb.m2,.lnb2.solo.pl .lbb.m2{transform-origin:12px 100%;animation:lnPop .32s ease-out 1.3s both}
+.lnb2.solo:hover .av.me,.lnb2.solo:focus .av.me,.lnb2.solo.pl .av.me{animation:lnAv .3s ease-out .12s,lnAv .3s ease-out 1.28s}
+.emo small.so{background:linear-gradient(90deg,#7cf3a0,#5aa0ff);color:#062236}
+.lnday{margin:2px 0 6px;color:var(--mut);font-size:14px}.lnday b{color:var(--yel)}
 </style>
 </head>
 <body>
@@ -442,7 +461,7 @@ nav a[aria-current=page]{color:var(--yel);background:var(--bg2);box-shadow:inset
 <div class="mstop"><span class="coinbig"><span class="cn" aria-hidden="true"></span><b id="scoin">0</b> coins</span><a class="btn" href="#missions" style="text-decoration:none;padding:8px 18px">Earn more coins</a></div>
 <p class="am" id="shm" role="status" style="color:var(--yel)"></p>
 <h2>Deck boxes</h2><div class="cos shopg" id="shx"></div>
-<h2>Emote lines</h2><p class="s" style="margin-top:-6px">Say these from your photo during a game. Each deck can carry up to 7 lines: pick them in the deck builder.</p><div class="shl" id="shl"></div>
+<h2>Emote lines</h2><p class="s" style="margin-top:-6px">Say these from your photo during a game. Up to 15 lines are for sale each day. Each deck can carry up to 7 lines: pick them in the deck builder.</p><div class="shl" id="shl"></div>
 <h2>Card backs</h2><div class="cos shopg" id="shb"></div>
 <h2>Dice</h2><div class="cos shopg" id="shd"></div>
 <h2>Mission rewards</h2><p class="s" style="margin-top:-6px">These can't be bought. Get them from achievements and level rewards.</p><div class="cos shopg" id="shr"></div>
@@ -933,10 +952,10 @@ $('dkxb').onchange=function(){dget().box=this.value;dsv[dslot]=1;renderDK()};
 var EMAX=7;function dkEm(d){var a=(d&&d.em)?d.em:LINES.filter(function(l){return l.f}).map(function(l){return l.id});
   return a.filter(function(id){var l=LINES.filter(function(x){return x.id===id})[0];return l&&!l.x&&(l.f||!(LIVE&&USER&&PROF)||ownLine(l))}).slice(0,EMAX)}
 function emOpen(){CPK='E';var d=dget(),cur=dkEm(d),on=LIVE&&USER&&PROF;
-  var nm=function(t){return esc(t.replace('{op}','<Opponent>').replace('{OP}','YOUR NAME'))};
+  var nm=function(t){return esc(t.replace('{op}','<Opponent>').replace('{OP}','YOUR NAME').replace('{role}','Skill'))};
   var ls=LINES.filter(function(l){return !l.x&&(l.f||(on&&ownLine(l)))});
   var h='<p class="emh">Pick up to <b>'+EMAX+'</b> lines to carry with this deck. <span id="emc">'+cur.length+' / '+EMAX+'</span></p><div class="emg">'+
-    ls.map(function(l){var sel=cur.indexOf(l.id)>=0;return '<button type="button" class="emo'+(sel?' on':'')+'" data-em="'+l.id+'">'+nm(l.t)+(l.r?' <small>2-part</small>':'')+'</button>'}).join('')+'</div>'+
+    ls.map(function(l){var sel=cur.indexOf(l.id)>=0;return '<button type="button" class="emo'+(sel?' on':'')+'" data-em="'+l.id+'">'+nm(l.t)+(l.r?' <small>Opponent answers</small>':l.s?' <small class="so">2-part</small>':'')+'</button>'}).join('')+'</div>'+
     (ls.length<LINES.filter(function(l){return !l.x}).length?'<p class="emh2"><a href="#shop" data-emshop="1">Get more lines in the Shop</a></p>':'');
   $('cpmt').textContent='Choose emote lines';$('cpmg').innerHTML=h;$('cpm').hidden=false}
 var CPK=null;function cpOpen(k){if(k==='E')return emOpen();CPK=k;var d=dget(),T={B:'Choose a card back',D:'Choose dice',X:'Choose a deck box'},h='';
@@ -1172,30 +1191,44 @@ setInterval(watch,2000);
 })();
 var LINES=[{id:'hi',t:'Hello!',f:1},{id:'imp',t:'Impressive!',f:1},{id:'gg',t:'GG!',f:1},{id:'bye',t:'Goodbye!',f:1},
  {id:'lib',t:'From which library were you dropped?',p:100},{id:'chk',t:'Checkmate.',p:100},{id:'won',t:'Before you opened the game, I had already won.',p:100},
- {id:'pw2',t:'Impressive… I might have to use 2% of my power.',p:100},{id:'lip',t:'You hit like a Lipar!',p:100},
- {id:'all',t:"Show me everything you've got!",p:100},{id:'end',t:"I'm ending this now!",p:100},{id:'ser',t:'Serious mode: ENGAGE!',p:100},{id:'dare',t:"Don't you dare!",p:100},
+ {id:'lip',t:'You hit like a Lipar!',p:100},{id:'end',t:"I'm ending this now!",p:100},{id:'ser',t:'Serious mode: ENGAGE!',p:100},{id:'dare',t:"Don't you dare!",p:100},
  {id:'anl',t:"I've already analyzed your creatures' traits and skills.",p:100},{id:'more',t:"It'll take more than that to beat me, {op}!",p:100},{id:'grf',t:'Good grief…',p:100},
  {id:'wof',t:'You were a wonderful opponent, {op}.',p:100},{id:'best',t:'Is that the best you can do?',p:100},{id:'bri',t:'Bring it on, {op}!',p:100},
  {id:'put',t:"I'm putting everything into this fight! You'd better do the same!!!!",p:100},
- {id:'drop',t:"Let's use every last drop!",p:150,r:'once'},{id:'nm',t:'{op}!',p:150,r:'nmr'},
- {id:'once',t:'Just this once!',x:1},{id:'nmr',t:'{OP}!!!',x:1}];
+ {id:'tut',t:'Is this still the tutorial?',p:100},{id:'letw',t:"You didn't need to let me win.",p:100},{id:'strg',t:'I thought you were stronger.',p:100},
+ {id:'dust',t:'Choke upon my dust!',p:100},{id:'carr',t:'It seems I got a bit carried away.',p:100},{id:'don',t:'Cease your donations to the enemy!',p:100},
+ {id:'huh',t:'Huh!?!',p:100},{id:'much',t:'Is that too much for ya?',p:100},{id:'hows',t:"Let's see how strong you are!",p:100},
+ {id:'wait',t:'Wait for it…',p:100},{id:'sry',t:'Sorry, was that important?',p:100},{id:'strt',t:'Got a strategy for everything, {op}!',p:100},
+ {id:'drop',t:"Let's use every last drop!",p:150,r:'once'},{id:'nm',t:'{op}!',p:150,r:'nmr'},{id:'all',t:"Show me everything you've got!",p:150,r:'care'},{id:'cer',t:'Is cereal a soup?',p:150,r:'brth'},
+ {id:'pw2',t:'Impressive…',p:150,s:'pw2b'},{id:'fine',t:'A fine match…',p:150,s:'fine2'},{id:'strk',t:'Nice strike…',p:150,s:'strk2'},{id:'role',t:'A {role}, huh?',p:150,s:'tip',ro:1},
+ {id:'once',t:'Just this once!',x:1},{id:'nmr',t:'{OP}!!!',x:1},{id:'care',t:'Careful what you wish for.',x:1},{id:'brth',t:'No, soup needs broth.',x:1},
+ {id:'pw2b',t:'I might have to use 2% of my power.',x:1},{id:'fine2',t:'…most effortless.',x:1},{id:'strk2',t:"…but I've had worse.",x:1},{id:'tip',t:'Thanks for the tip!',x:1}];
+var ROLES=['Skill','Spell','Flip Spell','Trait','Domain'];
 function ownLine(l){return !!(l.f||(PROF&&PROF.cos&&PROF.cos['l_'+l.id]))}
 var LF='sale',LX=false;
 var LNIC2='<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h11v7H7l-4 3z"/><path d="M10 14v2h7l4 3V9h-3"/></svg>';
-function lnNm(t){return esc(t.replace('{op}','<Opponent>').replace('{OP}','YOUR NAME'))}
-function lnBox(l,k,foot,cls){var rp=l.r&&LINES.filter(function(x){return x.id===l.r})[0],c=['c1','c2','c3','c4'][k%4];
-  return '<div class="lnb2 '+(rp?'duo':c)+(cls?' '+cls:'')+'" tabindex="0">'+(rp?'<span class="lnk">'+LNIC2+' 2-part line</span>':'')+
-    '<div class="scn">'+(rp?'<div class="orow"><span class="rch">\u21a9 Reply</span><i class="av op"></i></div><div class="lbb op">'+lnNm(rp.t)+'</div>':'')+
-    '<div class="lbb me">'+lnNm(l.t)+'</div><div class="mrow2"><i class="av me"></i><small>You</small></div></div>'+
-    '<div class="lfoot">'+(rp?'<span class="lfx">Your opponent gets a button to answer you!</span>':'<span></span>')+foot+'</div></div>'}
+function lnNm(t){return esc(t.replace('{op}','<Opponent>').replace('{OP}','YOUR NAME').replace('{role}','Skill'))}
+function lnBox(l,k,foot,cls){var rp=l.r&&LINES.filter(function(x){return x.id===l.r})[0],sp=l.s&&LINES.filter(function(x){return x.id===l.s})[0],c=['c1','c2','c3','c4'][k%4];
+  var kind=rp?'duo':sp?'solo':c;
+  var badge=rp?'<span class="lnk">'+LNIC2+' Opponent answers</span>':sp?'<span class="lnk">'+LNIC2+' 2-part combo</span>':'';
+  var scn=rp?'<div class="orow"><span class="rch">\u21a9 Reply</span><i class="av op"></i></div><div class="lbb op">'+lnNm(rp.t)+'</div><div class="lbb me">'+lnNm(l.t)+'</div>'
+    :sp?'<div class="lbb me">'+lnNm(l.t)+'</div><div class="lbb me m2">'+lnNm(sp.t)+'</div>':'<div class="lbb me">'+lnNm(l.t)+'</div>';
+  var note=rp?'Your opponent gets a button to answer!':sp?(l.ro?'Pick the role: Skill, Spell, Flip Spell, Trait or Domain.':'You say both parts, one after the other.'):'';
+  return '<div class="lnb2 '+kind+(cls?' '+cls:'')+'" tabindex="0">'+badge+'<div class="scn">'+scn+'<div class="mrow2"><i class="av me"></i><small>You</small></div></div>'+
+    (note?'<p class="lfx">'+note+'</p>':'')+'<div class="lfoot"><span></span>'+foot+'</div></div>'}
+var LNDAY=15;function lnDay(){var d=new Date().toISOString().slice(0,10),h=2166136261;for(var i=0;i<d.length;i++){h^=d.charCodeAt(i);h=Math.imul(h,16777619)>>>0}
+  var a=LINES.filter(function(l){return !l.x&&!l.f}).slice(),rnd=function(){h=(Math.imul(h^(h>>>15),2246822507)+0x9e3779b9)>>>0;return h/4294967296};
+  for(var k=a.length-1;k>0;k--){var j=Math.floor(rnd()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a.slice(0,LNDAY)}
 function renderLines(){var on=LIVE&&USER&&PROF&&RDY,el=$('shl');if(!el)return;
   var own=function(l){return on&&ownLine(l)};
-  var list=LINES.filter(function(l){return !l.x&&!l.f&&!own(l)}).sort(function(a,b){return (b.r?1:0)-(a.r?1:0)||a.p-b.p});
-  if(!list.length){el.innerHTML='<p class="s lnempty">You own every line. Nice!</p>';return}
-  el.innerHTML='<p class="lnhint">Hover over a line (or tap it) to see how it looks in a game.</p><div class="lnbx">'+list.map(function(l,k){return lnBox(l,k,'<button class="btn p buy" data-bline="'+l.id+'"><span class="cn"></span>'+l.p+'</button>')}).join('')+'</div>'}
+  var day=lnDay(),list=day.filter(function(l){return !own(l)}).sort(function(a,b){return (b.r?2:b.s?1:0)-(a.r?2:a.s?1:0)||a.p-b.p});
+  var nx=new Date();nx.setUTCHours(24,0,0,0);var left=nx-Date.now(),lh=Math.floor(left/36e5),lm=Math.floor(left%36e5/6e4);
+  var top='<p class="lnday"><b>Today\u2019s lines</b> \u00b7 '+list.length+' of '+day.length+' left \u00b7 New lines in '+lh+'h '+lm+'m</p>';
+  if(!list.length){el.innerHTML=top+'<p class="s lnempty">'+(LINES.filter(function(l){return !l.x&&!l.f&&!own(l)}).length?'You bought all of today\u2019s lines. Come back tomorrow for new ones!':'You own every line. Nice!')+'</p>';return}
+  el.innerHTML=top+'<p class="lnhint">Hover over a line (or tap it) to see how it looks in a game.</p><div class="lnbx">'+list.map(function(l,k){return lnBox(l,k,'<button class="btn p buy" data-bline="'+l.id+'"><span class="cn"></span>'+l.p+'</button>')}).join('')+'</div>'}
 window.__colLines=function(){var el=$('cosE');if(!el)return;var on=LIVE&&USER&&PROF;
   var all=LINES.filter(function(l){return !l.x}),mine=all.filter(function(l){return l.f||(on&&ownLine(l))}),rest=all.filter(function(l){return mine.indexOf(l)<0});
-  var srt=function(a,b){return (b.r?1:0)-(a.r?1:0)};mine.sort(srt);rest.sort(srt);
+  var srt=function(a,b){return (b.r?2:b.s?1:0)-(a.r?2:a.s?1:0)};mine.sort(srt);rest.sort(srt);
   var used={};try{for(var sl in DK){if(DK[sl]&&dkNum(DK[sl]))dkEm(DK[sl]).forEach(function(id){used[id]=(used[id]||0)+1})}}catch(e){}
   var h='<p class="lncnt"><b>'+mine.length+'</b> / '+all.length+' lines owned</p><div class="lnbx">'+mine.map(function(l,k){var u=used[l.id];return lnBox(l,k,'<span class="lnown">'+(l.f?'Free':'\u2713 Owned')+(u?' \u00b7 in '+u+' deck'+(u>1?'s':''):'')+'</span>')}).join('')+'</div>';
   if(rest.length)h+='<h3 class="lnh3">Not owned yet</h3><div class="lnbx">'+rest.map(function(l,k){return lnBox(l,k,'<a class="lnget" href="#shop"><span class="cn"></span>'+l.p+' in the Shop</a>','lock')}).join('')+'</div>';
