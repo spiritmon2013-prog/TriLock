@@ -297,7 +297,28 @@ nav a[aria-current=page]{color:var(--yel);background:var(--bg2);box-shadow:inset
 @keyframes wlcPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
 @media (max-height:520px){#wlc .ws small{display:none}#wlc .wsk{margin-top:4px;padding:4px}#wlc .wlgo{display:none}#wlc h2{margin-top:0}#wlc .ws svg{width:30px;height:30px}#wlc .wb{padding:12px 16px 8px}#wlc .wv{margin:0 0 4px}#wlc .wv img{width:52px}#wlc .ws{margin-bottom:10px}#wlc .ws div{padding:6px 4px}#wlc p.wt{margin-bottom:10px;font-size:14px}#wlc .wgo{padding:12px}}
 @media (prefers-reduced-motion:reduce){#wlc *,#wlc{animation:none!important;opacity:1!important}}
-</style></head>
+</style><style id="pkmcss">
+#pkm{position:fixed;inset:0;z-index:9800;background:rgba(5,9,24,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+#pkm .pkm-c{position:relative;background:var(--bg2,#141b33);border:2px solid var(--line,#2a3560);border-radius:22px;padding:22px 20px 18px;width:min(480px,100%);color:var(--tx,#fff);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:pkmIn .25s cubic-bezier(.2,1.2,.4,1)}
+@keyframes pkmIn{from{transform:scale(.85);opacity:0}}
+#pkm h3{margin:0 0 6px;font:900 26px/1.1 sans-serif}
+#pkm .pkm-s{margin:0 0 14px;color:var(--mut,#a9b4d8)}
+#pkm .pkm-s b{color:var(--yel,#ffd23f)}
+#pkm .pkm-g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#pkm .pkm-t{background:rgba(255,255,255,.04);border:2px solid var(--line,#2a3560);border-radius:16px;padding:10px 4px 8px;color:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font:800 14px/1 sans-serif;transition:transform .15s,border-color .15s,background .15s}
+#pkm .pkm-t img{width:54px;height:54px;object-fit:contain;border-radius:50%}
+#pkm .pkm-t:hover{transform:translateY(-2px)}
+#pkm .pkm-t.on{border-color:var(--yel,#ffd23f);background:rgba(255,210,63,.14);transform:translateY(-3px) scale(1.04);box-shadow:0 0 0 3px rgba(255,210,63,.25)}
+#pkm .pkm-m{min-height:1.3em;margin:14px 0 12px;font-weight:700}
+#pkm .pkm-b{display:flex;flex-direction:column;gap:8px}
+#pkm .pkm-b .btn{width:100%;font-size:17px}
+#pkm .pkm-x[disabled]{opacity:.45;cursor:not-allowed}
+#pkm .pkm-n{background:var(--bg2,#141b33);color:var(--tx,#fff);border-color:var(--line,#2a3560)}
+#pkm .pkm-cn{display:inline-block;width:.95em;height:.95em;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3b0,#ffd23f 45%,#b07a00);vertical-align:-.12em;margin:0 3px 0 6px;box-shadow:inset 0 0 0 2px #8a5a00}
+#pkm .pkm-q{position:absolute;top:8px;right:12px;background:none;border:0;color:var(--mut,#a9b4d8);font:700 28px/1 sans-serif;cursor:pointer}
+@media (max-width:420px){#pkm .pkm-t img{width:42px;height:42px}#pkm .pkm-t{font-size:12px}}
+</style>
+</head>
 <body>
 <header>
 <div class="brand"><a class="logo" href="#home" aria-label="TriLock TCG home"><b>Tri</b><b>Lock</b> <b>TCG</b></a><div class="hsub"><a href="#missions" class="hb" id="hbm"><svg class="ico" viewBox="0 0 24 24" width="1.15em" height="1.15em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg> Missions<i id="msb" hidden>0</i></a><a href="#shop" class="hb" id="hbs"><svg class="ico" viewBox="0 0 24 24" width="1.15em" height="1.15em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H7"/><circle cx="9.5" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg> Shop</a><a href="#ranks" class="hb" id="hbr"><svg class="ico" viewBox="0 0 24 24" width="1.15em" height="1.15em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/></svg> Ranks</a><span class="coin" id="hcoin" title="Your coins" hidden><span class="cn" aria-hidden="true"></span><b>0</b></span></div></div>
@@ -756,8 +777,10 @@ var POOLS={C:[],U:[],R:[]};D.forEach(function(c){POOLS[GR[c[0]]||'C'].push(c[0])
 var pcn=document.getElementById('pc');
 document.querySelectorAll('.stack i').forEach(function(i){i.style.backgroundImage='url('+BK+')'});
 function rnd(a){return a[Math.floor(Math.random()*a.length)]}
-function gen(){var sl=['C','C','C','U','U','R'];if(Math.random()<0.2)sl[4]='R';var used={},out=[];
-  sl.forEach(function(r){var id,g=0;do{id=rnd(POOLS[r])}while(used[id]&&++g<99);used[id]=1;out.push(id)});return out}
+var ARC={};D.forEach(function(c){ARC[c[0]]=c[4]});
+var BOOST=0.3,BCOST=100;/* pack boost: every card gets an extra BOOST chance to come from the chosen archetype; costs BCOST coins */
+function gen(b){var sl=['C','C','C','U','U','R'];if(Math.random()<0.2)sl[4]='R';var used={},out=[];
+  sl.forEach(function(r){var id,g=0,P=POOLS[r];if(b&&Math.random()<BOOST){var f=P.filter(function(x){return ARC[x]===b});if(f.length)P=f}do{id=rnd(P)}while(used[id]&&++g<99);used[id]=1;out.push(id)});return out}
 function fmt(ms){var s=Math.max(0,Math.ceil(ms/1e3));return[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(function(x){return String(x).padStart(2,'0')}).join(':')}
 function tick(){if(LIVE&&(!USER||!RDY))return;var n=Date.now(),b4=PK.packs,n4=PK.next;
   if(PK.packs>=MAXP)PK.next=null;else{if(!PK.next)PK.next=n+H;while(PK.packs<MAXP&&n>=PK.next){PK.packs++;PK.next+=H}if(PK.packs>=MAXP)PK.next=null}
@@ -773,8 +796,32 @@ function showPack(cs){
     return '<button class="cd '+g+'" aria-label="Flip card"><span class="in"><span class="bk" style="background-image:url('+BK+')"></span><span class="fr"><img alt="'+esc(nm[c.id])+'" src="'+TH[c.id]+'">'+(c.nw?'<b class="nw">NEW</b>':c.dup>1?'<b class="nw d">x'+c.dup+'</b>':'')+'</span></span></button>'}).join('');
   var n=function(g){return cs.filter(function(c){return(GR[c.id]||'C')===g}).length};
   document.getElementById('pks').textContent=n('R')+' Rare \u00b7 '+n('U')+' Uncommon \u00b7 '+n('C')+' Common'+(cs.some(function(c){return c.nw})?' \u00b7 '+cs.filter(function(c){return c.nw}).length+' new':'')}
-document.getElementById('pko').onclick=function(){if(PK.packs<1)return;if(PK.packs>=MAXP)PK.next=Date.now()+H;PK.packs--;
-  var cs=gen().map(function(id){var had=PK.owned[id]||0;PK.owned[id]=had+1;return{id:id,nw:!had,dup:had+1}});PK.opened++;psave(cs.map(function(c){return c.id}));try{msCount('p')}catch(e){}showPack(cs);tick();if(window.__packFx){try{window.__packFx(cs)}catch(e){pcn.querySelectorAll('.cd').forEach(function(c){c.classList.add('open')})}}};
+function openPack(b){if(PK.packs<1)return;if(PK.packs>=MAXP)PK.next=Date.now()+H;PK.packs--;
+  var cs=gen(b).map(function(id){var had=PK.owned[id]||0;PK.owned[id]=had+1;return{id:id,nw:!had,dup:had+1}});PK.opened++;psave(cs.map(function(c){return c.id}));try{msCount('p')}catch(e){}showPack(cs);tick();if(window.__packFx){try{window.__packFx(cs)}catch(e){pcn.querySelectorAll('.cd').forEach(function(c){c.classList.add('open')})}}}
+function packMenu(){var old=document.getElementById('pkm');if(old)old.remove();
+  var on=!!(LIVE&&USER&&PROF&&DBR&&RDY),coins=on?(PROF.coins||0):0,sel=null;
+  var AR=[['Wild','Wildcard'],['Sea','Sea'],['Land','Land'],['Sky','Sky']];
+  function ic(a){var i=document.querySelector('img.ri[alt="'+a+'"]');return i?i.src:''}
+  var m=document.createElement('div');m.id='pkm';m.setAttribute('role','dialog');m.setAttribute('aria-label','Open a pack');
+  m.innerHTML='<div class="pkm-c"><h3>Open a pack</h3><p class="pkm-s">Boost an Archetype: every card gets <b>+'+Math.round(BOOST*100)+'%</b> chance to be from it.</p><div class="pkm-g">'+
+    AR.map(function(a){return '<button type="button" class="pkm-t" data-a="'+a[0]+'"><img alt="" src="'+ic(a[1])+'"><span>'+a[1]+'</span></button>'}).join('')+
+    '</div><p class="pkm-m"></p><div class="pkm-b"><button type="button" class="btn p pkm-x">Boost and open <span class="pkm-cn"></span>'+BCOST+'</button><button type="button" class="btn pkm-n">Open without boost</button></div><button type="button" class="pkm-q" aria-label="Close">\u00d7</button></div>';
+  document.body.appendChild(m);
+  var bx=m.querySelector('.pkm-x'),msg2=m.querySelector('.pkm-m');
+  function upd(){m.querySelectorAll('.pkm-t').forEach(function(t){t.classList.toggle('on',t.getAttribute('data-a')===sel)});
+    var ok=on&&sel&&coins>=BCOST;bx.disabled=!ok;
+    msg2.textContent=!on?'Sign in to use coins for a boost.':coins<BCOST?'You have '+coins+' coins. You need '+(BCOST-coins)+' more for a boost.':!sel?'Pick an Archetype to boost. You have '+coins+' coins.':'Boost '+(sel==='Wild'?'Wildcard':sel)+' for '+BCOST+' coins. You have '+coins+'.'}
+  function close(){m.remove();document.removeEventListener('keydown',esc2)}
+  function esc2(e){if(e.key==='Escape')close()}
+  document.addEventListener('keydown',esc2);
+  m.querySelectorAll('.pkm-t').forEach(function(t){t.onclick=function(){var a=t.getAttribute('data-a');sel=sel===a?null:a;upd()}});
+  m.onclick=function(e){if(e.target===m)close()};m.querySelector('.pkm-q').onclick=close;
+  m.querySelector('.pkm-n').onclick=function(){close();openPack(null)};
+  bx.onclick=function(){if(bx.disabled)return;var b=sel;close();PROF.coins=(PROF.coins||0)-BCOST;
+    DBR.update({coins:PROF.coins}).then(function(){try{window.__coinSfx&&window.__coinSfx()}catch(e){}},function(){msg('Could not save your coins. Check your connection.')});
+    try{msBadge()}catch(e){}openPack(b)};
+  upd()}
+document.getElementById('pko').onclick=function(){if(PK.packs<1)return;packMenu()};
  window.__pk={TH:TH,GR:GR,nm:nm,BK:BK,left:function(){return PK.packs},open:function(){var b=document.getElementById('pko');if(b&&!b.disabled)b.click()},after:function(){pcn.querySelectorAll('.cd').forEach(function(c){c.classList.add('open')})}};
 pcn.onclick=function(e){var c=e.target.closest('.cd');if(c)c.classList.toggle('open')};
 document.getElementById('pka').onclick=function(){pcn.querySelectorAll('.cd').forEach(function(c,i){setTimeout(function(){c.classList.add('open')},i*180)})};
