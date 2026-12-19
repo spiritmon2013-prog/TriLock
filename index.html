@@ -364,6 +364,14 @@ nav a[aria-current=page]{color:var(--yel);background:var(--bg2);box-shadow:inset
 @media (max-width:460px){.lnb2.duo{grid-column:auto}}
 @media (prefers-reduced-motion:reduce){.lnb2 *{animation:none!important}.lnb2 .rch{opacity:0}}
 .emo small{display:inline-block;margin-left:4px;padding:2px 6px;border-radius:8px;background:linear-gradient(90deg,#ffd23f,#ff9bd2);color:#2a0b2e;font-size:10px;font-weight:900;text-transform:uppercase}
+
+.lncnt{margin:4px 0 10px;color:var(--mut)}.lncnt b{color:var(--yel);font-size:18px}
+.lnh3{margin:22px 0 4px}
+.lnown{font-weight:800;font-size:13px;color:#7cf3a0;white-space:nowrap}
+.lnget{font-weight:800;font-size:13px;color:var(--yel);text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.lnget .cn{display:inline-block;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3b0,#ffd23f 45%,#b07a00)}
+.lnb2.lock .scn{filter:grayscale(.85) brightness(.75)}.lnb2.lock{opacity:.85}
+#cosE .lnbx{display:grid}
 </style>
 </head>
 <body>
@@ -456,7 +464,7 @@ nav a[aria-current=page]{color:var(--yel);background:var(--bg2);box-shadow:inset
 
 <section class="view" id="v-cards">
 <h1>Collection</h1>
-<div class="seg ctabs" role="tablist" aria-label="Collection sections"><button class="on" data-ct="C" role="tab">Cards</button><button data-ct="B" role="tab">Card backs</button><button data-ct="D" role="tab">Dice</button><button data-ct="X" role="tab">Deck boxes</button></div>
+<div class="seg ctabs" role="tablist" aria-label="Collection sections"><button class="on" data-ct="C" role="tab">Cards</button><button data-ct="B" role="tab">Card backs</button><button data-ct="D" role="tab">Dice</button><button data-ct="X" role="tab">Deck boxes</button><button data-ct="E" role="tab">Emote lines</button></div>
 <div id="colC">
 <p>Cards you own show in color, cards you have seen show in gray, and the rest stay hidden until you find them.</p>
 <div class="row" id="mrow"><span class="seg" role="group" aria-label="Preview mode"><button id="m1" class="on">Starter preview</button><button id="m2">Show everything</button></span><span class="tag" style="margin:0">Preview only, no account yet</span></div>
@@ -468,7 +476,7 @@ nav a[aria-current=page]{color:var(--yel);background:var(--bg2);box-shadow:inset
 </div>
 <div id="colB" hidden><p>The card backs you own. To use one, pick it for a deck in the <a href="#decks" style="color:var(--yel)">deck builder</a>.</p><div class="cos" id="cosB"></div></div>
 <div id="colD" hidden><div class="dv" id="dv"><div class="dvs"><div class="dvc" data-k="T"></div><small>Type die</small></div><div class="dvs"><div class="dvc" data-k="N"></div><small>Number die</small></div><div class="dvb"><b id="dvn">Tri Dice</b><span>Drag a die to turn it.</span><button class="btn p" id="dvr" style="padding:8px 20px">Roll</button><span id="dvo" class="dvo" aria-live="polite"></span></div></div><p>The dice you own. To use them, pick them for a deck in the <a href="#decks" style="color:var(--yel)">deck builder</a>.</p><div class="cos" id="cosD"></div></div>
-<div id="colX" hidden><p>The deck boxes you own. To use one, pick it for a deck in the <a href="#decks" style="color:var(--yel)">deck builder</a>. Your ace card sticks out of the top.</p><div class="cos" id="cosX"></div></div>
+<div id="colX" hidden><p>The deck boxes you own. To use one, pick it for a deck in the <a href="#decks" style="color:var(--yel)">deck builder</a>. Your ace card sticks out of the top.</p><div class="cos" id="cosX"></div></div> <div id="colE" hidden><p>The emote lines you own. Each deck can carry up to 7: pick them in the <a href="#decks" style="color:var(--yel)">deck builder</a>. Hover over a line (or tap it) to see how it looks in a game.</p><div id="cosE"></div></div>
 <p id="cosm" role="status" style="color:var(--yel);margin:10px 0 0"></p>
 </section>
 <div id="zc" role="dialog" aria-label="Card zoom"><img alt=""><div class="zi"></div></div>
@@ -724,7 +732,7 @@ window.addEventListener('hashchange',function(){var d=document.getElementById('c
 
 document.querySelector('.ctabs').onclick=function(e){var b=e.target.closest('button[data-ct]');if(!b)return;var t=b.dataset.ct;
   this.querySelectorAll('button').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});
-  ['C','B','D','X'].forEach(function(k){document.getElementById('col'+k).hidden=k!==t});dvShow(t==='D');document.getElementById('cosm').textContent='';if(t!=='C')renderCos()};
+  ['C','B','D','X','E'].forEach(function(k){document.getElementById('col'+k).hidden=k!==t});dvShow(t==='D');document.getElementById('cosm').textContent='';if(t==='E'){try{window.__colLines()}catch(e){}}else if(t!=='C')renderCos()};
 
 function setMode(m){mode=m;document.getElementById('m1').classList.toggle('on',m===1);document.getElementById('m2').classList.toggle('on',m===2);render()}
 document.getElementById('m1').onclick=function(){setMode(1)};document.getElementById('m2').onclick=function(){setMode(2)};
@@ -1173,19 +1181,25 @@ var LINES=[{id:'hi',t:'Hello!',f:1},{id:'imp',t:'Impressive!',f:1},{id:'gg',t:'G
  {id:'once',t:'Just this once!',x:1},{id:'nmr',t:'{OP}!!!',x:1}];
 function ownLine(l){return !!(l.f||(PROF&&PROF.cos&&PROF.cos['l_'+l.id]))}
 var LF='sale',LX=false;
+var LNIC2='<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h11v7H7l-4 3z"/><path d="M10 14v2h7l4 3V9h-3"/></svg>';
+function lnNm(t){return esc(t.replace('{op}','<Opponent>').replace('{OP}','YOUR NAME'))}
+function lnBox(l,k,foot,cls){var rp=l.r&&LINES.filter(function(x){return x.id===l.r})[0],c=['c1','c2','c3','c4'][k%4];
+  return '<div class="lnb2 '+(rp?'duo':c)+(cls?' '+cls:'')+'" tabindex="0">'+(rp?'<span class="lnk">'+LNIC2+' 2-part line</span>':'')+
+    '<div class="scn">'+(rp?'<div class="orow"><span class="rch">\u21a9 Reply</span><i class="av op"></i></div><div class="lbb op">'+lnNm(rp.t)+'</div>':'')+
+    '<div class="lbb me">'+lnNm(l.t)+'</div><div class="mrow2"><i class="av me"></i><small>You</small></div></div>'+
+    '<div class="lfoot">'+(rp?'<span class="lfx">Your opponent gets a button to answer you!</span>':'<span></span>')+foot+'</div></div>'}
 function renderLines(){var on=LIVE&&USER&&PROF&&RDY,el=$('shl');if(!el)return;
-  var nm=function(t){return esc(t.replace('{op}','<Opponent>').replace('{OP}','YOUR NAME'))};
   var own=function(l){return on&&ownLine(l)};
   var list=LINES.filter(function(l){return !l.x&&!l.f&&!own(l)}).sort(function(a,b){return (b.r?1:0)-(a.r?1:0)||a.p-b.p});
   if(!list.length){el.innerHTML='<p class="s lnempty">You own every line. Nice!</p>';return}
-  var ic2='<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h11v7H7l-4 3z"/><path d="M10 14v2h7l4 3V9h-3"/></svg>';
-  el.innerHTML='<p class="lnhint">Hover over a line (or tap it) to see how it looks in a game.</p><div class="lnbx">'+list.map(function(l,k){var rp=l.r&&LINES.filter(function(x){return x.id===l.r})[0],c=['c1','c2','c3','c4'][k%4];
-    return '<div class="lnb2 '+(rp?'duo':c)+'" tabindex="0">'+(rp?'<span class="lnk">'+ic2+' 2-part line</span>':'')+
-      '<div class="scn">'+(rp?'<div class="orow"><span class="rch">\u21a9 Reply</span><i class="av op"></i></div><div class="lbb op">'+nm(rp.t)+'</div>':'')+
-      '<div class="lbb me">'+nm(l.t)+'</div><div class="mrow2"><i class="av me"></i><small>You</small></div></div>'+
-      '<div class="lfoot">'+(rp?'<span class="lfx">Your opponent gets a button to answer you!</span>':'<span></span>')+'<button class="btn p buy" data-bline="'+l.id+'"><span class="cn"></span>'+l.p+'</button></div></div>'}).join('')+'</div>'}
-document.addEventListener('click',function(e){var b=e.target.closest('.lnb2');if(!b||e.target.closest('.buy'))return;b.classList.remove('pl');void b.offsetWidth;b.classList.add('pl');clearTimeout(b._pt);b._pt=setTimeout(function(){b.classList.remove('pl')},2600)});
-document.addEventListener('click',function(e){var t=e.target.closest('[data-lf]');if(t){LF=t.dataset.lf;LX=false;renderLines();return}var x=e.target.closest('[data-lx]');if(x){LX=!LX;renderLines()}});
+  el.innerHTML='<p class="lnhint">Hover over a line (or tap it) to see how it looks in a game.</p><div class="lnbx">'+list.map(function(l,k){return lnBox(l,k,'<button class="btn p buy" data-bline="'+l.id+'"><span class="cn"></span>'+l.p+'</button>')}).join('')+'</div>'}
+window.__colLines=function(){var el=$('cosE');if(!el)return;var on=LIVE&&USER&&PROF;
+  var all=LINES.filter(function(l){return !l.x}),mine=all.filter(function(l){return l.f||(on&&ownLine(l))}),rest=all.filter(function(l){return mine.indexOf(l)<0});
+  var srt=function(a,b){return (b.r?1:0)-(a.r?1:0)};mine.sort(srt);rest.sort(srt);
+  var used={};try{for(var sl in DK){if(DK[sl]&&dkNum(DK[sl]))dkEm(DK[sl]).forEach(function(id){used[id]=(used[id]||0)+1})}}catch(e){}
+  var h='<p class="lncnt"><b>'+mine.length+'</b> / '+all.length+' lines owned</p><div class="lnbx">'+mine.map(function(l,k){var u=used[l.id];return lnBox(l,k,'<span class="lnown">'+(l.f?'Free':'\u2713 Owned')+(u?' \u00b7 in '+u+' deck'+(u>1?'s':''):'')+'</span>')}).join('')+'</div>';
+  if(rest.length)h+='<h3 class="lnh3">Not owned yet</h3><div class="lnbx">'+rest.map(function(l,k){return lnBox(l,k,'<a class="lnget" href="#shop"><span class="cn"></span>'+l.p+' in the Shop</a>','lock')}).join('')+'</div>';
+  el.innerHTML=h};
 function buyLine(id){var l=null;LINES.forEach(function(x){if(x.id===id)l=x});if(!l||l.f)return;if(!(LIVE&&USER&&PROF&&DBR&&RDY)){$('shm').textContent='Sign in to buy things in the Shop.';return}
   if(ownLine(l))return;if((PROF.coins||0)<l.p){$('shm').textContent='You need '+(l.p-(PROF.coins||0))+' more coins. Finish missions to earn them.';return}
   if(!confirm('Buy the line "'+l.t.replace('{op}','<Opponent>')+'" for '+l.p+' coins?'))return;
