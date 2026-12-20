@@ -391,6 +391,13 @@ nav a[aria-current=page]{color:var(--yel);background:var(--bg2);box-shadow:inset
 .lnb2.solo:hover .av.me,.lnb2.solo:focus .av.me,.lnb2.solo.pl .av.me{animation:lnAv .3s ease-out .12s,lnAv .3s ease-out 1.28s}
 .emo small.so{background:linear-gradient(90deg,#7cf3a0,#5aa0ff);color:#062236}
 .lnday{margin:2px 0 6px;color:var(--mut);font-size:14px}.lnday b{color:var(--yel)}
+
+.lntl{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px;grid-column:1/-1}
+.lntl .lnq{flex:1 1 200px;min-width:150px;padding:9px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg2);color:var(--tx);font:700 15px sans-serif}
+.lntl .lnq:focus{outline:none;border-color:var(--yel)}
+.lntl select{padding:9px 10px;border-radius:12px;border:2px solid var(--line);background:var(--bg2);color:var(--tx);font:700 14px sans-serif}
+.lnnone{color:var(--mut);margin:8px 0}
+.lnb2[hidden],.emo[hidden],.lnbx[hidden],.emg[hidden],.lnh3[hidden],.lnnone[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -954,10 +961,11 @@ var EMAX=7;function dkEm(d){var a=(d&&d.em)?d.em:LINES.filter(function(l){return
 function emOpen(){CPK='E';var d=dget(),cur=dkEm(d),on=LIVE&&USER&&PROF;
   var nm=function(t){return esc(t.replace('{op}','<Opponent>').replace('{OP}','YOUR NAME').replace('{role}','Skill'))};
   var ls=LINES.filter(function(l){return !l.x&&(l.f||(on&&ownLine(l)))});
-  var h='<p class="emh">Pick up to <b>'+EMAX+'</b> lines to carry with this deck. <span id="emc">'+cur.length+' / '+EMAX+'</span></p><div class="emg">'+
-    ls.map(function(l){var sel=cur.indexOf(l.id)>=0;return '<button type="button" class="emo'+(sel?' on':'')+'" data-em="'+l.id+'">'+nm(l.t)+(l.r?' <small>Opponent answers</small>':l.s?' <small class="so">2-part</small>':'')+'</button>'}).join('')+'</div>'+
+  var h='<p class="emh">Pick up to <b>'+EMAX+'</b> lines to carry with this deck. <span id="emc">'+cur.length+' / '+EMAX+'</span></p>'+lnTools('cpmg')+'<div class="emg">'+
+    ls.map(function(l){var sel=cur.indexOf(l.id)>=0;var sp2=l.s&&LINES.filter(function(x){return x.id===l.s})[0],rp2=l.r&&LINES.filter(function(x){return x.id===l.r})[0],tx=(l.t+' '+(sp2?sp2.t:'')+' '+(rp2?rp2.t:'')).replace('{op}','opponent').replace('{OP}','your name').replace('{role}','skill spell flip trait domain').toLowerCase();
+      return '<button type="button" class="emo'+(sel?' on':'')+'" data-em="'+l.id+'" data-kind="'+(l.r?'opp':l.s?'combo':l.f?'free':'single')+'" data-own="1" data-txt="'+esc(tx)+'">'+nm(l.t)+(l.r?' <small>Opponent answers</small>':l.s?' <small class="so">2-part</small>':'')+'</button>'}).join('')+'</div>'+
     (ls.length<LINES.filter(function(l){return !l.x}).length?'<p class="emh2"><a href="#shop" data-emshop="1">Get more lines in the Shop</a></p>':'');
-  $('cpmt').textContent='Choose emote lines';$('cpmg').innerHTML=h;$('cpm').hidden=false}
+  $('cpmt').textContent='Choose emote lines';$('cpmg').innerHTML=h;$('cpm').hidden=false;lnApply('cpmg')}
 var CPK=null;function cpOpen(k){if(k==='E')return emOpen();CPK=k;var d=dget(),T={B:'Choose a card back',D:'Choose dice',X:'Choose a deck box'},h='';
   if(k==='X'){var cur=boxOf(d.box).id;BOXES.forEach(function(b){var dd={cards:d.cards,ace:d.ace,box:b.id},ow=ownBox(b.id);h+='<button type="button" class="cpo'+(b.id===cur?' on':'')+(ow?'':' no')+'" data-id="'+b.id+'"'+(ow?'':' data-lock="1"')+'><span class="pvb">'+boxHTML(dd,130,dkNum(d)?null:BK)+'</span><b>'+esc(b.n)+'</b><small>'+(b.id===cur?'Selected':ow?'Owned':esc(boxHow(b)))+'</small></button>'})}
   else if(k==='D'){var cd=parseDice(d.dice);['T','N'].forEach(function(part){h+='<h4 class="cps">'+(part==='T'?'Type die <small>(Nila / Ralka / Hema rolls)</small>':'Number die <small>(1\u20136 rolls)</small>')+'</h4>';
@@ -1214,8 +1222,20 @@ function lnBox(l,k,foot,cls){var rp=l.r&&LINES.filter(function(x){return x.id===
   var scn=rp?'<div class="orow"><span class="rch">\u21a9 Reply</span><i class="av op"></i></div><div class="lbb op">'+lnNm(rp.t)+'</div><div class="lbb me">'+lnNm(l.t)+'</div>'
     :sp?'<div class="lbb me">'+lnNm(l.t)+'</div><div class="lbb me m2">'+lnNm(sp.t)+'</div>':'<div class="lbb me">'+lnNm(l.t)+'</div>';
   var note=rp?'Your opponent gets a button to answer!':sp?(l.ro?'Pick the role: Skill, Spell, Flip Spell, Trait or Domain.':'You say both parts, one after the other.'):'';
-  return '<div class="lnb2 '+kind+(cls?' '+cls:'')+'" tabindex="0">'+badge+'<div class="scn">'+scn+'<div class="mrow2"><i class="av me"></i><small>You</small></div></div>'+
+  var txt=(l.t+' '+(rp?rp.t:'')+' '+(sp?sp.t:'')).replace('{op}','opponent').replace('{OP}','your name').replace('{role}','skill spell flip trait domain').toLowerCase();
+  return '<div class="lnb2 '+kind+(cls?' '+cls:'')+'" tabindex="0" data-kind="'+(rp?'opp':sp?'combo':l.f?'free':'single')+'" data-own="'+(cls==='lock'?0:1)+'" data-txt="'+esc(txt)+'">'+badge+'<div class="scn">'+scn+'<div class="mrow2"><i class="av me"></i><small>You</small></div></div>'+
     (note?'<p class="lfx">'+note+'</p>':'')+'<div class="lfoot"><span></span>'+foot+'</div></div>'}
+var LQ={};
+function lnTools(id,own){var q=LQ[id]||(LQ[id]={q:'',k:'',o:''});
+  return '<div class="lntl" data-for="'+id+'"><input type="search" class="lnq" placeholder="Search lines" aria-label="Search lines" value="'+esc(q.q)+'">'+
+    '<select class="lnk2" aria-label="Kind of line">'+[['','All kinds'],['single','Single lines'],['opp','Opponent answers'],['combo','2-part combos'],['free','Free']].map(function(o){return '<option value="'+o[0]+'"'+(q.k===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select>'+
+    (own?'<select class="lno" aria-label="Owned">'+[['','Owned and not owned'],['1','Owned'],['0','Not owned']].map(function(o){return '<option value="'+o[0]+'"'+(q.o===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select>':'')+'</div>'}
+function lnApply(id){var root=document.getElementById(id),q=LQ[id];if(!root||!q)return;var words=q.q.toLowerCase().trim().split(/\s+/).filter(Boolean),n=0;
+  root.querySelectorAll('[data-kind]').forEach(function(b){var ok=(!q.k||b.dataset.kind===q.k)&&(!q.o||b.dataset.own===q.o)&&words.every(function(w){return (b.dataset.txt||'').indexOf(w)>=0});b.hidden=!ok;if(ok)n++});
+  root.querySelectorAll('.lnbx,.emg').forEach(function(g){var any=!!g.querySelector('[data-kind]:not([hidden])');g.hidden=!any;var h=g.previousElementSibling;if(h&&h.classList.contains('lnh3'))h.hidden=!any});
+  var e=root.querySelector('.lnnone');if(!e){e=document.createElement('p');e.className='lnnone';e.textContent='No lines match. Try other words or another filter.';var tl=root.querySelector('.lntl');if(tl)tl.after(e);else root.prepend(e)}e.hidden=!!n||!root.querySelector('[data-kind]')}
+document.addEventListener('input',function(e){var t=e.target.closest('.lntl');if(!t)return;var id=t.dataset.for,q=LQ[id]||(LQ[id]={q:'',k:'',o:''});q.q=t.querySelector('.lnq').value;q.k=t.querySelector('.lnk2').value;var o=t.querySelector('.lno');q.o=o?o.value:'';lnApply(id)});
+document.addEventListener('change',function(e){var t=e.target.closest('.lntl');if(!t)return;var id=t.dataset.for,q=LQ[id]||(LQ[id]={q:'',k:'',o:''});q.k=t.querySelector('.lnk2').value;var o=t.querySelector('.lno');q.o=o?o.value:'';lnApply(id)});
 var LNDAY=15;function lnDay(){var d=new Date().toISOString().slice(0,10),h=2166136261;for(var i=0;i<d.length;i++){h^=d.charCodeAt(i);h=Math.imul(h,16777619)>>>0}
   var a=LINES.filter(function(l){return !l.x&&!l.f}).slice(),rnd=function(){h=(Math.imul(h^(h>>>15),2246822507)+0x9e3779b9)>>>0;return h/4294967296};
   for(var k=a.length-1;k>0;k--){var j=Math.floor(rnd()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a.slice(0,LNDAY)}
@@ -1225,14 +1245,14 @@ function renderLines(){var on=LIVE&&USER&&PROF&&RDY,el=$('shl');if(!el)return;
   var nx=new Date();nx.setUTCHours(24,0,0,0);var left=nx-Date.now(),lh=Math.floor(left/36e5),lm=Math.floor(left%36e5/6e4);
   var top='<p class="lnday"><b>Today\u2019s lines</b> \u00b7 '+list.length+' of '+day.length+' left \u00b7 New lines in '+lh+'h '+lm+'m</p>';
   if(!list.length){el.innerHTML=top+'<p class="s lnempty">'+(LINES.filter(function(l){return !l.x&&!l.f&&!own(l)}).length?'You bought all of today\u2019s lines. Come back tomorrow for new ones!':'You own every line. Nice!')+'</p>';return}
-  el.innerHTML=top+'<p class="lnhint">Hover over a line (or tap it) to see how it looks in a game.</p><div class="lnbx">'+list.map(function(l,k){return lnBox(l,k,'<button class="btn p buy" data-bline="'+l.id+'"><span class="cn"></span>'+l.p+'</button>')}).join('')+'</div>'}
+  el.innerHTML=top+lnTools('shl')+'<p class="lnhint">Hover over a line (or tap it) to see how it looks in a game.</p><div class="lnbx">'+list.map(function(l,k){return lnBox(l,k,'<button class="btn p buy" data-bline="'+l.id+'"><span class="cn"></span>'+l.p+'</button>')}).join('')+'</div>';lnApply('shl')}
 window.__colLines=function(){var el=$('cosE');if(!el)return;var on=LIVE&&USER&&PROF;
   var all=LINES.filter(function(l){return !l.x}),mine=all.filter(function(l){return l.f||(on&&ownLine(l))}),rest=all.filter(function(l){return mine.indexOf(l)<0});
   var srt=function(a,b){return (b.r?2:b.s?1:0)-(a.r?2:a.s?1:0)};mine.sort(srt);rest.sort(srt);
   var used={};try{for(var sl in DK){if(DK[sl]&&dkNum(DK[sl]))dkEm(DK[sl]).forEach(function(id){used[id]=(used[id]||0)+1})}}catch(e){}
-  var h='<p class="lncnt"><b>'+mine.length+'</b> / '+all.length+' lines owned</p><div class="lnbx">'+mine.map(function(l,k){var u=used[l.id];return lnBox(l,k,'<span class="lnown">'+(l.f?'Free':'\u2713 Owned')+(u?' \u00b7 in '+u+' deck'+(u>1?'s':''):'')+'</span>')}).join('')+'</div>';
+  var h='<p class="lncnt"><b>'+mine.length+'</b> / '+all.length+' lines owned</p>'+lnTools('cosE',1)+'<div class="lnbx">'+mine.map(function(l,k){var u=used[l.id];return lnBox(l,k,'<span class="lnown">'+(l.f?'Free':'\u2713 Owned')+(u?' \u00b7 in '+u+' deck'+(u>1?'s':''):'')+'</span>')}).join('')+'</div>';
   if(rest.length)h+='<h3 class="lnh3">Not owned yet</h3><div class="lnbx">'+rest.map(function(l,k){return lnBox(l,k,'<a class="lnget" href="#shop"><span class="cn"></span>'+l.p+' in the Shop</a>','lock')}).join('')+'</div>';
-  el.innerHTML=h};
+  el.innerHTML=h;lnApply('cosE')};
 function buyLine(id){var l=null;LINES.forEach(function(x){if(x.id===id)l=x});if(!l||l.f)return;if(!(LIVE&&USER&&PROF&&DBR&&RDY)){$('shm').textContent='Sign in to buy things in the Shop.';return}
   if(ownLine(l))return;if((PROF.coins||0)<l.p){$('shm').textContent='You need '+(l.p-(PROF.coins||0))+' more coins. Finish missions to earn them.';return}
   if(!confirm('Buy the line "'+l.t.replace('{op}','<Opponent>')+'" for '+l.p+' coins?'))return;
