@@ -4921,7 +4921,7 @@ setInterval(fix,250)})();</script>
    decks / discard and Domains in thin side columns, Mana Zones open from the diamond button */
 @media (orientation:portrait) and (max-width:760px){
 html body.play .ar.mat{
- --T:min(calc((100vw - 28px)/4.12),calc((100dvh - 290px)/6.3));
+ --T:min(calc((100vw - 46px)/4.12),calc((100dvh - 290px)/6.3));
  --R:calc(var(--T)*1.435)!important;--H:calc(var(--R)*.96)!important;
  --S:calc(var(--W)*.56);
  display:grid!important;grid-template-columns:var(--S) minmax(0,1fr) var(--S)!important;
@@ -4946,7 +4946,7 @@ html body.play:not(.mzo) .ar.mat .g-omn,html body.play:not(.mzo) .ar.mat .g-mmn{
 html body.play .ar.mat .g-omn,html body.play .ar.mat .g-mmn{min-height:0!important}
 /* field: 3 in front, 2 behind */
 html body.play .ar.mat .zfd{height:auto!important;padding:0!important}
-html body.play .ar.mat .zfd .lane{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-auto-rows:var(--H)!important;gap:6px 0!important;width:100%!important;height:auto!important;padding:0!important;margin:0!important;justify-items:center;align-items:center}
+html body.play .ar.mat .zfd .lane{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-auto-rows:var(--H)!important;gap:10px 4px!important;width:100%!important;height:auto!important;padding:0!important;margin:0!important;justify-items:center;align-items:center}
 html body.play .ar.mat .zfd .lane>*{grid-column:span 2;width:var(--W)!important;height:var(--H)!important;min-width:0!important;min-height:0!important;margin:0!important;max-width:none!important;flex:none!important}
 html body.play .ar.mat .g-mfd .lane>:nth-child(-n+3){grid-row:1}
 html body.play .ar.mat .g-mfd .lane>:nth-child(4){grid-area:2/2/3/4!important}
