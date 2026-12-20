@@ -4897,7 +4897,7 @@ function tick(){var on=document.body.classList.contains('play');var r=document.b
  ['me','op'].forEach(function(s){var d=el[s]||(el[s]=mk(s)),b=document.querySelector('.pbg.'+s+'.vis .pa');if(!on||!b||v[s]===undefined){d.classList.remove('vis');return}
   var r=b.getBoundingClientRect();d.classList.add('vis');var bb=d.querySelector('b');if(bb.textContent!==String(v[s]))bb.textContent=v[s];if(s==='op'){var nm=document.querySelector('.pbg.op b'),ni=d.querySelector('.nm');if(nm&&ni&&ni.textContent!==nm.textContent)ni.textContent=nm.textContent}
   var w=d.offsetWidth,h=d.offsetHeight;d.style.top=(r.top+r.height/2-h/2)+'px';var ph=innerHeight<=520,gp=ph?4:8,L=s==='me'?r.right+gp:r.left-gp-w;if(s==='op'){var xo=document.querySelectorAll('.mat .xm'),zt=document.querySelector('.mat .zmn');if(xo.length&&zt){var xr=xo[0].getBoundingClientRect();if(xr.left>zt.getBoundingClientRect().left&&L<xr.right+4)L=xr.right+4}}d.style.left=L+'px';
-  if(window.__PT&&__PT()){if(s==='me'){d.style.left=Math.max(4,r.left+r.width/2-w/2)+'px';d.style.top=(r.bottom+4)+'px'}else{d.style.left=(r.right+6)+'px'}}
+  if(window.__PT&&__PT()){if(s==='me'){d.style.left=Math.max(4,r.left+r.width/2-w/2)+'px';d.style.top=(r.bottom+4)+'px'}else{d.style.left=(r.left-6-w)+'px'}}
   if(last[s]!==undefined&&v[s]<last[s]){d.classList.remove('hit');void d.offsetWidth;d.classList.add('hit')}last[s]=v[s]})}
 setInterval(tick,200)})();</script>
 <script id="mzcjs">/* simple mana summary in the Mana Zone label: free / total for each Type */
@@ -4921,25 +4921,25 @@ setInterval(fix,250)})();</script>
    decks / discard and Domains in thin side columns, Mana Zones open from the diamond button */
 @media (orientation:portrait) and (max-width:760px){
 html body.play .ar.mat{
- --T:min(calc((100vw - 46px)/4.5),calc((100dvh - 276px)/7.4));
+ --T:min(calc((100vw - 28px)/4.12),calc((100dvh - 290px)/6.3));
  --R:calc(var(--T)*1.435)!important;--H:calc(var(--R)*.96)!important;
- --S:calc(var(--W)*.72);
+ --S:calc(var(--W)*.56);
  display:grid!important;grid-template-columns:var(--S) minmax(0,1fr) var(--S)!important;
  grid-template-rows:0 auto auto auto auto auto auto auto!important;
- gap:4px 5px!important;margin:58px 5px 0!important;padding:6px 5px!important;
- border-radius:22px!important;box-sizing:border-box!important;width:auto!important;max-width:none!important;min-height:0!important}
+ gap:4px 4px!important;margin:56px 4px 0!important;padding:4px 3px!important;
+ border-radius:18px!important;border:1px solid rgba(255,210,63,.35)!important;outline:0!important;box-shadow:none!important;box-sizing:border-box!important;width:auto!important;max-width:none!important;min-height:0!important}
 html body.play .ar.mat>div{min-width:0!important}
 html body.play .ar.mat .g-ohr{grid-area:1/1/2/4!important;height:0!important;overflow:visible}
 html body.play .ar.mat .g-omn{grid-area:2/2!important}
-html body.play .ar.mat .g-oxl{grid-area:2/3!important;justify-self:center!important;align-self:center!important}
-html body.play .ar.mat .g-odk{grid-area:3/1/5/2!important}
+html body.play .ar.mat .g-oxl{grid-area:2/1/3/4!important;justify-self:end!important;align-self:center!important}
+html body.play .ar.mat .g-odk{grid-area:3/1/4/4!important}
 html body.play .ar.mat .g-ofd{grid-area:3/2/5/3!important}
-html body.play .ar.mat .g-odm{grid-area:3/3/5/4!important}
+html body.play .ar.mat .g-odm{grid-area:4/1/5/4!important}
 html body.play .ar.mat .g-mid{grid-area:5/1/6/4!important}
-html body.play .ar.mat .g-mdm{grid-area:6/1/8/2!important}
+html body.play .ar.mat .g-mdm{grid-area:6/1/7/4!important}
 html body.play .ar.mat .g-mfd{grid-area:6/2/8/3!important}
-html body.play .ar.mat .g-mdk{grid-area:6/3/8/4!important}
-html body.play .ar.mat .g-mxl{grid-area:8/1!important;justify-self:center!important;align-self:center!important}
+html body.play .ar.mat .g-mdk{grid-area:7/1/8/4!important}
+html body.play .ar.mat .g-mxl{grid-area:8/1/9/4!important;justify-self:start!important;align-self:center!important}
 html body.play .ar.mat .g-mmn{grid-area:8/2!important}
 /* Mana Zones: not on the board, only in the Mana view */
 html body.play:not(.mzo) .ar.mat .g-omn,html body.play:not(.mzo) .ar.mat .g-mmn{height:0!important;overflow:hidden!important}
@@ -4955,21 +4955,24 @@ html body.play .ar.mat .g-ofd .lane>:nth-child(-n+3){grid-row:2}
 html body.play .ar.mat .g-ofd .lane>:nth-child(4){grid-area:1/2/2/4!important}
 html body.play .ar.mat .g-ofd .lane>:nth-child(5){grid-area:1/4/2/6!important}
 /* side columns: deck + discard, the 2 Domains (smaller cards, stacked) */
-html body.play .ar.mat .pile2,html body.play .ar.mat .dmr{flex-direction:column!important;height:100%!important;justify-content:space-evenly!important;align-items:center!important;gap:4px!important}
-html body.play .ar.mat .pk,html body.play .ar.mat .dmr .dm{width:var(--S)!important;height:calc(var(--S)*1.377)!important;font-size:10px!important}
+html body.play .ar.mat .g-odk,html body.play .ar.mat .g-odm,html body.play .ar.mat .g-mdk,html body.play .ar.mat .g-mdm{pointer-events:none;align-self:center!important;z-index:2}
+html body.play .ar.mat .pile2,html body.play .ar.mat .dmr{flex-direction:row!important;height:auto!important;justify-content:space-between!important;align-items:center!important;gap:0!important;width:100%!important}
+html body.play .ar.mat .pile2>*,html body.play .ar.mat .dmr>*{pointer-events:auto}
+html body.play .ar.mat .g-mdk .pile2{flex-direction:row-reverse!important}
+html body.play.play .ar.mat.mat .pile2>.pk,html body.play.play .ar.mat.mat .dmr>.dm{width:var(--S)!important;min-width:0!important;max-width:none!important;height:calc(var(--S)*1.377)!important;font-size:10px!important;flex:none!important}
 html body.play .ar.mat .pk b{font-size:calc(var(--S)*.3)!important}
 /* Extra mana reserve: a short row */
-html body.play .ar.mat .xm{flex-direction:row!important;width:auto!important;height:calc(var(--W)*.34)!important;padding:2px 5px!important;gap:3px!important}
+html body.play .ar.mat .xm{flex-direction:row!important;width:auto!important;height:calc(var(--W)*.3)!important;padding:1px 5px!important;gap:3px!important}
 html body.play .ar.mat .xm>span{display:flex!important;flex-direction:row!important;gap:3px!important}
 html body.play .ar.mat .g-oxl,html body.play .ar.mat .g-mxl{width:auto!important}
 /* middle line: turn pill only; the phase buttons go to the bottom of the screen */
-html body.play .ar.mat .g-mid{display:flex!important;justify-content:center!important;align-items:center!important;flex-wrap:nowrap!important;min-height:30px;padding:0!important}
+html body.play .ar.mat .g-mid{display:flex!important;justify-content:space-between!important;align-items:center!important;flex-wrap:nowrap!important;min-height:36px;padding:0 2px!important;gap:6px!important}
 html body.play .ar.mat .g-mid .phases,html body.play .ar.mat .g-mid .visrow{display:none!important}
-html body.play .ar.mat .g-mid .mid{position:absolute!important;left:0;right:0;top:50%;margin:0!important;z-index:0!important}
-html body.play .ar.mat .g-mid .banner{position:relative;z-index:2!important;font-size:13px!important;padding:4px 12px!important;white-space:nowrap}
-html body.play .ar.mat .g-mid>p:not(.s){position:fixed!important;z-index:40!important;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex!important;gap:8px;margin:0!important}
-html body.play .ar.mat .g-mid>p:not(.s) button{min-height:48px!important;padding:0 20px!important;border-radius:14px!important;font:900 17px/1 "Arial Black","Trebuchet MS",sans-serif!important;border:3px solid #000!important;box-shadow:0 4px 0 #000!important;white-space:nowrap}
-html body.play .ar.mat .g-mid>p:not(.s) button.o,html body.play .ar.mat .g-mid>p:not(.s) button:not([data-v]){background:#13246e!important}
+html body.play .ar.mat .g-mid .mid{position:absolute!important;left:0;right:0;top:50%;margin:0!important;z-index:0!important;height:3px!important}
+html body.play .ar.mat .g-mid .banner{position:relative;z-index:2!important;font-size:12px!important;padding:5px 10px!important;white-space:nowrap;flex:none}
+html body.play .ar.mat .g-mid>p:not(.s){position:relative!important;z-index:2!important;display:flex!important;gap:5px;margin:0!important;flex:none}
+html body.play .ar.mat .g-mid>p:not(.s) button{min-height:34px!important;padding:0 11px!important;border-radius:10px!important;font:900 13px/1 "Arial Black","Trebuchet MS",sans-serif!important;border:2px solid #000!important;box-shadow:0 3px 0 #000!important;white-space:nowrap}
+html body.play .ar.mat .g-mid>p:not(.s) button[data-v=end]{background:#13246e!important;color:#ffd54a!important}
 /* profile pictures and LP (placed by the scripts) */
 html body.play .pbg b{display:none!important}
 html body.play .pbg.op .pa{width:46px!important;height:46px!important;font-size:17px!important;border-width:3px!important}
@@ -4979,18 +4982,17 @@ html body.play .lpx small{font-size:8px!important}
 html body.play .lpx .nm{display:none!important}
 html body.play .lpx,html body.play .pbg{z-index:36!important}
 /* menus top-right (the opponent's picture is top-left) */
-html body #vsBar{left:auto!important;right:8px!important;top:8px!important;align-items:flex-end!important}
-html body #mpM{left:auto!important;right:8px!important;top:8px!important}
-html body #tutMB{left:auto!important;right:60px!important;top:8px!important}
-html body #tutMB .pm{left:auto;right:0}
+html body #vsBar{left:8px!important;right:auto!important;top:8px!important;align-items:flex-start!important}
+html body #mpM{left:8px!important;right:auto!important;top:8px!important}
+html body #tutMB{left:60px!important;right:auto!important;top:8px!important}
 html body #vsBar.mnopen{display:grid!important;grid-template-columns:repeat(2,minmax(0,168px));gap:4px 6px;justify-items:stretch;background:rgba(6,10,30,.94);padding:6px;border-radius:14px;border:2px solid #2a3a7c}
-html body #vsBar.mnopen>#mnT{grid-column:1/-1;justify-self:end!important}
+html body #vsBar.mnopen>#mnT{grid-column:1/-1;justify-self:start!important}
 html body #vsBar.mnopen>button:not(#mnT){width:auto!important;margin:0!important;font-size:13px!important}
 html body.tut #tutFC.act{top:58px!important;left:8px!important;right:8px!important;width:auto!important;max-width:none!important}
 /* opponent's hand peeks in at the top */
 html body.play .ohand{top:-8px!important;height:58px!important;left:110px!important;right:110px!important;--hh:58px!important;--ov:22px!important}
 /* your hand between your picture and the Mana button */
-html body.play .hand{position:fixed!important;left:80px!important;right:74px!important;bottom:calc(68px + env(safe-area-inset-bottom,0px))!important;top:auto!important;--hh:min(15.5dvh,124px)!important;height:var(--hh)!important}
+html body.play .hand{position:fixed!important;left:80px!important;right:74px!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;top:auto!important;--hh:min(15.5dvh,124px)!important;height:var(--hh)!important}
 html body.play .hand .hc,html body.play .hand .hc.dw{transform:translateY(var(--dy,0px)) rotate(var(--rot,0deg))!important;transform-origin:50% 120%}
 html body.play .hand .hc:hover{transform:translateY(-10%) scale(1.08)!important}
 html body.play .hand .hc.open{transform:translateY(-22%) scale(1.15)!important}
@@ -5017,8 +5019,8 @@ html body.mzo #vsBar,html body.mzo #tutMB,html body.mzo #mpM{visibility:hidden!i
 window.__PT=function(){return innerWidth<=760&&innerHeight>=innerWidth&&!!document.body&&document.body.classList.contains('play')};
 window.__ptBadge=function(A,B){var H=innerHeight;
  function put(d,l,t,s){d.style.left=l+'px';d.style.top=t+'px';d.style.width=s+'px';d.style.height=s+'px';d.classList.add('tiny');var a=d.querySelector('.pa');if(a){a.style.width=a.style.height=s+'px';a.style.fontSize=Math.round(s*.42)+'px'}d.classList.add('vis')}
- put(B,8,6,46);put(A,8,H-206,58)};
-window.__ptMz=function(B){B.style.left=(innerWidth-60)+'px';B.style.top=(innerHeight-198)+'px';
+ put(B,innerWidth-54,6,46);put(A,8,H-140,58)};
+window.__ptMz=function(B){B.style.left=(innerWidth-60)+'px';B.style.top=(innerHeight-140)+'px';
  var hd=document.querySelector('.hand');if(hd&&hd.style.right){hd.style.removeProperty('right');hd.style.removeProperty('left')}};
 
 </script>
