@@ -304,7 +304,7 @@ function tile(v,t){return '<div class="st"><b>'+v+'</b><span>'+esc(t)+'</span></
 function pct(a,b){return b?Math.round(a/b*100)+'%':'–'}
 function mins(m){m=+m||0;if(!m)return '–';return m<60?m+' min':Math.floor(m/60)+' h '+(m%60)+' min'}
 function U(e){return accOfGuest(e.u)||e.u}
-var RG={game:/^(Game vs CPU|Friend match|Casual match) - (won|finished)(.*)$/,tut:/^Tutorial (\d) - (opened|started|won|finished)/,left:/^Tutorial (\d) - left at step (\d+)\/(\d+)(?:: (.*))?$/,earn:/^Earned (\d+) coins \((.+)\)$/,buy:/^Bought (line|deck box|card back|dice): (.+) \((\d+) coins\)$/,boost:/^Pack boost: (\w+) \((\d+) coins\)$/,pack:/^Opened a pack(?: \((\w+) boost\))?$/,err:/^Error: (.*)$/};
+var RG={game:/^(Game vs CPU|Friend match|Casual match|Casual vs bot) - (won|finished)(.*)$/,tut:/^Tutorial (\d) - (opened|started|won|finished)/,left:/^Tutorial (\d) - left at step (\d+)\/(\d+)(?:: (.*))?$/,earn:/^Earned (\d+) coins \((.+)\)$/,buy:/^Bought (line|deck box|card back|dice): (.+) \((\d+) coins\)$/,boost:/^Pack boost: (\w+) \((\d+) coins\)$/,pack:/^Opened a pack(?: \((\w+) boost\))?$/,err:/^Error: (.*)$/};
 function paintStats(){
   var L=evList(),D30=days30(),ix={};D30.forEach(function(d,i){ix[d.k]=i});
   /* players over time */
