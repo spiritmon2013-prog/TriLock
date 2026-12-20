@@ -1882,7 +1882,7 @@ function paint(){if(!ready())return;var on=!signed();VIEWS.forEach(function(id){
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.gstb .gsb');if(b)go(b)});
 setInterval(paint,1500);
 /* Google One Tap ("Continue as …" box) for guests. Needs the OAuth Web client ID from Firebase (Authentication > Sign-in method > Google > Web SDK configuration). Empty = off. */
-var GCID='';var ot=0;
+var GCID='213344653425-2tj01msm6ausfgja95h6vpu1arkmee6s.apps.googleusercontent.com';var ot=0;
 function oneTap(){if(ot||!GCID||!ready()||signed())return;ot=1;var sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;
  sc.onload=function(){try{google.accounts.id.initialize({client_id:GCID,auto_select:false,cancel_on_tap_outside:true,context:'signin',callback:function(r){try{firebase.auth().signInWithCredential(firebase.auth.GoogleAuthProvider.credential(r.credential)).catch(function(){})}catch(e){}}});google.accounts.id.prompt()}catch(e){}};document.head.appendChild(sc)}
 setTimeout(function w(){if(!ready())return setTimeout(w,1000);setTimeout(oneTap,2500)},1500);
