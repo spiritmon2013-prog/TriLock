@@ -50,6 +50,13 @@ tr.ck{cursor:pointer}tr.ck:hover td{background:#17295a}
 .kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:14px 0}.kv div{background:#0d1a40;border-radius:10px;padding:8px 12px}.kv span{display:block;color:var(--mut);font-size:12px}.kv b{font-size:15px;word-break:break-word}
 .lk{display:grid;grid-template-columns:120px 1fr auto;gap:10px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line);font-size:14px}.lk:last-child{border-bottom:0}.lk code{color:#cfe0ff;word-break:break-all}
 .help{color:var(--mut);font-size:13px;margin:-4px 0 10px}
+.vc{display:flex;align-items:flex-end;gap:3px;height:150px;padding:14px 16px 4px}.vc .d{flex:1;display:flex;flex-direction:column-reverse;min-width:4px;height:100%;cursor:default}.vc .d i{display:block;width:100%;border-radius:3px 3px 0 0}.vc .d i+i{border-radius:3px 3px 0 0}
+.vx{display:flex;gap:3px;padding:0 16px 10px;color:var(--mut);font-size:11px}.vx span{flex:1;text-align:center;min-width:4px;overflow:visible;white-space:nowrap}
+.lg{display:flex;gap:14px;padding:0 16px 12px;font-size:12px;color:var(--mut)}.lg b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;padding:14px 16px}.cg div{text-align:center;font-size:12px}.cg img{width:100%;border-radius:8px;display:block;background:#0d1a40;aspect-ratio:1200/1650;object-fit:cover}.cg b{display:block;margin-top:4px;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cg span{color:var(--mut)}
+.qs{font-size:13px;color:var(--mut)}.qs b{color:var(--txt)}
+.pb{display:inline-block;height:8px;border-radius:4px;background:var(--g);vertical-align:middle;margin-right:6px}
+td.r,th.r{text-align:right}
 </style>
 </head>
 <body>
@@ -96,6 +103,57 @@ tr.ck{cursor:pointer}tr.ck:hover td{background:#17295a}
       <div class="box"><div class="bh">Time zone (rough location)</div><div class="bars" id="bTz"></div></div>
       <div class="box"><div class="bh">Language</div><div class="bars" id="bLang"></div><div class="bh">First page they saw</div><div class="bars" id="bLand"></div></div>
     </div>
+
+    <h2>Players over time</h2>
+    <p class="help">Last 30 days. A player counts as active on a day if they opened the site that day, signed in or not.</p>
+    <div class="stats" id="rS"></div>
+    <div class="box" style="margin-top:12px"><div class="bh">Active players per day</div><div class="vc" id="cDau"></div><div class="vx" id="xDau"></div><div class="lg"><span><b style="background:var(--y)"></b>New</span><span><b style="background:var(--b)"></b>Came back</span></div></div>
+
+    <h2>Tutorials</h2>
+    <p class="help">Last 30 days. "Left at" is the step on screen when a player closed the tutorial or went back to the site. It starts filling in after this update goes live.</p>
+    <div class="box"><table><thead><tr><th>Tutorial</th><th class="r">Started</th><th class="r">Finished</th><th>Finish rate</th><th>Where people leave (step: players)</th></tr></thead><tbody id="tTut"></tbody></table></div>
+
+    <h2>Games</h2>
+    <p class="help">Last 30 days. Turns, minutes and decks start filling in after this update goes live.</p>
+    <div class="stats" id="gS"></div>
+    <div class="box" style="margin-top:12px"><div class="bh">Games per day</div><div class="vc" id="cGames"></div><div class="vx" id="xGames"></div><div class="lg"><span><b style="background:var(--g)"></b>Won</span><span><b style="background:var(--r)"></b>Lost</span></div></div>
+    <div class="cols c4" style="margin-top:16px">
+      <div class="box"><div class="bh">Games by mode</div><div class="bars" id="bMode"></div></div>
+      <div class="box"><div class="bh">Win rate by mode</div><div class="bars" id="bWin"></div></div>
+      <div class="box"><div class="bh">Decks used in games</div><div class="bars" id="bDeckG"></div></div>
+      <div class="box"><div class="bh">Game length</div><div class="bars" id="bLen"></div></div>
+    </div>
+
+    <h2>Coins and Shop</h2>
+    <p class="help">Last 30 days, except "Coins players hold now".</p>
+    <div class="stats" id="eS"></div>
+    <div class="cols c4" style="margin-top:16px">
+      <div class="box"><div class="bh">Coins earned from</div><div class="bars" id="bEarn"></div></div>
+      <div class="box"><div class="bh">Coins spent on</div><div class="bars" id="bSpent"></div></div>
+      <div class="box"><div class="bh">Most bought items</div><div class="bars" id="bBuy"></div></div>
+      <div class="box"><div class="bh">Emote lines owned (all players)</div><div class="bars" id="bLnOwn"></div></div>
+    </div>
+
+    <h2>Packs</h2>
+    <div class="stats" id="pS"></div>
+    <div class="cols" style="margin-top:12px">
+      <div class="box"><div class="bh">Packs opened per day (30 days)</div><div class="vc" id="cPacks"></div><div class="vx" id="xPacks"></div><div class="lg"><span><b style="background:var(--b)"></b>Normal</span><span><b style="background:var(--y)"></b>With boost</span></div></div>
+      <div class="box"><div class="bh">Archetype boosts picked (30 days)</div><div class="bars" id="bBoost"></div></div>
+    </div>
+
+    <h2>Cards and decks</h2>
+    <p class="help">From every saved deck of every account.</p>
+    <div class="box"><div class="bh">Most used cards in decks <span class="mut" style="font-weight:400" id="nDecks"></span></div><div class="cg" id="gCards"></div></div>
+    <div class="cols c4" style="margin-top:16px">
+      <div class="box"><div class="bh">Archetypes in decks (cards)</div><div class="bars" id="bArch"></div></div>
+      <div class="box"><div class="bh">Types in decks (cards)</div><div class="bars" id="bType"></div></div>
+      <div class="box"><div class="bh">Most carried emote lines</div><div class="bars" id="bLnCar"></div></div>
+      <div class="box"><div class="bh">Deck boxes, card backs and dice owned</div><div class="bars" id="bCos"></div></div>
+    </div>
+
+    <h2>Problems</h2>
+    <p class="help">Errors that happened on players' screens in the last 30 days (up to 5 per visit). Bug reports from players are further down.</p>
+    <div class="box" style="max-height:420px"><table><thead><tr><th>Error</th><th class="r">Times</th><th class="r">Players</th><th>Last seen</th></tr></thead><tbody id="tErr"></tbody></table></div>
 
     <h2>Activity</h2>
     <div class="row"><div class="seg" id="evF"><button data-f="all" class="on">Everyone</button><button data-f="acc">Signed-in only</button><button data-f="gu">Guests only</button></div><input type="search" id="evQ" placeholder="Filter by player or action" aria-label="Filter activity"><span class="mut" id="evN"></span></div>
@@ -207,7 +265,8 @@ $('per').addEventListener('click',function(e){var b=e.target.closest('button');i
 /* --- activity --- */
 function evList(){return Object.keys(EV).map(function(k){var e=EV[k]||{};e.k=k;return e}).filter(function(e){return e.t}).sort(function(a,b){return b.t-a.t})}
 function evRow(e,noName){var u=accOfGuest(e.u)||e.u;
-  return '<div class="ev"><span class="t">'+esc(hm(e.t))+'</span>'+(noName?'':'<span><span class="dot'+(isAcc(u)?' s':'')+'"></span><a data-u="'+esc(u)+'">'+esc(name(e.u))+'</a></span>')+'<span>'+esc(e.e)+'</span></div>'}
+  return '<div class="ev"><span class="t">'+esc(hm(e.t))+'</span>'+(noName?'':'<span><span class="dot'+(isAcc(u)?' s':'')+'"></span><a data-u="'+esc(u)+'">'+esc(name(e.u))+'</a></span>')+'<span>'+esc(evTxt(e.e))+'</span></div>'}
+function evTxt(t){var m=/^Bought line: (\w+) (\(.*)$/.exec(t||'');return m&&typeof LTX!=='undefined'&&LTX[m[1]]?'Bought line: "'+LTX[m[1]]+'" '+m[2]:t}
 function paintEv(){var q=$('evQ').value.trim().toLowerCase(),L=evList();
   if(EVF!=='all')L=L.filter(function(e){var a=isAcc(accOfGuest(e.u)||e.u);return EVF==='acc'?a:!a});
   if(q)L=L.filter(function(e){return (name(e.u)+' '+e.e).toLowerCase().indexOf(q)>=0});
@@ -217,10 +276,104 @@ $('evF').addEventListener('click',function(e){var b=e.target.closest('button');i
 $('evQ').addEventListener('input',paintEv);
 function prune(){var db=firebase.database();db.ref('ev').orderByChild('t').endAt(Date.now()-KEEP).limitToFirst(500).once('value').then(function(s){var up={};s.forEach(function(c){up[c.key]=null});if(Object.keys(up).length)return db.ref('ev').update(up)}).catch(function(){})}
 
+var CN={"WC/21":["Golek","B","Wild","c"],"WC/22":["Redat","R","Wild","c"],"WC/23":["Yebat","Y","Wild","c"],"WC/24":["Kings Egg","W","Wild","c"],"WC/25":["Transjin","R","Wild","c"],"WC/26":["Vulcian","B","Wild","c"],"WC/27":["Contilly","Y","Wild","c"],"WC/28":["Lepuluna","B","Wild","c"],"WC/29":["Diahost","R","Wild","c"],"WC/30":["Greensnow","Y","Wild","c"],"WC/31":["Panacotta","B","Wild","c"],"WC/32":["Maxibug","R","Wild","c"],"WC/33":["Hiddimp","Y","Wild","c"],"WC/34":["Infitula","B","Wild","c"],"WC/35":["Famigni","R","Wild","c"],"WC/36":["Scosol","Y","Wild","c"],"WC/37":["Macanis","W","Wild","c"],"WC/38":["Luraffa","B","Wild","c"],"WC/39":["Incanni","R","Wild","c"],"WC/40":["Solcani","Y","Wild","c"],"WC1/A":["Blue Lipar","B","Wild","c"],"WC2/A":["Red Lipar","R","Wild","c"],"WC3/A":["Yellow Lipar","Y","Wild","c"],"WC4/A":["Silver Lipar","W","Wild","c"],"WC5/B":["King Lipar","W","Wild","c"],"WC6/A":["Baby. Blue Sergell","B","Wild","c"],"WC7/A":["Baby. Red Sergell","R","Wild","c"],"WC8/A":["Baby. Yellow Sergell","Y","Wild","c"],"WC9/A":["Blue Sergell","B","Wild","c"],"WC10/A":["Red Sergell","R","Wild","c"],"WC11/A":["Yellow Sergell","Y","Wild","c"],"WC12/A":["Cian Canipu","B","Wild","c"],"WC13/A":["Red Canipu","R","Wild","c"],"WC14/A":["Yelly Canipu","Y","Wild","c"],"WC15/A":["Blue Lantern","B","Wild","c"],"WC16/A":["Red Lantern","R","Wild","c"],"WC17/A":["Yellow Lantern","Y","Wild","c"],"WC18/A":["Blue Vunama","B","Wild","c"],"WC19/A":["Red Vunama","R","Wild","c"],"WC20/A":["Yellow Vunama","Y","Wild","c"],"WSpell/7":["Ludae Fruit","W","Wild","sp"],"LFlipSpell/4":["Last stand","R","Land","fl"],"SKdomain/1":["Chilly Mountain","Y","Sky","d"],"SKdomain/2":["Future Hiest","Y","Sky","d"],"SKdomain/3":["Misty Valley","B","Sky","d"],"SKdomain/4":["Revolving Tornado","B","Sky","d"],"SKdomain/5":["Entropy Sphere","R","Sky","d"],"SK.FSpell/1":["Triclipse","B","Sky","fl"],"SK.Spell/4":["Eclipse","R","Sky","sp"],"SK.Spell/5":["Espilce","Y","Sky","sp"],"SK.Trait/2":["Pale Wing","B","Sky","tr"],"SK.Trait/3":["Howling Flame","Y","Sky","tr"],"SK.Trait/4":["Afro Cut","R","Sky","tr"],"SK.SK/6":["ChekCheck Feather","R","Sky","s"],"SK.SK/7":["Wind Blow","Y","Sky","s"],"SK.SK/8":["Water Cycle","B","Sky","s"],"SK.SK/9":["Iris Storm","R","Sky","s"],"SK.SK/10":["Trojan Gift","B","Sky","s"],"SK.SK/5":["Gift Exchange","R","Sky","s"],"SK.Spell/3":["Black Lighting","Y","Sky","sp"],"Ltrait/4":["Equalizer","B","Land","tr"],"LFlipSpell/3":["Earthquake","Y","Land","fl"],"LSpell/2":["Land Break","B","Land","sp"],"SSpell/3":["Gentel Drop","B","Sea","sp"],"SSpell/2":["Smoke Screen","R","Sea","sp"],"WFlipspell/1":["Sudden Stop","B","Wild","fl"],"WFlipspell/2":["Redirection","R","Wild","fl"],"WFlipspell/3":["Summon negation","Y","Wild","fl"],"WSkill/1":["New Dawn","W","Wild","s"],"WSkill/2":["Shooting Blue","B","Wild","s"],"WSkill/3":["Shooting Red","R","Wild","s"],"WSkill/4":["Shooting Yellow","Y","Wild","s"],"WSkill/5":["Shooting Star","W","Wild","s"],"WSkill/6":["Blue Pillar","B","Wild","s"],"WSkill/7":["Red Pillar","R","Wild","s"],"WSkill/8":["Yellow Pillar","Y","Wild","s"],"WSkill/9":["Eruption","R","Wild","s"],"WSkill/10":["Alkimia","W","Wild","s"],"WSpell/1":["Sunshine","W","Wild","sp"],"WSpell/2":["Mind Over Matter","B","Wild","sp"],"WSpell/3":["Dawn of Nilla","B","Wild","sp"],"WSpell/4":["Dawn of Ralka","R","Wild","sp"],"WSpell/5":["Dawn Of Hama","Y","Wild","sp"],"WSpell/6":["Secret Bomb","W","Wild","sp"],"WTrait/1":["Polarizing Light","W","Wild","tr"],"WSkill/11":["Shadow Tag","B","Wild","s"],"WTrait/3":["Hunter's Instinct","R","Wild","tr"],"WTrait/2":["Evil Claw","B","Wild","tr"],"WTrait/4":["Super Beard","Y","Wild","tr"],"SC/1":["Blue Piscepie","B","Sea","c"],"SC/2":["Red Piscepie","R","Sea","c"],"SC/3":["Yellow Piscepie","Y","Sea","c"],"SC/9":["Silver Drake","B","Sea","c"],"SC/10":["Paisano","W","Sea","c"],"SC/21":["Waverou","W","Sea","c"],"SC/4":["Rock Fish","B","Sea","c"],"SC/5":["Gothis","B","Sea","c"],"SC/6":["Heart Fish","Y","Sea","c"],"SC/7":["Fruit Fish","R","Sea","c"],"SC/8":["Torpedo Fish","Y","Sea","c"],"SC/11":["Dog Shark","B","Sea","c"],"SC/12":["Cat Shark","Y","Sea","c"],"SC/13":["Poseidon","Y","Sea","c"],"SC/14":["R.SeaFoam Sprout","R","Sea","c"],"SC/15":["B.SeaFoam Sprout","B","Sea","c"],"SC/16":["Y.SeaFoam Sprout","Y","Sea","c"],"SC/17":["Seamancer","B","Sea","c"],"SC/18":["Dawn Seamancer","R","Sea","c"],"SC/19":["Dusk Seamancer","W","Sea","c"],"SC/20":["Buballo","Y","Sea","c"],"SC/22":["Neptune","W","Sea","c"],"SC/23":["Erzulie","R","Sea","c"],"SC/24":["Ansea","W","Sea","c"],"SC/25":["Angep","R","Sea","c"],"SC/26":["Maocea","W","Sea","c"],"SC/27":["Blue Lalagi","B","Sea","c"],"SC/28":["Red Lalagi","R","Sea","c"],"SC/29":["Yellow Lalagi","Y","Sea","c"],"SC/30":["Bactegaizer","B","Sea","c"],"SC/31":["Dralgarum","B","Sea","c"],"SC/32":["Red Dramius","R","Sea","c"],"SC/33":["Baby Dramius","B","Sea","c"],"SC/34":["Adult Dramius","B","Sea","c"],"SC/35":["Leviathunder","Y","Sea","c"],"SC/36":["Thundent","Y","Sea","c"],"SC/38":["Athenea","W","Sea","c"],"SC/37":["Ares","W","Sea","c"],"SC/39":["B Mulluous","B","Sea","c"],"SC/40":["R Mulluous","R","Sea","c"],"SC/41":["Y Mulluous","Y","Sea","c"],"SC/42":["Duoger","R","Sea","c"],"SC/43":["Ariel","R","Sea","c"],"SC/44":["Rika","B","Sea","c"],"SC/45":["Mermeiden","R","Sea","c"],"SC/46":["Sponge Golem","Y","Sea","c"],"SC/47":["Aquarius","B","Sea","c"],"SC/48":["Tortisius","B","Sea","c"],"SC/49":["Jetguin","Y","Sea","c"],"Sdomain/1":["Sea King Beach","B","Sea","d"],"Sdomain/2":["Bubbel Sea Forest","R","Sea","d"],"Sdomain/3":["Tiros Lake","Y","Sea","d"],"Sdomain/4":["Sea Storm","B","Sea","d"],"Sdomain/5":["Bullet School","W","Sea","d"],"Wdomain/5":["Échos du Sauvage","W","Wild","d"],"Wdomain/1":["Blue Star Nilla","B","Wild","d"],"Wdomain/2":["Red Star Ralka","R","Wild","d"],"Wdomain/3":["Gold Star Hema","Y","Wild","d"],"Wdomain/4":["Stary Sky","W","Wild","d"],"SSkill/1":["Bubbel Pop","B","Sea","s"],"SSkill/2":["Bubbels Pop","B","Sea","s"],"SSkill/3":["Switch up","R","Sea","s"],"SSkill/4":["Deep Fishing","B","Sea","s"],"SSkill/5":["Super Splash","Y","Sea","s"],"SSkill/6":["Tsunami","W","Sea","s"],"SSkill/7":["Surf","Y","Sea","s"],"SSkill/8":["Bait and Fish","B","Sea","s"],"SSkill/11":["Replay","R","Sea","s"],"SSkill/9":["Super Form","W","Sea","s"],"SSkill/13":["Overdrive","Y","Sea","s"],"SSkill/12":["Family ties","Y","Sea","s"],"SSkill/10":["Blizzard","R","Sea","s"],"SSpell/1":["Sirene song","R","Sea","sp"],"STraiit/1":["Angeps cape","R","Sea","tr"],"STraiit/2":["Tireless","B","Sea","tr"],"SC/50":["Cilla","R","Sea","c"],"STraiit/3":["Dragonic Rage","Y","Sea","tr"],"LC/1":["Blueblet","B","Land","c"],"LC/2":["Reblet","R","Land","c"],"LC/3":["Yelblet","Y","Land","c"],"LC/4":["Golernes","B","Land","c"],"LC/5":["Goliath","B","Land","c"],"LC/6":["Adatamus","B","Land","c"],"LC/7":["Cavigna","B","Land","c"],"LC/8":["Rarrae","B","Land","c"],"LC/9":["Saphire Spipor","B","Land","c"],"LC/10":["Ruby Spipor","R","Land","c"],"LC/11":["Emerald Spipor","Y","Land","c"],"LC/12":["Hylenta","Y","Land","c"],"LC/13":["Pudding","Y","Land","c"],"LC/14":["Blasilisk","B","Land","c"],"LC/15":["Rasilisk","R","Land","c"],"LC/16":["Yasilisk","Y","Land","c"],"LC/17":["Fesolix","R","Land","c"],"LC/18":["Lunilix","Y","Land","c"],"LC/19":["Saphire Violet","B","Land","c"],"LC/20":["Ruby Rose","R","Land","c"],"LC/21":["Emerald Daisy","Y","Land","c"],"LC/22":["B Flogans","B","Land","c"],"LC/23":["R Flogans","R","Land","c"],"LC/24":["Y Flogans","Y","Land","c"],"LC/25":["Rapodis","R","Land","c"],"LC/26":["Veceros","W","Land","c"],"LC/27":["Scarecrow","B","Land","c"],"LC/28":["Minotaur","W","Land","c"],"LC/29":["Boungen","R","Land","c"],"LC/30":["Snakevil","R","Land","c"],"LC/31":["Blue Fortul","B","Land","c"],"LC/32":["Red Fortul","R","Land","c"],"LC/33":["Yellow Fortul","Y","Land","c"],"LC/34":["Tarragona","Y","Land","c"],"LC/35":["Warhorse","R","Land","c"],"LC/36":["Capvia","B","Land","c"],"LC/39":["Runnis","R","Land","c"],"LC/38":["Valencia","Y","Land","c"],"LC/42":["Snyder","R","Land","c"],"Ltrait/1":["Albinism","W","Land","tr"],"Ltrait/2":["Spiky Quill","Y","Land","tr"],"Ldomain/1":["Spiky Floor","R","Land","d"],"Ldomain/2":["Mountain Wall","Y","Land","d"],"Ldomain/4":["Isidarum forest","B","Land","d"],"Ldomain/5":["Scorched Plane","R","Land","d"],"Ldomain/3":["Dig Site","B","Land","d"],"Lskill/2":["Magnetic Link","Y","Land","s"],"Lskill/1":["Blossom","Y","Land","s"],"Lskill/4":["Arise","R","Land","s"],"Lskill/5":["Evil Arise","Y","Land","s"],"Lskill/6":["Weak Point Targeting","B","Land","s"],"Lskill/3":["Fossil Fuel","Y","Land","s"],"LC/40":["Atlas","Y","Land","c"],"LC/41":["Antili","W","Land","c"],"LC/44":["Unea","W","Land","c"],"LC/46":["Torbus","R","Land","c"],"LC/48":["Talgna","B","Land","c"],"LC/47":["Drarbor","Y","Land","c"],"LC/49":["Lapiemon","R","Land","c"],"LC/50":["Morvenna","Y","Land","c"],"Ltrait/3":["Protective Shell","B","Land","tr"],"LC/37":["Asileus","B","Land","c"],"LC/45":["Barse Tree","B","Land","c"],"LC/43":["Miovma","B","Land","c"],"SKC/1":["Blue Columba","B","Sky","c"],"SKC/2":["Red Columba","R","Sky","c"],"SKC/3":["Yellow Columba","Y","Sky","c"],"SKC/4":["Light Columba","W","Sky","c"],"SKC/5":["Vennafin","R","Sky","c"],"SKC/6":["Cya Vennafin","B","Sky","c"],"SKC/7":["Rosfull","Y","Sky","c"],"SKC/8":["Blue Rosfull","B","Sky","c"],"SKC/9":["Red Rosfull","R","Sky","c"],"SKC/10":["Galbinnis","B","Sky","c"],"SKC/11":["Caerulix","B","Sky","c"],"SKC/12":["Holy Bird","B","Sky","c"],"SKC/13":["Garuda","W","Sky","c"],"SKC/14":["Helidrac","Y","Sky","c"],"SKC/15":["Verdrac","R","Sky","c"],"SKC/16":["Avis Irata","W","Sky","c"],"SKC/17":["Guardin Egg","R","Sky","c"],"SKC/18":["Angel Egg","Y","Sky","c"],"SKC/19":["Revum Egg","W","Sky","c"],"SKC/20":["Blue Tonitrus","B","Sky","c"],"SKC/21":["Red Tonitrus","R","Sky","c"],"SKC/22":["Yellow Tonitrus","Y","Sky","c"],"SKC/23":["Nuvazul","B","Sky","c"],"SKC/24":["Nuvamei","R","Sky","c"],"SKC/25":["Nuvarel","Y","Sky","c"],"SKC/26":["Black Lantern","W","Sky","c"],"SKC/27":["Cya Testella","B","Sky","c"],"SKC/28":["Ralka Testella","R","Sky","c"],"SKC/29":["Yelly Testella","Y","Sky","c"],"SKC/33":["Dinotrus","R","Sky","c"],"SKC/34":["Nupeu","R","Sky","c"],"SKC/35":["Torruven","Y","Sky","c"],"SKC/36":["Piens","B","Sky","c"],"SKC/37":["Pillens","R","Sky","c"],"SKC/38":["Snakcable","W","Sky","c"],"SKC/39":["Muracaeli","B","Sky","c"],"SKC/41":["Pharomantis","R","Sky","c"],"SKC/42":["Ulmanes","B","Sky","c"],"SKC/44":["Blamp","B","Sky","c"],"SKC/45":["Flanii","Y","Sky","c"],"SKC/30":["Nunado","Y","Sky","c"],"SKC/31":["Sunny","R","Sky","c"],"SKC/32":["Moony","B","Sky","c"],"SKC/46":["Ranurni","Y","Sky","c"],"SKC/48":["Nuelhe","B","Sky","c"],"SKC/49":["Helieaf","R","Sky","c"],"SKC/40":["Iovens","Y","Sky","c"],"SKC/47":["Earetric","B","Sky","c"],"SKC/50":["Inverted Kirin","B","Sky","c"],"SK.Trait/1":["Satander Egg","B","Sky","tr"],"LSpell/1":["Protective Shield","R","Land","sp"],"LSkill/7":["Protective Force","B","Land","s"],"LSkill/8":["Quenching Thirst","Y","Land","s"],"LSkill/9":["Flip Over","R","Land","s"],"LSkill/10":["Terraforming","R","Land","s"],"LFlipSpell/1":["Suprise Attack","R","Land","fl"],"LFlipSpell/2":["Cristal Spike","B","Land","fl"],"SK.SK/1":["Cotton Cloud","R","Sky","s"],"SK.SK/2":["Molting","Y","Sky","s"],"SK.Spell/1":["Up Draft","B","Sky","sp"],"SK.SK/3":["De Roll","Y","Sky","s"],"SK.SK/4":["Re Roll","B","Sky","s"],"SK.Spell/2":["Recharge","B","Sky","sp"],"Sdomain/6":["Oiinops Sea","Y","Sea","d"],"SKC/43":["Katny","R","Sky","c"]};
+var LINES=[{id:'hi',t:'Hello!',f:1},{id:'imp',t:'Impressive!',f:1},{id:'gg',t:'GG!',f:1},{id:'bye',t:'Goodbye!',f:1},
+ {id:'lib',t:'From which library were you dropped?',p:100},{id:'chk',t:'Checkmate.',p:100},{id:'won',t:'Before you opened the game, I had already won.',p:100},
+ {id:'lip',t:'You hit like a Lipar!',p:100},{id:'end',t:"I'm ending this now!",p:100},{id:'ser',t:'Serious mode: ENGAGE!',p:100},{id:'dare',t:"Don't you dare!",p:100},
+ {id:'anl',t:"I've already analyzed your creatures' traits and skills.",p:100},{id:'more',t:"It'll take more than that to beat me, {op}!",p:100},{id:'grf',t:'Good grief…',p:100},
+ {id:'wof',t:'You were a wonderful opponent, {op}.',p:100},{id:'best',t:'Is that the best you can do?',p:100},{id:'bri',t:'Bring it on, {op}!',p:100},
+ {id:'put',t:"I'm putting everything into this fight! You'd better do the same!!!!",p:100},
+ {id:'tut',t:'Is this still the tutorial?',p:100},{id:'letw',t:"You didn't need to let me win.",p:100},{id:'strg',t:'I thought you were stronger.',p:100},
+ {id:'dust',t:'Choke upon my dust!',p:100},{id:'carr',t:'It seems I got a bit carried away.',p:100},{id:'don',t:'Cease your donations to the enemy!',p:100},
+ {id:'huh',t:'Huh!?!',p:100},{id:'much',t:'Is that too much for ya?',p:100},{id:'hows',t:"Let's see how strong you are!",p:100},
+ {id:'wait',t:'Wait for it…',p:100},{id:'sry',t:'Sorry, was that important?',p:100},{id:'strt',t:'Got a strategy for everything, {op}!',p:100},
+ {id:'drop',t:"Let's use every last drop!",p:150,r:'once'},{id:'nm',t:'{op}!',p:150,r:'nmr'},{id:'all',t:"Show me everything you've got!",p:150,r:'care'},{id:'cer',t:'Is cereal a soup?',p:150,r:'brth'},
+ {id:'pw2',t:'Impressive…',p:150,s:'pw2b'},{id:'fine',t:'A fine match…',p:150,s:'fine2'},{id:'strk',t:'Nice strike…',p:150,s:'strk2'},{id:'role',t:'A {role}, huh?',p:150,s:'tip',ro:1},
+ {id:'once',t:'Just this once!',x:1},{id:'nmr',t:'{OP}!!!',x:1},{id:'care',t:'Careful what you wish for.',x:1},{id:'brth',t:'No, soup needs broth.',x:1},
+ {id:'pw2b',t:'I might have to use 2% of my power.',x:1},{id:'fine2',t:'…most effortless.',x:1},{id:'strk2',t:"…but I've had worse.",x:1},{id:'tip',t:'Thanks for the tip!',x:1}];
+
+var LTX={};LINES.forEach(function(l){LTX[l.id]=l.t.replace('{op}','<Opponent>').replace('{OP}','<NAME>').replace('{role}','Skill')});
+var TNM={1:'1 · Basics',2:'2 · Card Roles',3:'3 · Speed and Chains',4:'4 · Effects',5:'5 · The Ambush',6:'Starter · Sea',7:'Starter · Land',8:'Starter · Sky'};
+var TYN={B:'Nila (blue)',R:'Ralka (red)',Y:'Hema (yellow)',W:'Alba (white)'};
+function dayKey(t){var d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function days30(){var out=[],d=new Date();d.setHours(12,0,0,0);for(var i=29;i>=0;i--){var x=new Date(d.getTime()-i*864e5);out.push({k:dayKey(x.getTime()),l:x.getDate()+'/'+(x.getMonth()+1)})}return out}
+function vchart(id,xid,days,series){var tot=days.map(function(d,i){return series.reduce(function(a,s){return a+(s.v[i]||0)},0)}),mx=Math.max.apply(null,tot.concat([1]));
+  $(id).innerHTML=days.map(function(d,i){return '<div class="d" title="'+esc(d.l)+': '+series.map(function(s){return s.n+' '+(s.v[i]||0)}).join(', ')+'">'+series.map(function(s){var v=s.v[i]||0;return v?'<i style="height:'+(v/mx*100)+'%;background:'+s.c+'"></i>':''}).join('')+'</div>'}).join('');
+  $(xid).innerHTML=days.map(function(d,i){return '<span>'+(i%5===4||i===29?esc(d.l):'')+'</span>'}).join('')}
+function tile(v,t){return '<div class="st"><b>'+v+'</b><span>'+esc(t)+'</span></div>'}
+function pct(a,b){return b?Math.round(a/b*100)+'%':'–'}
+function mins(m){m=+m||0;if(!m)return '–';return m<60?m+' min':Math.floor(m/60)+' h '+(m%60)+' min'}
+function U(e){return accOfGuest(e.u)||e.u}
+var RG={game:/^(Game vs CPU|Friend match|Casual match) - (won|finished)(.*)$/,tut:/^Tutorial (\d) - (opened|started|won|finished)/,left:/^Tutorial (\d) - left at step (\d+)\/(\d+)(?:: (.*))?$/,earn:/^Earned (\d+) coins \((.+)\)$/,buy:/^Bought (line|deck box|card back|dice): (.+) \((\d+) coins\)$/,boost:/^Pack boost: (\w+) \((\d+) coins\)$/,pack:/^Opened a pack(?: \((\w+) boost\))?$/,err:/^Error: (.*)$/};
+function paintStats(){
+  var L=evList(),D30=days30(),ix={};D30.forEach(function(d,i){ix[d.k]=i});
+  /* players over time */
+  var act=D30.map(function(){return {}}),firstDay={},seenDays={};
+  L.forEach(function(e){var i=ix[dayKey(e.t)];if(i==null)return;var u=U(e);act[i][u]=1;(seenDays[u]=seenDays[u]||{})[i]=1});
+  Object.keys(ACT).forEach(function(u){var a=ACT[u];if(a&&a.ts>Date.now()-150000){var uu=accOfGuest(u)||u;act[29][uu]=1;(seenDays[uu]=seenDays[uu]||{})[29]=1}});
+  Object.keys(seenDays).forEach(function(u){var ft=firstTs(u)||0,fi=ft?ix[dayKey(ft)]:null;if(fi==null){fi=ft&&ft<Date.now()-30*864e5?-1:Math.min.apply(null,Object.keys(seenDays[u]).map(Number))}firstDay[u]=fi});
+  var nw=D30.map(function(){return 0}),rt=D30.map(function(){return 0});
+  act.forEach(function(m,i){Object.keys(m).forEach(function(u){if(firstDay[u]===i)nw[i]++;else rt[i]++})});
+  vchart('cDau','xDau',D30,[{n:'New',c:'var(--y)',v:nw},{n:'Came back',c:'var(--b)',v:rt}]);
+  var c1=0,n1=0,c7=0,n7=0,tot=0,dsum=0;
+  Object.keys(firstDay).forEach(function(u){var f=firstDay[u],sd=seenDays[u];tot++;dsum+=Object.keys(sd).length;if(f<0)return;
+    if(f<=28){n1++;if(sd[f+1])c1++}if(f<=22){n7++;for(var k=1;k<=7;k++)if(sd[f+k]){c7++;break}}});
+  var wk={};act.slice(23).forEach(function(m){for(var u in m)wk[u]=1});
+  var nw7=nw.slice(23).reduce(function(a,b){return a+b},0);
+  $('rS').innerHTML=tile(Object.keys(act[29]).length,'Active today')+tile(Object.keys(wk).length,'Active in the last 7 days')+tile(nw7,'New players, 7 days')+tile(pct(c1,n1),'Came back the next day')+tile(pct(c7,n7),'Came back within 7 days')+tile(tot?(dsum/tot).toFixed(1):'–','Days played per player (30 days)');
+  /* tutorials */
+  var T={};for(var n=1;n<=8;n++)T[n]={st:{},fi:{},lv:{}};
+  L.forEach(function(e){var m=RG.tut.exec(e.e),u=U(e);if(m){var t=T[m[1]];if(!t)return;if(m[2]==='won')t.fi[u]=1;else if(m[2]!=='finished')t.st[u]=1;return}
+    var q=RG.left.exec(e.e);if(q){var t2=T[q[1]];if(!t2)return;t2.st[u]=1;var key=q[2]+(q[4]?': '+q[4]:'');(t2.lv[key]=t2.lv[key]||{})[u]=1;t2.of=q[3]}});
+  $('tTut').innerHTML=Object.keys(T).map(function(n){var t=T[n],st=Object.keys(t.st),fi=Object.keys(t.fi);fi.forEach(function(u){t.st[u]=1});st=Object.keys(t.st);
+    var lv=Object.keys(t.lv).map(function(k){return [k,Object.keys(t.lv[k]).length]}).sort(function(a,b){return b[1]-a[1]}).slice(0,3);
+    var r=st.length?fi.length/st.length:0;
+    return '<tr><td><b>'+esc(TNM[n])+'</b></td><td class="r">'+st.length+'</td><td class="r">'+fi.length+'</td><td><span class="pb" style="width:'+Math.round(r*80)+'px"></span>'+pct(fi.length,st.length)+'</td><td class="w qs">'+(lv.length?lv.map(function(x){return 'step <b>'+esc(x[0])+'</b> ('+x[1]+')'}).join(' · ')+(t.of?' <span class="mut">of '+t.of+' steps</span>':''):'<span class="mut">–</span>')+'</td></tr>'}).join('');
+  /* games */
+  var G={n:0,w:0,cpu:0,cpuw:0,pvp:0,turns:0,tn:0,min:0,mn:0,gu:0},byMode={},winM={},deckG={},len={'Under 5 min':0,'5 to 10 min':0,'10 to 20 min':0,'Over 20 min':0},gw=D30.map(function(){return 0}),gl=D30.map(function(){return 0});
+  L.forEach(function(e){var m=RG.game.exec(e.e);if(!m)return;var md=m[1],w=m[2]==='won',rest=m[3]||'',i=ix[dayKey(e.t)];G.n++;if(w)G.w++;
+    if(i!=null){if(w)gw[i]++;else gl[i]++}
+    byMode[md]=(byMode[md]||0)+1;winM[md]=winM[md]||{w:0,n:0};winM[md].n++;if(w)winM[md].w++;if(md==='Game vs CPU'){G.cpu++;if(w)G.cpuw++}else G.pvp++;
+    var a=/· (\d+) turns/.exec(rest),b=/· (\d+) min/.exec(rest),c=/· deck ([^·]+)/.exec(rest);if(a){G.turns+=+a[1];G.tn++}
+    if(b){var mm=+b[1];G.min+=mm;G.mn++;len[mm<5?'Under 5 min':mm<10?'5 to 10 min':mm<20?'10 to 20 min':'Over 20 min']++}
+    if(c){var dn=c[1].trim();deckG[dn]=(deckG[dn]||0)+1}if(/gave up/.test(rest))G.gu++});
+  vchart('cGames','xGames',D30,[{n:'Won',c:'var(--g)',v:gw},{n:'Lost',c:'var(--r)',v:gl}]);
+  $('gS').innerHTML=tile(G.n,'Games finished')+tile(pct(G.cpuw,G.cpu),'Win rate vs CPU')+tile(G.pvp,'Friend and casual games')+tile(G.tn?(G.turns/G.tn).toFixed(1):'–','Turns per game')+tile(G.mn?Math.round(G.min/G.mn)+' min':'–','Minutes per game')+tile(pct(G.gu,G.n),'Games given up');
+  bars('bMode',byMode,G.n);var WR={};Object.keys(winM).forEach(function(k){WR[k+' ('+winM[k].n+')']=Math.round(winM[k].w/winM[k].n*100)});
+  $('bWin').innerHTML=Object.keys(WR).length?Object.keys(WR).map(function(k){return '<div class="bar"><span>'+esc(k)+'</span><div class="tr"><div class="fi" style="width:'+Math.max(3,WR[k])+'%;background:var(--g)"></div></div><span class="n"><b>'+WR[k]+'%</b></span></div>'}).join(''):'<div class="mut" style="padding:6px 0">No games yet.</div>';
+  bars('bDeckG',deckG,Object.keys(deckG).reduce(function(a,k){return a+deckG[k]},0));bars('bLen',len,G.mn);
+  /* coins and shop */
+  var earn={},spent={},buy={},eT=0,sT=0,nb=0;
+  L.forEach(function(e){var m=RG.earn.exec(e.e);if(m){earn[m[2]]=(earn[m[2]]||0)+(+m[1]);eT+=+m[1];return}
+    var b=RG.buy.exec(e.e);if(b){var p=+b[3],k=b[1]==='line'?'Emote lines':b[1]==='deck box'?'Deck boxes':b[1]==='card back'?'Card backs':'Dice';spent[k]=(spent[k]||0)+p;sT+=p;nb++;var it=b[1]==='line'?'Line: '+(LTX[b[2]]||b[2]):b[1].charAt(0).toUpperCase()+b[1].slice(1)+': '+b[2];buy[it]=(buy[it]||0)+1;return}
+    var x=RG.boost.exec(e.e);if(x){spent['Pack boosts']=(spent['Pack boosts']||0)+(+x[2]);sT+=+x[2]}});
+  var held=0,np=0,lnOwn={},cos={};Object.keys(PL).forEach(function(u){var p=PL[u]||{};held+=+p.coins||0;np++;for(var k in (p.cos||{})){if(!p.cos[k])continue;var ty=k.slice(0,2),id=k.slice(2);if(ty==='l_')lnOwn[LTX[id]||id]=(lnOwn[LTX[id]||id]||0)+1;else{var nm=(ty==='x_'?'Deck box: ':ty==='b_'?'Card back: ':ty==='d_'?'Dice: ':'')+id;cos[nm]=(cos[nm]||0)+1}}});
+  $('eS').innerHTML=tile(eT,'Coins earned')+tile(sT,'Coins spent')+tile(nb,'Things bought')+tile(held,'Coins players hold now')+tile(np?Math.round(held/np):'–','Coins per player now');
+  bars('bEarn',earn,eT);bars('bSpent',spent,sT);bars('bBuy',buy,nb);bars('bLnOwn',lnOwn,np);
+  /* packs */
+  var pn=D30.map(function(){return 0}),pb=D30.map(function(){return 0}),boost={},po=0,pbo=0,wait=0,allOpen=0;
+  L.forEach(function(e){var m=RG.pack.exec(e.e);if(!m)return;po++;var i=ix[dayKey(e.t)];if(m[1]){pbo++;boost[m[1]==='Wild'?'Wildcard':m[1]]=(boost[m[1]==='Wild'?'Wildcard':m[1]]||0)+1;if(i!=null)pb[i]++}else if(i!=null)pn[i]++});
+  Object.keys(PL).forEach(function(u){var p=PL[u]||{};wait+=+p.packs||0;allOpen+=+p.opened||0});
+  vchart('cPacks','xPacks',D30,[{n:'Normal',c:'var(--b)',v:pn},{n:'With boost',c:'var(--y)',v:pb}]);
+  $('pS').innerHTML=tile(po,'Packs opened, 30 days')+tile(pct(pbo,po),'Opened with a boost')+tile(allOpen,'Packs opened, all time')+tile(wait,'Packs waiting to be opened');bars('bBoost',boost,pbo);
+  /* cards and decks */
+  var cc={},cd={},arch={},ty={},car={},nd=0;
+  Object.keys(PL).forEach(function(u){var ds=(PL[u]||{}).decks||{};Object.keys(ds).forEach(function(k){var d=ds[k]||{},cs=d.cards||{},n=0;for(var id in cs){var c=+cs[id]||0;if(!c)continue;n+=c;cc[id]=(cc[id]||0)+c;cd[id]=(cd[id]||0)+1;var info=CN[id];if(info){arch[info[2]==='Wild'?'Wildcard':info[2]]=(arch[info[2]==='Wild'?'Wildcard':info[2]]||0)+c;ty[TYN[info[1]]||info[1]]=(ty[TYN[info[1]]||info[1]]||0)+c}}
+    if(n){nd++;(d.em||[]).forEach(function(l){car[LTX[l]||l]=(car[LTX[l]||l]||0)+1})}})});
+  $('nDecks').textContent='('+nd+' decks)';
+  var top=Object.keys(cd).sort(function(a,b){return cd[b]-cd[a]||cc[b]-cc[a]}).slice(0,24);
+  $('gCards').innerHTML=top.length?top.map(function(id){var im=(window.CARDIMG&&CARDIMG[id])||'';return '<div>'+(im?'<img loading="lazy" alt="" src="'+esc(im)+'">':'')+'<b title="'+esc((CN[id]||[id])[0])+'">'+esc((CN[id]||[id])[0])+'</b><span>'+cd[id]+' deck'+(cd[id]>1?'s':'')+' · '+cc[id]+'x</span></div>'}).join(''):'<div class="mut">No saved decks yet.</div>';
+  var ta=Object.keys(arch).reduce(function(a,k){return a+arch[k]},0);bars('bArch',arch,ta);bars('bType',ty,ta);bars('bLnCar',car,nd);bars('bCos',cos,np);
+  /* problems */
+  var E={};L.forEach(function(e){var m=RG.err.exec(e.e);if(!m)return;var k=m[1],x=E[k]=E[k]||{n:0,u:{},t:0};x.n++;x.u[U(e)]=1;x.t=Math.max(x.t,e.t)});
+  var ek=Object.keys(E).sort(function(a,b){return E[b].n-E[a].n});
+  $('tErr').innerHTML=ek.length?ek.map(function(k){var x=E[k];return '<tr><td class="w">'+esc(k)+'</td><td class="r">'+x.n+'</td><td class="r">'+Object.keys(x.u).length+'</td><td>'+esc(ago(x.t))+'</td></tr>'}).join(''):'<tr><td colspan="4" class="mut">No errors recorded. Nice!</td></tr>';
+}
+function tutDone(u){var ids=[u];var g=guestOf(u);if(g)ids.push(g);var d={};evList().forEach(function(e){if(ids.indexOf(e.u)<0)return;var m=/^Tutorial (\d) - won/.exec(e.e);if(m)d[m[1]]=1});try{var p=PL[u]||{};}catch(x){}return Object.keys(d).sort()}
 /* --- accounts --- */
-var COLS=[['nick','Player'],['src','Came from'],['dev','Device'],['first','First visit'],['level','Lvl'],['games','Games'],['wins','Wins'],['coins','Coins'],['packs','Packs left'],['opened','Packs opened'],['uniq','Unique cards'],['cards','Total cards'],['decks','Decks'],['seen','Last seen']];
+var COLS=[['nick','Player'],['src','Came from'],['dev','Device'],['first','First visit'],['level','Lvl'],['games','Games'],['wins','Wins'],['wr','Win %'],['streak','Streak'],['pt','Play time'],['tut','Tutorials'],['coins','Coins'],['packs','Packs left'],['opened','Packs opened'],['uniq','Unique cards'],['cards','Total cards'],['decks','Decks'],['lines','Lines'],['seen','Last seen']];
 function accRows(){var out=[];Object.keys(PL).forEach(function(u){var p=PL[u]||{},r=PR[u]||{},s=SRC[u]||{};var cards=0,uniq=0;for(var k in (p.owned||{})){var c=+p.owned[k]||0;cards+=c;if(c>0)uniq++}
-  out.push({uid:u,nick:name(u),src:srcOf(u)?srcName(srcOf(u)):'',dev:s.dt?s.dt+' '+s.os:'',first:firstTs(u),level:p.level||Math.floor((p.xp||0)/100)+1,xp:p.xp||0,games:p.games||0,wins:p.wins||0,coins:p.coins||0,packs:p.packs||0,opened:p.opened||0,cards:cards,uniq:uniq,decks:Object.keys(p.decks||{}).length,seen:ONL[u]?Date.now()+1:(r.seen||0)})});return out}
+  out.push({uid:u,nick:name(u),src:srcOf(u)?srcName(srcOf(u)):'',dev:s.dt?s.dt+' '+s.os:'',first:firstTs(u),level:p.level||Math.floor((p.xp||0)/100)+1,xp:p.xp||0,games:p.games||0,wins:p.wins||0,coins:p.coins||0,packs:p.packs||0,opened:p.opened||0,cards:cards,uniq:uniq,decks:Object.keys(p.decks||{}).length,wr:p.games?Math.min(100,Math.round((p.wins||0)/p.games*100)):-1,streak:p.streak||0,pt:+p.pt||0,tut:tutDone(u).length,lines:Object.keys(p.cos||{}).filter(function(k){return /^l_/.test(k)&&p.cos[k]}).length,seen:ONL[u]?Date.now()+1:(r.seen||0)})});return out}
 function paintAcc(){
   var rows=accRows(),q=$('q').value.trim().toLowerCase();
   var games=0,packs=0,day=0;rows.forEach(function(r){games+=r.games;packs+=r.opened;if(r.seen>Date.now()-864e5)day++});
@@ -229,7 +382,7 @@ function paintAcc(){
   rows.sort(function(a,b){var x=a[sortK],y=b[sortK];return (typeof x==='string'?x.localeCompare(y):x-y)*sortD});
   $('accN').textContent=rows.length+' shown. Click a player for details.';
   $('accH').innerHTML=COLS.map(function(c){return '<th data-k="'+c[0]+'">'+c[1]+(sortK===c[0]?(sortD<0?' ▼':' ▲'):'')+'</th>'}).join('');
-  $('tAcc').innerHTML=rows.length?rows.map(function(r){return '<tr class="ck" data-u="'+esc(r.uid)+'"><td>'+avatar(r.uid)+esc(r.nick)+'</td><td>'+(r.src?'<span class="src">'+esc(r.src)+'</span>':'<span class="mut">–</span>')+'</td><td>'+esc(r.dev||'–')+'</td><td>'+esc(r.first?when(r.first):'–')+'</td><td>'+r.level+'</td><td>'+r.games+'</td><td>'+r.wins+'</td><td>'+r.coins+'</td><td>'+r.packs+'</td><td>'+r.opened+'</td><td>'+r.uniq+' <span class="mut">('+Math.round(r.uniq/SET1*100)+'%)</span></td><td>'+r.cards+'</td><td>'+r.decks+'</td><td>'+(ONL[r.uid]?'<span class="on">Online now</span>':esc(ago(r.seen)))+'</td></tr>'}).join(''):'<tr><td colspan="14" class="mut">No accounts yet.</td></tr>';
+  $('tAcc').innerHTML=rows.length?rows.map(function(r){return '<tr class="ck" data-u="'+esc(r.uid)+'"><td>'+avatar(r.uid)+esc(r.nick)+'</td><td>'+(r.src?'<span class="src">'+esc(r.src)+'</span>':'<span class="mut">–</span>')+'</td><td>'+esc(r.dev||'–')+'</td><td>'+esc(r.first?when(r.first):'–')+'</td><td>'+r.level+'</td><td>'+r.games+'</td><td>'+r.wins+'</td><td>'+(r.wr<0?'–':r.wr+'%')+'</td><td>'+(r.streak||'–')+'</td><td>'+esc(mins(r.pt))+'</td><td>'+r.tut+' / 8</td><td>'+r.coins+'</td><td>'+r.packs+'</td><td>'+r.opened+'</td><td>'+r.uniq+' <span class="mut">('+Math.round(r.uniq/SET1*100)+'%)</span></td><td>'+r.cards+'</td><td>'+r.decks+'</td><td>'+r.lines+'</td><td>'+(ONL[r.uid]?'<span class="on">Online now</span>':esc(ago(r.seen)))+'</td></tr>'}).join(''):'<tr><td colspan="19" class="mut">No accounts yet.</td></tr>';
 }
 $('accH').addEventListener('click',function(e){var th=e.target.closest('th');if(!th)return;var k=th.dataset.k;if(sortK===k)sortD=-sortD;else{sortK=k;sortD=k==='nick'||k==='src'||k==='dev'?1:-1}paintAcc()});
 $('q').addEventListener('input',paintAcc);
@@ -244,7 +397,11 @@ function openP(u){var p=PL[u]||{},r=PR[u]||{},s=SRC[u]||{},g=s.guest||'',gs=g?SR
    (a&&a.ts>Date.now()-150000?'<div class="st" style="margin-top:14px"><span>Doing now</span><b style="font-size:20px">'+esc(a.a||'On the site')+'</b></div>':'')+
    '<div class="kv">'+kv('Came from',srcName(src))+kv('Link tag',f.tag)+kv('Website that sent them',f.ref)+kv('Opened in app',f.app)+kv('First page',f.land?landName(f.land):'')+kv('First visit',f.ts?when(f.ts):'')+
    kv('Device',(s.dt||gs.dt||'')+' '+(s.os||gs.os||''))+kv('Browser',s.br||gs.br)+kv('Screen',(s.sw||gs.sw)?(s.sw||gs.sw)+' x '+(s.sh||gs.sh):'')+kv('Language',s.lang||gs.lang)+kv('Time zone',s.tz||gs.tz?tzNice(s.tz||gs.tz):'')+
-   (isAcc(u)?kv('Level',p.level||Math.floor((p.xp||0)/100)+1)+kv('Games / wins',(p.games||0)+' / '+(p.wins||0))+kv('Packs opened',p.opened||0)+kv('Cards',uniq+' unique, '+cards+' total')+kv('Last seen',ONL[u]?'Online now':ago(r.seen)):'')+'</div>'+
+   (isAcc(u)?kv('Level',p.level||Math.floor((p.xp||0)/100)+1)+kv('Games / wins',(p.games||0)+' / '+(p.wins||0))+kv('Win rate',p.games?Math.min(100,Math.round((p.wins||0)/p.games*100))+'%':'')+kv('Coins',p.coins||0)+kv('Play streak',p.streak?p.streak+' days':'')+kv('Play time',mins(p.pt))+kv('Packs opened / waiting',(p.opened||0)+' / '+(p.packs||0))+kv('Cards',uniq+' unique, '+cards+' total')+
+     kv('Tutorials finished',(function(){var d=tutDone(u);return d.length?d.map(function(n){return TNM[n]||n}).join(', '):'none yet'})())+kv('Emote lines owned',Object.keys(p.cos||{}).filter(function(k){return /^l_/.test(k)&&p.cos[k]}).length)+kv('Cosmetics owned',Object.keys(p.cos||{}).filter(function(k){return !/^l_/.test(k)&&p.cos[k]}).length)+
+     kv('Decks',Object.keys(p.decks||{}).map(function(k){var d=p.decks[k]||{};return d.name||('Deck '+k)}).join(', '))+kv('Last seen',ONL[u]?'Online now':ago(r.seen)):'')+'</div>'+
+   (function(){var gm=L.filter(function(e){return RG.game.test(e.e)}),w=gm.filter(function(e){return / - won/.test(e.e)}).length,lv=L.filter(function(e){return RG.left.test(e.e)});
+     return '<div class="kv">'+kv('Games, last 30 days',gm.length?gm.length+' ('+w+' won)':'0')+kv('Last tutorial left at',lv.length?lv[0].e.replace(/^Tutorial (\d) - left at /,'Tutorial $1, '):'')+kv('Coins earned, 30 days',L.reduce(function(a,e){var m=RG.earn.exec(e.e);return a+(m?+m[1]:0)},0))+kv('Things bought, 30 days',L.filter(function(e){return RG.buy.test(e.e)||RG.boost.test(e.e)}).length)+kv('Errors, 30 days',L.filter(function(e){return RG.err.test(e.e)}).length)+'</div>'})()+
    '<h2 style="margin-top:6px">History, last 30 days</h2><div class="box" style="max-height:420px">'+(L.length?L.map(function(e){return evRow(e,true)}).join(''):'<div class="msg">No activity recorded yet.</div>')+'</div>';
   $('dlg').hidden=false;$('dlgX').onclick=function(){$('dlg').hidden=true}}
 document.addEventListener('click',function(e){var t=e.target.closest('[data-u]');if(t&&!t.closest('#dlg .hd')){openP(t.dataset.u)}});
@@ -267,7 +424,7 @@ function paintRep(){
   $('lBug').innerHTML=b.length?b.map(function(v){var extra={};for(var k in v)if(['uid','n','cat','msg','t','k'].indexOf(k)<0)extra[k]=v[k];
     return '<div class="card"><span class="tag">'+esc(v.cat||'?')+'</span><b>'+esc(v.n||name(v.uid))+'</b> <span class="mut" style="font-size:13px">'+esc(when(v.t))+'</span><div style="margin-top:6px;white-space:pre-wrap">'+esc(v.msg)+'</div>'+(Object.keys(extra).length?'<details><summary>Game details</summary><pre>'+esc(JSON.stringify(extra,null,2))+'</pre></details>':'')+'</div>'}).join(''):'<div class="msg">No bug reports.</div>';
 }
-function paintAll(){paintLive();paintAcc();paintSrc();paintEv();paintRep()}
+function paintAll(){paintLive();paintAcc();paintSrc();paintEv();paintRep();paintStats()}
 function loadAcc(){
   var db=firebase.database();
   return Promise.all([db.ref('players').once('value'),db.ref('profiles').once('value')]).then(function(a){PL=a[0].val()||{};PR=a[1].val()||{};paintAll()},function(){denied('players / profiles')});
@@ -279,8 +436,8 @@ function start(){
   listen('rooms/casualq/peers',function(v){QU=v;paintLive()});
   listen('visitors',function(v){GU=v;paintLive()});
   listen('act',function(v){ACT=v;paintLive();paintSrc()});
-  listen('src',function(v){SRC=v;paintAll()});
-  listen('ev',function(v){EV=v;paintEv();paintSrc()},db.ref('ev').orderByChild('t').startAt(Date.now()-KEEP).limitToLast(3000));
+  listen('src',function(v){SRC=v;paintAll()});['wild','sea','land','sky'].forEach(function(a){var sc=document.createElement('script');sc.src='cards-'+a+'.js';sc.onload=function(){clearTimeout(window.__stT);window.__stT=setTimeout(paintStats,300)};document.head.appendChild(sc)});
+  listen('ev',function(v){EV=v;paintEv();paintSrc();clearTimeout(window.__stT);window.__stT=setTimeout(paintStats,400)},db.ref('ev').orderByChild('t').startAt(Date.now()-KEEP).limitToLast(9000));
   listen('reports',function(v){REP=v;paintRep()});
   listen('bugs',function(v){BUG=v;paintRep()});
   paintLinks();loadAcc();pollRooms();prune();timer=setInterval(function(){pollRooms();paintLive()},10000);
@@ -299,7 +456,7 @@ function init(){
     if(ok)start();else{$('gate').hidden=false;$('gate').textContent=u&&!u.isAnonymous?'This account is not the admin account. Sign out and use '+ADMIN+'.':'Sign in with the admin Google account to see the dashboard.'}
   });
 }
-window.__adm={init:init,start:start,set:function(k,v){({PL:function(){PL=v},PR:function(){PR=v},ONL:function(){ONL=v},GU:function(){GU=v},QU:function(){QU=v},ACT:function(){ACT=v},SRC:function(){SRC=v},EV:function(){EV=v}})[k]();},paint:function(){paintLinks();paintAll()}};
+window.__adm={stats:function(){paintStats()},init:init,start:start,set:function(k,v){({PL:function(){PL=v},PR:function(){PR=v},ONL:function(){ONL=v},GU:function(){GU=v},QU:function(){QU=v},ACT:function(){ACT=v},SRC:function(){SRC=v},EV:function(){EV=v}})[k]();},paint:function(){paintLinks();paintAll()}};
 if(window.__ADMIN_PREVIEW)return;
 var FB='https://www.gstatic.com/firebasejs/10.12.5/firebase-';
 function load(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}

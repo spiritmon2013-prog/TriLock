@@ -877,7 +877,7 @@ function showPack(cs){
     return '<button class="cd '+g+'" aria-label="Flip card"><span class="in"><span class="bk" style="background-image:url('+BK+')"></span><span class="fr"><img alt="'+esc(nm[c.id])+'" src="'+TH[c.id]+'">'+(c.nw?'<b class="nw">NEW</b>':c.dup>1?'<b class="nw d">x'+c.dup+'</b>':'')+'</span></span></button>'}).join('');
   var n=function(g){return cs.filter(function(c){return(GR[c.id]||'C')===g}).length};
   document.getElementById('pks').textContent=n('R')+' Rare \u00b7 '+n('U')+' Uncommon \u00b7 '+n('C')+' Common'+(cs.some(function(c){return c.nw})?' \u00b7 '+cs.filter(function(c){return c.nw}).length+' new':'')}
-function openPack(b){if(PK.packs<1)return;if(PK.packs>=MAXP)PK.next=Date.now()+H;PK.packs--;
+function openPack(b){if(PK.packs<1)return;try{window.__tlev&&window.__tlev('Opened a pack'+(b?' ('+b+' boost)':''))}catch(e){}if(PK.packs>=MAXP)PK.next=Date.now()+H;PK.packs--;
   var cs=gen(b).map(function(id){var had=PK.owned[id]||0;PK.owned[id]=had+1;return{id:id,nw:!had,dup:had+1}});PK.opened++;psave(cs.map(function(c){return c.id}));try{msCount('p')}catch(e){}showPack(cs);tick();if(window.__packFx){try{window.__packFx(cs)}catch(e){pcn.querySelectorAll('.cd').forEach(function(c){c.classList.add('open')})}}}
 function packMenu(){var old=document.getElementById('pkm');if(old)old.remove();
   var on=!!(LIVE&&USER&&PROF&&DBR&&RDY),coins=on?(PROF.coins||0):0,sel=null;
@@ -899,7 +899,7 @@ function packMenu(){var old=document.getElementById('pkm');if(old)old.remove();
   m.onclick=function(e){if(e.target===m)close()};m.querySelector('.pkm-q').onclick=close;
   m.querySelector('.pkm-n').onclick=function(){close();openPack(null)};
   bx.onclick=function(){if(bx.disabled)return;var b=sel;close();PROF.coins=(PROF.coins||0)-BCOST;
-    DBR.update({coins:PROF.coins}).then(function(){try{window.__coinSfx&&window.__coinSfx()}catch(e){}},function(){msg('Could not save your coins. Check your connection.')});
+    DBR.update({coins:PROF.coins}).then(function(){try{window.__coinSfx&&window.__coinSfx();window.__tlev&&window.__tlev('Pack boost: '+b+' ('+BCOST+' coins)')}catch(e){}},function(){msg('Could not save your coins. Check your connection.')});
     try{msBadge()}catch(e){}openPack(b)};
   upd()}
 document.getElementById('pko').onclick=function(){if(PK.packs<1)return;packMenu()};
@@ -1136,22 +1136,22 @@ function msD(){var m=PROF.ms||(PROF.ms={});return m.d&&m.d.t===today()?m.d.c||{}
 function msW(){var m=PROF.ms||(PROF.ms={});return m.w&&m.w.k===wkey()?m.w.c||{}:{}}
 function msCount(k){if(!(LIVE&&USER&&PROF&&DBR&&RDY))return;PROF.st=PROF.st||{};var d=stD(),w=stW();d[k]=(d[k]||0)+1;w[k]=(w[k]||0)+1;PROF.st.d=d;PROF.st.w=w;DBR.update({'st/d':d,'st/w':w}).catch(function(){});msBadge()}
 function rwChips(r){var h='';if(r.c)h+='<span class="rc"><span class="cn"></span>'+r.c+'</span>';if(r.x)h+='<span class="rc">+'+r.x+' XP</span>';if(r.pk)h+='<span class="rc">+'+r.pk+' pack'+(r.pk>1?'s':'')+'</span>';if(r.bx)h+='<span class="rc bx">'+esc(boxOf(r.bx).n)+' box</span>';return h}
-function giveUp(r,up){if(r.c){PROF.coins=(PROF.coins||0)+r.c;up.coins=PROF.coins}if(r.x){PROF.xp=(PROF.xp||0)+r.x;up.xp=PROF.xp;up.level=myLv()}if(r.pk){PK.packs=(PK.packs||0)+r.pk;up.packs=PK.packs}if(r.bx){PROF.cos=PROF.cos||{};PROF.cos['x_'+r.bx]=1;up['cos/x_'+r.bx]=1}}
+var GSRC='reward';function giveUp(r,up){if(r.c){PROF.coins=(PROF.coins||0)+r.c;up.coins=PROF.coins;try{window.__tlev&&window.__tlev('Earned '+r.c+' coins ('+GSRC+')')}catch(e){}}if(r.x){PROF.xp=(PROF.xp||0)+r.x;up.xp=PROF.xp;up.level=myLv()}if(r.pk){PK.packs=(PK.packs||0)+r.pk;up.packs=PK.packs}if(r.bx){PROF.cos=PROF.cos||{};PROF.cos['x_'+r.bx]=1;up['cos/x_'+r.bx]=1}}
 function msSave(up,txt){DBR.update(up).then(function(){msg(txt)},function(e){msg('Could not save ('+((e&&e.code)||e)+'). Reload the page and try again.')});msAll()}
-function claimD(id){var m=dayPick().filter(function(x){return x.id===id})[0];if(!m||msD()[id]||(stD()[m.k]||0)<m.goal)return;var up={},c=msD();c[id]=1;PROF.ms.d={t:today(),c:c};up['ms/d']=PROF.ms.d;giveUp(m,up);msSave(up,'Reward claimed!')}
-function claimW(id){var m=WLIST.filter(function(x){return x.id===id})[0];if(!m||msW()[id]||(stW()[m.k]||0)<m.goal)return;var up={},c=msW();c[id]=1;PROF.ms.w={k:wkey(),c:c};up['ms/w']=PROF.ms.w;giveUp(m,up);msSave(up,'Reward claimed!')}
-function claimA(id){var a=ALIST.filter(function(x){return x.id===id})[0];PROF.ms.a=PROF.ms.a||{};if(!a||PROF.ms.a[id]||a.v()<a.goal)return;var up={};PROF.ms.a[id]=1;up['ms/a/'+id]=1;giveUp(a,up);msSave(up,a.bx?'You got the '+boxOf(a.bx).n+' deck box!':'Reward claimed!')}
-function claimL(){var cur=myLv(),from=(PROF.ms.lv||1)+1,up={},got=0,bx=null;for(var L=from;L<=cur;L++){var r=lvReward(L);giveUp(r,up);if(r.bx)bx=r.bx;got++}if(!got)return;PROF.ms.lv=cur;up['ms/lv']=cur;msSave(up,bx?'Level rewards claimed, including the '+boxOf(bx).n+' deck box!':'Level rewards claimed!')}
+function claimD(id){var m=dayPick().filter(function(x){return x.id===id})[0];if(!m||msD()[id]||(stD()[m.k]||0)<m.goal)return;var up={},c=msD();c[id]=1;PROF.ms.d={t:today(),c:c};up['ms/d']=PROF.ms.d;GSRC='daily mission';giveUp(m,up);msSave(up,'Reward claimed!')}
+function claimW(id){var m=WLIST.filter(function(x){return x.id===id})[0];if(!m||msW()[id]||(stW()[m.k]||0)<m.goal)return;var up={},c=msW();c[id]=1;PROF.ms.w={k:wkey(),c:c};up['ms/w']=PROF.ms.w;GSRC='weekly mission';giveUp(m,up);msSave(up,'Reward claimed!')}
+function claimA(id){var a=ALIST.filter(function(x){return x.id===id})[0];PROF.ms.a=PROF.ms.a||{};if(!a||PROF.ms.a[id]||a.v()<a.goal)return;var up={};PROF.ms.a[id]=1;up['ms/a/'+id]=1;GSRC='achievement';giveUp(a,up);msSave(up,a.bx?'You got the '+boxOf(a.bx).n+' deck box!':'Reward claimed!')}
+function claimL(){var cur=myLv(),from=(PROF.ms.lv||1)+1,up={},got=0,bx=null;GSRC='level reward';for(var L=from;L<=cur;L++){var r=lvReward(L);giveUp(r,up);if(r.bx)bx=r.bx;got++}if(!got)return;PROF.ms.lv=cur;up['ms/lv']=cur;msSave(up,bx?'Level rewards claimed, including the '+boxOf(bx).n+' deck box!':'Level rewards claimed!')}
 function buyCos(k,id){var it=cosOf(k,id),kind=k==='B'?'card back':'dice';if(!(LIVE&&USER&&PROF&&DBR&&RDY)){$('shm').textContent='Sign in to buy things in the Shop.';return}
   if(!it.p||ownCos(k,id))return;if((PROF.coins||0)<it.p){$('shm').textContent='You need '+(it.p-(PROF.coins||0))+' more coins. Finish missions to earn them.';return}
   if(!confirm('Buy '+it.n+' ('+kind+') for '+it.p+' coins?'))return;
   var key=(k==='B'?'b_':'d_')+id;PROF.coins-=it.p;PROF.cos=PROF.cos||{};PROF.cos[key]=1;var up={coins:PROF.coins};up['cos/'+key]=1;
-  DBR.update(up).then(function(){$('shm').textContent='You got '+it.n+'! Pick it for a deck in the deck builder.';try{window.__coinSfx&&window.__coinSfx()}catch(e){}},function(e){$('shm').textContent='Could not save ('+((e&&e.code)||e)+').'});msAll()}
+  DBR.update(up).then(function(){try{window.__tlev&&window.__tlev('Bought '+kind+': '+it.n+' ('+it.p+' coins)')}catch(e){}$('shm').textContent='You got '+it.n+'! Pick it for a deck in the deck builder.';try{window.__coinSfx&&window.__coinSfx()}catch(e){}},function(e){$('shm').textContent='Could not save ('+((e&&e.code)||e)+').'});msAll()}
 function buyBox(id){var b=boxOf(id);if(!(LIVE&&USER&&PROF&&DBR&&RDY)){$('shm').textContent='Sign in to buy things in the Shop.';return}
   if(b.g!=='shop'||ownBox(id))return;if((PROF.coins||0)<b.p){$('shm').textContent='You need '+(b.p-(PROF.coins||0))+' more coins. Finish missions to earn them.';return}
   if(!confirm('Buy the '+b.n+' deck box for '+b.p+' coins?'))return;
   PROF.coins-=b.p;PROF.cos=PROF.cos||{};PROF.cos['x_'+id]=1;var up={coins:PROF.coins};up['cos/x_'+id]=1;
-  DBR.update(up).then(function(){$('shm').textContent='You bought the '+b.n+' deck box! Pick it for a deck in the deck builder.'},function(e){$('shm').textContent='Could not save ('+((e&&e.code)||e)+').'});msAll()}
+  DBR.update(up).then(function(){try{window.__tlev&&window.__tlev('Bought deck box: '+b.n+' ('+b.p+' coins)')}catch(e){}$('shm').textContent='You bought the '+b.n+' deck box! Pick it for a deck in the deck builder.'},function(e){$('shm').textContent='Could not save ('+((e&&e.code)||e)+').'});msAll()}
 function nClaim(){if(!(LIVE&&USER&&PROF&&RDY))return 0;var n=0,d=stD(),w=stW(),cd=msD(),cw=msW();
   dayPick().forEach(function(m){if(!cd[m.id]&&(d[m.k]||0)>=m.goal)n++});WLIST.forEach(function(m){if(!cw[m.id]&&(w[m.k]||0)>=m.goal)n++});
   var aa=(PROF.ms&&PROF.ms.a)||{};ALIST.forEach(function(a){try{if(!aa[a.id]&&a.v()>=a.goal)n++}catch(e){}});if(myLv()>((PROF.ms&&PROF.ms.lv)||1))n++;return n}
@@ -1257,7 +1257,7 @@ function buyLine(id){var l=null;LINES.forEach(function(x){if(x.id===id)l=x});if(
   if(ownLine(l))return;if((PROF.coins||0)<l.p){$('shm').textContent='You need '+(l.p-(PROF.coins||0))+' more coins. Finish missions to earn them.';return}
   if(!confirm('Buy the line "'+l.t.replace('{op}','<Opponent>')+'" for '+l.p+' coins?'))return;
   PROF.coins-=l.p;PROF.cos=PROF.cos||{};PROF.cos['l_'+id]=1;var up={coins:PROF.coins};up['cos/l_'+id]=1;
-  DBR.update(up).then(function(){$('shm').textContent='You got the line "'+l.t.replace('{op}','<Opponent>')+'"! Use it with the chat button during a game.'},function(e){$('shm').textContent='Could not save ('+((e&&e.code)||e)+').'});msAll()}
+  DBR.update(up).then(function(){try{window.__tlev&&window.__tlev('Bought line: '+id+' ('+l.p+' coins)')}catch(e){}$('shm').textContent='You got the line "'+l.t.replace('{op}','<Opponent>')+'"! Use it with the chat button during a game.'},function(e){$('shm').textContent='Could not save ('+((e&&e.code)||e)+').'});msAll()}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-bline]');if(b)buyLine(b.dataset.bline)});
 function ui(){
   var au=$('au');au.hidden=!LIVE;
@@ -1795,12 +1795,15 @@ function doing(){
   var over=document.querySelector('.banner.over b,#fV .pn.ov b');if(over)return m+' - '+(/you win/i.test(over.textContent||'')?'won':'finished');
   var tn=0;try{tn=(typeof G!=='undefined'&&G&&G.turn)||0}catch(e){}
   return m+(tn?' - turn '+tn:' - getting ready')}
-var db=null,uid=null,signed=false,me=null,conn=null,last='',lastEv='',evN=0,hb=null,hb2=null;
-function ev(e){if(!db||!uid||evN>=60||e===lastEv)return;lastEv=e;evN++;try{db.ref('ev').push({u:uid,s:signed?1:0,e:String(e).slice(0,80),t:firebase.database.ServerValue.TIMESTAMP}).catch(function(){})}catch(x){}}
+var db=null,uid=null,signed=false,me=null,conn=null,last='',lastEv='',evN=0,hb=null,hb2=null,errN=0,errSeen={},gT0=0,gKey='',pendEv=[];
+function ev(e,force){if(!db||!uid){if(force&&pendEv.length<20)pendEv.push(e);return}if(evN>=150||(!force&&e===lastEv))return;lastEv=e;evN++;try{db.ref('ev').push({u:uid,s:signed?1:0,e:String(e).slice(0,80),t:firebase.database.ServerValue.TIMESTAMP}).catch(function(){})}catch(x){}}
 function put(force){if(!me)return;var a=doing();if(!force&&a===last)return;
   var gameEnd=/ - (won|finished)$/.test(a),prev=last;last=a;
   me.set({ts:firebase.database.ServerValue.TIMESTAMP,a:a,pg:PG,s:signed?1:0,d:D.t+' '+D.os,src:srcLabel(first),st:sesT}).catch(function(){});
-  if(gameEnd)ev(a);else if(!/ - turn \d+$/.test(a)||!/ - turn \d+$/.test(prev)||prev.split(' - ')[0]!==a.split(' - ')[0])ev(a.replace(/ - turn \d+$/,' - started').replace(/ - getting ready$/,' - opened'))}
+  var gk=a.split(' - ')[0];if(/ - turn \d+$/.test(a)&&gKey!==gk){gKey=gk;gT0=Date.now()}
+  if(gameEnd){var x=a,tn=0;try{tn=(typeof G!=='undefined'&&G&&G.turn)||0}catch(e){}if(tn)x+=' · '+tn+' turns';if(gT0)x+=' · '+Math.max(1,Math.round((Date.now()-gT0)/60000))+' min';
+    try{if(!/^Tutorial/.test(gk)){var fr=document.body.classList.contains('fr'),de=document.getElementById(fr?'fD':'pA'),dn='';if(de){if(de.options&&de.selectedIndex>=0)dn=de.options[de.selectedIndex].text;else dn=de.textContent||''}dn=String(dn).replace(/\s+/g,' ').trim().slice(0,22);if(dn)x+=' · deck '+dn}}catch(e){}
+    if(window.__gaveUp){x+=' · gave up';window.__gaveUp=0}gKey='';gT0=0;if(/^Tutorial/.test(gk))ls('tl_tp','');ev(x,1)}else if(!/ - turn \d+$/.test(a)||!/ - turn \d+$/.test(prev)||prev.split(' - ')[0]!==a.split(' - ')[0])ev(a.replace(/ - turn \d+$/,' - started').replace(/ - getting ready$/,' - opened'))}
 function clear(){clearInterval(hb);clearInterval(hb2);hb=hb2=null;if(conn){try{conn.off()}catch(e){}conn=null}if(me){try{me.onDisconnect().cancel();me.remove().catch(function(){})}catch(e){}me=null}}
 function begin(u){clear();uid=u.uid;signed=!u.isAnonymous;db=firebase.database();last='';
   if(!signed)ls('tl_guid',uid);
@@ -1811,10 +1814,19 @@ function begin(u){clear();uid=u.uid;signed=!u.isAnonymous;db=firebase.database()
   if(signed&&g&&g!==uid&&!ls('tl_lk_'+uid)){ls('tl_lk_'+uid,'1');ev('Signed in with Google')}
   me=db.ref('act/'+uid);
   conn=db.ref('.info/connected');conn.on('value',function(s){if(s.val()!==true)return;me.onDisconnect().remove();put(true)});
+  var op=tpGet();if(op&&!op.s&&!GAME)tpSend(op);pendEv.splice(0).forEach(function(e){ev(e,1)});
   if(newSession){newSession=false;var c=now.tag||now.app||now.ref;ev('Opened the site'+(c?' (from '+c+')':'')+' on '+D.t)}
   hb=setInterval(function(){put(false)},5000);
-  hb2=setInterval(function(){if(me)me.update({ts:firebase.database.ServerValue.TIMESTAMP}).catch(function(){})},60000)}
+  hb2=setInterval(function(){if(signed&&document.visibilityState==='visible'){try{db.ref('players/'+uid+'/pt').set(firebase.database.ServerValue.increment(1)).catch(function(){})}catch(e){}}if(me)me.update({ts:firebase.database.ServerValue.TIMESTAMP}).catch(function(){})},60000)}
 window.addEventListener('hashchange',function(){setTimeout(function(){put(false)},50)});
+window.__tlev=function(e){ev(e,1)};
+function errEv(m,f,l){m=String(m||'').replace(/\s+/g,' ').slice(0,60);if(!m||errN>=5||errSeen[m])return;errSeen[m]=1;errN++;var w=String(f||'').split('/').pop().split('?')[0];ev('Error: '+m+(w?' ('+w+(l?':'+l:'')+')':''),1)}
+window.addEventListener('error',function(e){if(e&&e.message)errEv(e.message,e.filename,e.lineno)});
+window.addEventListener('unhandledrejection',function(e){var r=e&&e.reason;errEv(r&&r.message?r.message:String(r||'promise failed'),'',0)});
+function tpGet(){try{return JSON.parse(ls('tl_tp')||'null')}catch(e){return null}}
+function tpSend(p){if(!p||p.s||!p.n)return;p.s=1;ls('tl_tp',JSON.stringify(p));ev('Tutorial '+p.n+' - left at step '+(p.i+1)+'/'+p.of+(p.t?': '+p.t:''),1)}
+window.__tutStep=function(n,i,of,t){var o=tpGet();if(o&&!o.s&&(o.n!==n||i<o.i))tpSend(o);var p={n:n,i:i,of:of,t:String(t||'').replace(/<[^>]*>/g,'').slice(0,34),s:0};ls('tl_tp',JSON.stringify(p))};
+window.addEventListener('pagehide',function(){tpSend(tpGet())});
 (function wait(n){try{if(window.firebase&&firebase.apps&&firebase.apps.length&&firebase.database&&firebase.auth){firebase.auth().onAuthStateChanged(function(u){if(u)begin(u);else clear()});return}}catch(e){}if(n<120)setTimeout(function(){wait(n+1)},1000)})(0);
 })();
 </script>
