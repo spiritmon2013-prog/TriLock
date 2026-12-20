@@ -5052,7 +5052,7 @@ html body.tut #tutFC.act{top:58px!important;left:8px!important;right:8px!importa
 /* opponent's hand peeks in at the top */
 html body.play .ohand{top:-8px!important;height:58px!important;left:110px!important;right:110px!important;--hh:58px!important;--ov:22px!important}
 /* your hand between your picture and the Mana button */
-html body.play .hand{position:fixed!important;left:64px!important;right:56px!important;bottom:calc(4px + env(safe-area-inset-bottom,0px))!important;top:auto!important;--hh:var(--ptHH,min(15vh,108px))!important;height:var(--hh)!important}
+html body.play .hand{position:fixed!important;left:64px!important;right:56px!important;bottom:var(--ptHB,4px)!important;top:auto!important;--hh:var(--ptHH,min(15vh,108px))!important;height:var(--hh)!important}
 html body.play .hand .hc,html body.play .hand .hc.dw{transform:translateY(var(--dy,0px)) rotate(var(--rot,0deg))!important;transform-origin:50% 120%}
 html body.play .hand .hc:hover{transform:translateY(-10%) scale(1.08)!important}
 html body.play .hand .hc.open{transform:translateY(-22%) scale(1.15)!important}
@@ -5079,14 +5079,14 @@ html body.mzo #vsBar,html body.mzo #tutMB,html body.mzo #mpM{visibility:hidden!i
 window.__PT=function(){return innerWidth<=760&&innerHeight>=innerWidth&&!!document.body&&document.body.classList.contains('play')};
 window.__ptBadge=function(A,B){var H=innerHeight;
  function put(d,l,t,s){d.style.left=l+'px';d.style.top=t+'px';d.style.width=s+'px';d.style.height=s+'px';d.classList.add('tiny');var a=d.querySelector('.pa');if(a){a.style.width=a.style.height=s+'px';a.style.fontSize=Math.round(s*.42)+'px'}d.classList.add('vis')}
- var bt=window.__ptBT||H-118,av=window.__ptAv||46;put(B,innerWidth-48,4,42);put(A,6,bt+24,av);
+ var hh=window.__ptHHv||100,ar=document.querySelector('.ar.mat'),ab=ar?ar.getBoundingClientRect().bottom:0,bt=Math.min(window.__ptBT||H-118,ab?ab+6:9e9);window.__ptBTl=bt;document.documentElement.style.setProperty('--ptHB',Math.max(4,Math.round(H-(bt+6+hh)))+'px');var av=window.__ptAv||46;put(B,innerWidth-48,4,42);put(A,6,bt+24,av);
  var d=document.documentElement.style;d.setProperty('--rmx','6px');d.setProperty('--rmy',bt+'px');
  var lo=document.querySelector('.lpx.op.vis'),xo=document.querySelector('.ar.mat .g-oxl');if(lo&&xo){var lr=lo.getBoundingClientRect();d.setProperty('--rox',Math.round(lr.left-6-xo.offsetWidth)+'px');d.setProperty('--roy',Math.round(lr.top+lr.height/2-10)+'px')}};
-window.__ptMz=function(B){B.style.left=(innerWidth-50)+'px';B.style.top=((window.__ptBT||innerHeight-118)+6)+'px';
+window.__ptMz=function(B){B.style.left=(innerWidth-50)+'px';B.style.top=((window.__ptBTl||window.__ptBT||innerHeight-118)+6)+'px';
  var hd=document.querySelector('.hand');if(hd&&hd.style.right){hd.style.removeProperty('right');hd.style.removeProperty('left')}};
 /* upright phones: measure the screen once and keep the board that size (the browser bars sliding in and out no longer resize it) */
 (function(){var W0=0,H0=0;function size(f){if(!(window.__PT&&__PT()))return;var w=innerWidth,h=innerHeight;
- if(!f&&w===W0&&Math.abs(h-H0)<150)return;W0=w;H0=h;var hh=Math.min(h*.15,108),Bn=hh+10,T=Math.max(40,Math.min((w-46)/4.12,(h-50-Bn-6-76)/5.51));var lft=h-20-(50+5.51*T+76);hh=Math.max(hh,Math.min(165,lft));Bn=hh+10;var ex=Math.max(0,lft-hh);document.documentElement.style.setProperty('--ptTop',Math.round(50+ex*.45)+'px');window.__ptBT=h-Bn-4;window.__ptAv=Math.max(30,Math.min(46,Bn-58));
+ if(!f&&w===W0&&Math.abs(h-H0)<150)return;W0=w;H0=h;var hh=Math.min(h*.15,108),Bn=hh+10,T=Math.max(40,Math.min((w-46)/4.12,(h-50-Bn-6-76)/5.51));var lft=h-20-(50+5.51*T+76);hh=Math.max(hh,Math.min(190,lft));Bn=hh+10;window.__ptHHv=hh;var ex=Math.max(0,lft-hh);document.documentElement.style.setProperty('--ptTop',Math.round(50+ex*.5)+'px');window.__ptBT=h-Bn-4;window.__ptAv=Math.max(30,Math.min(46,Bn-58));
  var d=document.documentElement.style;d.setProperty('--ptT',T.toFixed(1)+'px');d.setProperty('--ptH',h+'px');d.setProperty('--ptHH',hh.toFixed(0)+'px');d.setProperty('--ptAv',window.__ptAv+'px')}
  addEventListener('resize',function(){size()});addEventListener('orientationchange',function(){setTimeout(function(){size(true)},350)});
  setInterval(function(){size()},1000);size(true)})();
