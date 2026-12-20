@@ -1289,8 +1289,8 @@ function onAuth(u){
   }else{USER=null;DBR=null;PROF=null;RDY=false;PK=blank();DK={};dsv={};frStop();frRender();ui();tick()}
 }
 function load(v){
-  if(!v){PROF={name:randName(),level:1,xp:0,games:0,wins:0,streak:0,lastPlay:null,seen:0,coins:0,cos:{},ms:{},st:{}};PK={packs:1,next:null,owned:{},opened:0};
-    DBR.set({name:PROF.name,level:1,xp:0,games:0,wins:0,packs:1,opened:0}).catch(function(){msg('Could not create your account data.')})}
+  if(!v){PROF={name:randName(),level:1,xp:0,games:0,wins:0,streak:0,lastPlay:null,seen:0,coins:200,cos:{},ms:{},st:{}};PK={packs:4,next:null,owned:{},opened:0};window.__newAcc=1;
+    DBR.set({name:PROF.name,level:1,xp:0,games:0,wins:0,packs:4,coins:200,opened:0}).catch(function(){msg('Could not create your account data.')})}
   else{PROF={name:v.name||randName(),level:v.level||1,xp:v.xp||0,games:v.games||0,wins:v.wins||0,pic:v.pic||null,nk:v.nk||null,fav:v.fav||{},back:v.back||null,dice:v.dice||null,streak:v.streak||0,lastPlay:v.lastPlay||null,seen:v.seen||0,coins:v.coins||0,cos:v.cos||{},ms:v.ms||{},st:v.st||{}};
     PK={packs:v.packs||0,next:v.next||null,owned:{},opened:v.opened||0};
     for(var k in (v.owned||{})){if(K2I[k])PK.owned[K2I[k]]=v.owned[k]}
@@ -1300,6 +1300,8 @@ function load(v){
       var sl=String(i+1);if(none&&!(DK[sl]&&dkNum(DK[sl]))){var cc={},cs={};for(var j in sd.c){cc[j]=sd.c[j];cs[lskey(j)]=sd.c[j]}DK[sl]={name:sd.n,cards:cc,back:'classic',dice:'classic',box:sd.b,ace:sd.a};up['decks/'+sl]={name:sd.n,cards:cs,back:'classic',dice:'classic',box:sd.b,ace:sd.a};ch=1}});
     if(ch&&DBR)DBR.update(up).catch(function(e){msg('Could not add the starter decks ('+((e&&e.code)||e)+'). Reload the page to try again.')})})();
   try{admUnlock()}catch(e){}
+  try{var gs=JSON.parse(localStorage.getItem('tl_gst')||'{}');if(gs.g&&DBR){var gg=+gs.g||0,gw=Math.min(gg,+gs.w||0);PROF.games+=gg;PROF.wins+=gw;PROF.xp+=gw*20+(gg-gw)*10;PROF.level=Math.floor(PROF.xp/100)+1;DBR.update({games:PROF.games,wins:PROF.wins,xp:PROF.xp,level:PROF.level}).catch(function(){});localStorage.removeItem('tl_gst');window.__gstMerged={g:gg,w:gw}}}catch(e){}
+  try{if((window.__newAcc||window.__gstMerged)&&window.__welcomeGift)setTimeout(window.__welcomeGift,900)}catch(e){}
   RDY=true;if(PROF.games>PROF.seen&&PROF.games>0)playedToday();ui();tick();try{render()}catch(e){}try{tutClaim()}catch(e){}
 }
 /* Admin account (trilocktcg@gmail.com): every card x3, all cosmetics and emote lines, 99 packs, 999999 coins, all deck slots usable. Topped up on every sign-in. */
@@ -1848,6 +1850,47 @@ window.TLBOTS=(function(){var N=['Cars','Kaito','mira_77','Zedd','LunaTamer','pi
  var s=20261217;function r(){s=(s*16807)%2147483647;return (s-1)/2147483646}
  var T0=Date.UTC(2026,11,17);return N.map(function(n,i){var lv0=1+Math.floor(r()*4),w0=Math.floor(r()*6),rate=.15+r()*.5,lr=.05+r()*.2;
   return {n:n,i:i,lv:function(t){var d=Math.max(0,((t||Date.now())-T0)/864e5);return Math.min(12,lv0+Math.floor(d*lr))},w:function(t){var d=Math.max(0,((t||Date.now())-T0)/864e5);return Math.min(22,w0+Math.floor(d*rate))}}})})();
+</script>
+<style id="gstcss">
+.gstb{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#13246e;border:3px solid #ffd23f;border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.gstb .gi{flex:1;min-width:220px}.gstb b.gt{display:block;font:900 18px/1.2 "Arial Black","Trebuchet MS",sans-serif;color:#ffd23f;margin-bottom:4px}
+.gstb p{margin:0;font-size:14px;line-height:1.4}.gstb .gx{opacity:.8;font-size:13px;margin-top:4px}
+.gstb button{background:#ffd23f;color:#111;border:3px solid #000;border-radius:12px;font:900 15px sans-serif;padding:10px 16px;min-height:44px;cursor:pointer;box-shadow:0 4px 0 #b38a00}
+#wgift{position:fixed;inset:0;z-index:9990;background:rgba(5,10,30,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+#wgift .bx{background:#13246e;border:3px solid #ffd23f;border-radius:20px;max-width:420px;width:100%;padding:22px;text-align:center;color:#fff}
+#wgift h3{margin:0 0 8px;font:900 26px/1.1 "Arial Black","Trebuchet MS",sans-serif;color:#ffd23f}
+#wgift ul{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}#wgift li{background:#0b1440;border-radius:12px;padding:10px;font-weight:800}
+#wgift button{background:#ffd23f;color:#111;border:3px solid #000;border-radius:12px;font:900 16px sans-serif;padding:10px 22px;min-height:44px;cursor:pointer}
+</style>
+<script id="gstjs">
+/* guests: show what they would keep by signing in, and the welcome gift */
+(function(){
+function signed(){try{var u=firebase.auth().currentUser;return !!(u&&!u.isAnonymous)}catch(e){return false}}
+function ready(){try{return !!(window.firebase&&firebase.apps&&firebase.apps.length)}catch(e){return false}}
+function gst(){var t=0,g={};try{for(var i=1;i<=8;i++)if(localStorage.getItem('tl_tut'+i)==='1')t++;g=JSON.parse(localStorage.getItem('tl_gst')||'{}')}catch(e){}return {t:t,g:+g.g||0,w:+g.w||0}}
+function go(b){b.disabled=true;b.textContent='Signing in…';var pr=new firebase.auth.GoogleAuthProvider();
+ firebase.auth().signInWithPopup(pr).catch(function(e){b.disabled=false;b.textContent='Sign in with Google';if(e&&(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'))firebase.auth().signInWithRedirect(pr)})}
+function html(){var s=gst(),bits=[];if(s.t)bits.push(s.t+' tutorial'+(s.t>1?'s':'')+' finished');if(s.g)bits.push(s.g+' game'+(s.g>1?'s':'')+' played'+(s.w?' ('+s.w+' won)':''));
+ var top=bits.length?'You have '+bits.join(' and ')+'.':'Play, win and collect cards.';
+ var keep=bits.length?' As a guest it only lives on this browser. Sign in to keep it on any device'+(s.t?' and claim your tutorial rewards':'')+'.':' Sign in to save your progress on any device.';
+ return '<div class="gi"><b class="gt">Free welcome gift: 3 packs + 200 coins</b><p>'+top+keep+'</p><p class="gx">One tap with your Google account. No forms.</p></div><button type="button" class="gsb">Sign in with Google</button>'}
+var VIEWS=['v-home','v-play','v-cards'];
+function paint(){if(!ready())return;var on=!signed();VIEWS.forEach(function(id){var v=document.getElementById(id);if(!v)return;var b=v.querySelector(':scope>.gstb');
+  if(!on){if(b)b.remove();return}
+  if(!b){b=document.createElement('div');b.className='gstb';var h=v.querySelector(':scope>h1');if(h&&h.nextSibling)v.insertBefore(b,h.nextSibling);else v.insertBefore(b,v.firstChild)}
+  var x=html();if(b.dataset.h!==x){b.dataset.h=x;b.innerHTML=x}})}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.gstb .gsb');if(b)go(b)});
+setInterval(paint,1500);
+/* Google One Tap ("Continue as …" box) for guests. Needs the OAuth Web client ID from Firebase (Authentication > Sign-in method > Google > Web SDK configuration). Empty = off. */
+var GCID='';var ot=0;
+function oneTap(){if(ot||!GCID||!ready()||signed())return;ot=1;var sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;
+ sc.onload=function(){try{google.accounts.id.initialize({client_id:GCID,auto_select:false,cancel_on_tap_outside:true,context:'signin',callback:function(r){try{firebase.auth().signInWithCredential(firebase.auth.GoogleAuthProvider.credential(r.credential)).catch(function(){})}catch(e){}}});google.accounts.id.prompt()}catch(e){}};document.head.appendChild(sc)}
+setTimeout(function w(){if(!ready())return setTimeout(w,1000);setTimeout(oneTap,2500)},1500);
+window.__welcomeGift=function(){if(document.getElementById('wgift'))return;var n=window.__newAcc,m=window.__gstMerged,li='';
+ if(n)li+='<li>3 free packs</li><li>200 coins</li>';if(m)li+='<li>Your guest games were added: '+m.g+' played, '+m.w+' won</li>';
+ var d=document.createElement('div');d.id='wgift';d.innerHTML='<div class="bx" role="dialog" aria-label="Welcome gift"><h3>'+(n?'Welcome, Tamer!':'Progress saved!')+'</h3><p style="margin:0;opacity:.85">'+(n?'Your account is ready. Here is your welcome gift:':'Everything is now saved to your account.')+'</p><ul>'+li+'</ul>'+(n?'<p style="margin:0 0 14px;font-size:13px;opacity:.8">Your packs are waiting in Packs.</p>':'')+'<button type="button">Great!</button></div>';
+ document.body.appendChild(d);d.querySelector('button').onclick=function(){d.remove();if(n)try{location.hash='#packs'}catch(e){}};window.__newAcc=0;window.__gstMerged=null};
+})();
 </script>
 </body>
 </html>

@@ -84,7 +84,7 @@ td.r,th.r{text-align:right}
       <div class="st"><b id="sPacks">–</b><span>Packs opened (all)</span></div>
       <div class="st"><b id="sVis">–</b><span>Visitors today</span></div>
       <div class="st"><b id="sNewV">–</b><span>New visitors, 7 days</span></div>
-      <div class="st"><b id="sConv">–</b><span>Guests who made an account</span></div>
+      <div class="st"><b id="sConv">–</b><span>Guests who made an account (% of all guests)</span></div>
       <div class="st"><b id="sRep">–</b><span>Player reports</span></div>
       <div class="st"><b id="sBug">–</b><span>Bug reports</span></div>
     </div>
@@ -278,8 +278,8 @@ function paintSrc(){
   bars('bSrc',S,n);bars('bDev',Dv,n);bars('bOs',Os,n);bars('bTz',Tz,n);bars('bLang',Lg,n);bars('bLand',Ld,n);
   var day=new Date();day.setHours(0,0,0,0);var vis={};Object.keys(EV).forEach(function(k){var e=EV[k];if(e&&e.t>=day.getTime())vis[accOfGuest(e.u)||e.u]=1});Object.keys(ACT).forEach(function(u){vis[accOfGuest(u)||u]=1});
   $('sVis').textContent=Object.keys(vis).length;
-  var nw=0,cv=0;Object.keys(SRC).forEach(function(u){var s=SRC[u];if(!s)return;if(s.guest)cv++;if(!(s.acc&&s.guest)&&(s.ts||0)>Date.now()-7*864e5)nw++});
-  $('sNewV').textContent=nw;$('sConv').textContent=cv;
+  var nw=0,cv=0,gn=0;Object.keys(SRC).forEach(function(u){var s=SRC[u];if(!s)return;if(s.guest)cv++;if(!s.acc)gn++;if(!(s.acc&&s.guest)&&(s.ts||0)>Date.now()-7*864e5)nw++});
+  $('sNewV').textContent=nw;$('sConv').textContent=cv+(gn?' ('+Math.round(100*cv/Math.max(1,gn+cv))+'%)':'');
 }
 $('per').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;PER=+b.dataset.d;[].forEach.call($('per').children,function(x){x.classList.toggle('on',x===b)});paintSrc()});
 
