@@ -4944,8 +4944,8 @@ window.TLBOTS=(function(){var N=['Cars','Kaito','mira_77','Zedd','LunaTamer','pi
    It is a CPU game shown as an online casual match: own name and picture, counts like a casual game. */
 (function(){var m=location.search.match(/[?&]bot=(\d+)/);if(!m)return;
 var seed=+m[1]||1;function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}
-var POOL=(window.TLBOTS||[]).slice(),name='Kaito',myLv=1;try{var mlv=+localStorage.getItem('tl_mylv');if(mlv)myLv=mlv}catch(e){}
-function pickBot(lv){var nw=Date.now(),near=POOL.filter(function(b){return Math.abs(b.lv(nw)-lv)<=2});if(!near.length){var md=Math.min.apply(null,POOL.map(function(b){return Math.abs(b.lv(nw)-lv)}));near=POOL.filter(function(b){return Math.abs(b.lv(nw)-lv)===md})}return near.length?near[Math.floor(rnd()*near.length)].n:'Kaito'}
+var BPOOL=(window.TLBOTS||[]).slice(),name='Kaito',myLv=1;try{var mlv=+localStorage.getItem('tl_mylv');if(mlv)myLv=mlv}catch(e){}
+function pickBot(lv){var nw=Date.now(),near=BPOOL.filter(function(b){return Math.abs(b.lv(nw)-lv)<=2});if(!near.length){var md=Math.min.apply(null,BPOOL.map(function(b){return Math.abs(b.lv(nw)-lv)}));near=BPOOL.filter(function(b){return Math.abs(b.lv(nw)-lv)===md})}return near.length?near[Math.floor(rnd()*near.length)].n:'Kaito'}
 name=pickBot(myLv);
 window.__bot={n:name};window.__cpuN=name;window.__cpuP='';
 var $=function(i){return document.getElementById(i)},E=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
@@ -4960,13 +4960,23 @@ paintC();(function add(){document.body?(document.body.appendChild(cv),document.b
 var t0=Date.now(),started=false,named=false,lastP='';
 var iv=setInterval(function(){pic();var me=window.__me||{};if((!named&&me.n)||lastP!==(window.__cpuP||'')){named=!!me.n;lastP=window.__cpuP||'';paintC()}
  if(!started){var go=$('vsN');if(go&&go.offsetParent!==null&&Date.now()-t0>1600){started=true;
-   try{var grp=[].slice.call(document.querySelectorAll('.dt[data-id^="site-"]'));var half=grp.slice(grp.length/2);if(half.length)half[Math.floor(rnd()*half.length)].click()}catch(e){}
+   try{botDeck()}catch(e){try{var grp=[].slice.call(document.querySelectorAll('.dt[data-id^="site-"]'));var half=grp.slice(grp.length/2);if(half.length)half[Math.floor(rnd()*half.length)].click()}catch(e2){}}
    try{var sp=$('vsS');if(sp){sp.value=rnd()<.6?'2300':'3500';sp.dispatchEvent(new Event('change',{bubbles:true}))}}catch(e){}
    try{var sel=$('vP');if(sel){var bs=(location.search.match(/[?&]bst=([a-z]+)/)||[])[1]||'custom';if(!/^(custom|aggressor|defender|opportunist)$/.test(bs))bs='custom';sel.value=bs;sel.dispatchEvent(new Event('change',{bubbles:true}))}}catch(e){}
    setTimeout(function(){var g2=$('vsN');if(g2)g2.click()},250)}}
- if(started&&($('mi')||document.body.classList.contains('play'))){clearInterval(iv);setTimeout(function(){cv.classList.add('out');document.body.classList.remove('casgo');setTimeout(function(){cv.remove()},450)},600);hello()}
+ if(started&&($('mi')||document.body.classList.contains('play'))){clearInterval(iv);setTimeout(function(){try{DECKS=DECKS.filter(function(d){return d.id!=='bot-deck'})}catch(e){}},3000);setTimeout(function(){cv.classList.add('out');document.body.classList.remove('casgo');setTimeout(function(){cv.remove()},450)},600);hello()}
  if(Date.now()-t0>30000){clearInterval(iv);cv.remove();document.body.classList.remove('casgo')}},200);
 /* the bot's name everywhere the game would say "CPU" */
+/* bot decks: some bots play a fixed list, the others a starter deck with a few copies moved around */
+var BOTDECKS=[{name:'Sea Fishers',cards:{'Poseidon':3,'Rock Fish':3,'Gothis':3,'Heart Fish':3,'Fruit Fish':3,'Torpedo Fish':3,'Dog Shark':3,'Cat Shark':3,'R.SeaFoam Sprout':3,'B.SeaFoam Sprout':3,'Y.SeaFoam Sprout':3,'Eruption':2,'Deep Fishing':2,'Bullet School':2,'Phising Pond':2,'Ares':2,'Silver Drake':2,'Super Splash':2,'Athenea':2,'Thundent':1}}];
+function known(n){try{return POOL.some(function(c){return norm(c.n)===norm(n)})}catch(e){return true}}
+function botDeck(){var bi=-1;(window.TLBOTS||[]).forEach(function(b){if(b.n===name)bi=b.i});var ix=bi<0?Math.floor(rnd()*50):bi,deck;
+ var st=DECKS.filter(function(d){return /^site-/.test(d.id)});
+ if(ix%4===0&&BOTDECKS.length){var src=BOTDECKS[(ix/4|0)%BOTDECKS.length],cs={};Object.keys(src.cards).forEach(function(k){if(known(k))cs[k]=src.cards[k]});deck={id:'bot-deck',name:src.name,cards:cs}}
+ else{var base=st[ix%st.length],cs={};Object.keys(base.cards).forEach(function(k){cs[k]=base.cards[k]});var r2=(ix*7919+13)%2147483647||1,R=function(){r2=(r2*16807)%2147483647;return (r2-1)/2147483646},ks=Object.keys(cs);
+  for(var t=0;t<4;t++){var from=ks.filter(function(k){return cs[k]>=2}),to=ks.filter(function(k){return cs[k]<3});if(!from.length||!to.length)break;var f=from[Math.floor(R()*from.length)],g=to[Math.floor(R()*to.length)];if(f===g)continue;cs[f]--;cs[g]++}
+  deck={id:'bot-deck',name:base.name,cards:cs,box:base.box,ace:base.ace}}
+ DECKS=DECKS.filter(function(d){return d.id!=='bot-deck'});DECKS.push(deck);var pb=$('pB');if(pb){pb.dataset.v='bot-deck';try{pb.value='bot-deck'}catch(e){}}}
 var UP=name.toUpperCase();
 function fixText(s){return s.replace(/\bCPU’S\b/g,UP+'’S').replace(/\bCPU'S\b/g,UP+'’S').replace(/\bCPU[’']s\b/g,name+'’s').replace(/\b[Tt]he CPU\b/g,name).replace(/\bCPU\b/g,name)}
 function walk(n){if(n.nodeType===3){if(n.nodeValue.indexOf('CPU')>=0){var v=fixText(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}return}
