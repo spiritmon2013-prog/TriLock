@@ -2673,7 +2673,8 @@ function after(){if(!site())return;var r=root();if(!r||!document.body.classList.
         b=(a.y<=cb.top)?{x:b.x,y:cb.top}:(a.y>=cb.bottom)?{x:b.x,y:cb.bottom}:b;rsl=path(a,b,'rs','',false)}}}
   /* engaged attack: keep a line from attacker to target while players respond */
   if(eng){eng.remove();eng=null}var E=(typeof G!=='undefined'&&G&&!document.body.classList.contains('fr'))?G.eng:null;
-  if(E&&E[0]){var ae=elK(E[0].k);if(ae){var de=E[1]?elK(E[1].k):null,mine=E[0].o===0;eng=path(ctr(ae),de?ctr(de):{x:innerWidth/2,y:mine?innerHeight*.06:innerHeight*.95},'at','ahr',false)}}
+  if(E&&E[0]){var ae=elK(E[0].k);if(ae){var de=E[1]?elK(E[1].k):null,mine=E[0].o===0;var bx=document.querySelector('.pbg.'+(mine?'op':'me')+'.vis .pa');eng=path(ctr(ae),de?ctr(de):(bx?ctr(bx):{x:innerWidth/2,y:mine?innerHeight*.06:innerHeight*.95}),'at','ahr',false)}}
+  if(eng&&rsl){rsl.remove();rsl=null}
   /* aim line */
   aimSrc=null;if(sel!=null&&typeof G!=='undefined'&&G&&G.p[0].field[sel]){aimSrc=elK(G.p[0].field[sel].k)}drawAim()}
 var rq=0;function sched(){if(rq)return;rq=requestAnimationFrame(function(){rq=0;try{after()}catch(e){}})}
@@ -4632,7 +4633,7 @@ function ctr(el){var r=el.getBoundingClientRect();return r.width?{x:r.left+r.wid
 function draw(){var v=document.getElementById('fV'),ms=v&&!v.hidden?v.querySelectorAll('i.mpar'):[],s=document.getElementById('mparsvg');
  if(!ms.length){if(s)s.innerHTML='';return}s=svg();var h='<defs><marker id="mpmk1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5aa0ff"/></marker><marker id="mpmk0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff5a5a"/></marker></defs>';
  ms.forEach(function(m){var mine=m.dataset.m==='1',ae=v.querySelector('.fc[data-k="'+m.dataset.a+'"]'),be=m.dataset.b?v.querySelector('.fc[data-k="'+m.dataset.b+'"]'):(document.querySelector('.pbg.'+(mine?'op':'me')+' .pa')||document.querySelector('.pbg.'+(mine?'op':'me')));
-  var A=ae&&ctr(ae),B=be&&ctr(be);if(!A||!B)return;var dx=B.x-A.x,dy=B.y-A.y,d=Math.hypot(dx,dy)||1,ex=B.x-dx/d*B.r*.9,ey=B.y-dy/d*B.r*.9,cx=(A.x+ex)/2-(ey-A.y)*.15,cy=(A.y+ey)/2+(ex-A.x)*.15,col=mine?'#5aa0ff':'#ff5a5a';
+  var A=ae&&ctr(ae),B=be&&ctr(be);if(!A||!B)return;var dx=B.x-A.x,dy=B.y-A.y,d=Math.hypot(dx,dy)||1,ex=B.x-dx/d*B.r*.9,ey=B.y-dy/d*B.r*.9,cx=(A.x+ex)/2-(ey-A.y)*.15,cy=(A.y+ey)/2+(ex-A.x)*.15,col='#c25cff';
   h+='<path d="M'+A.x+' '+A.y+' Q'+cx+' '+cy+' '+ex+' '+ey+'" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="9" stroke-linecap="round"/><path d="M'+A.x+' '+A.y+' Q'+cx+' '+cy+' '+ex+' '+ey+'" fill="none" stroke="'+col+'" stroke-width="5" stroke-dasharray="12 8" stroke-linecap="round" marker-end="url(#mpmk'+(mine?1:0)+')"><animate attributeName="stroke-dashoffset" from="40" to="0" dur=".8s" repeatCount="indefinite"/></path>'});
  s.innerHTML=h}
 window.__mpArrow=draw;addEventListener('resize',draw);addEventListener('scroll',draw,true);setInterval(function(){if(document.querySelector('#fV i.mpar')||document.getElementById('mparsvg'))draw()},400);
@@ -4922,7 +4923,7 @@ function MZC(q,own){try{var K=['B','R','Y','W','G'],T={},A={},all=0,free=0;K.for
 setInterval(fix,250)})();</script>
 <style id="midcss">
 /* reserve circles always fit inside the reserve box */
-html body .mat .xm .xs{width:clamp(10px,min(calc(var(--H)*.22),calc((var(--mh,90px) - 18px)/3.4)),30px)!important;height:clamp(10px,min(calc(var(--H)*.22),calc((var(--mh,90px) - 18px)/3.4)),30px)!important;flex:none}
+html body .mat .xm .xs{--xz:clamp(10px,min(calc(var(--W)*.42 - 12px),calc((var(--mh,90px) - 18px)/3.4)),90px);width:var(--xz)!important;height:var(--xz)!important;flex:none;border-width:clamp(2px,calc(var(--xz)*.08),4px)!important}
 html body .mat .xm{overflow:hidden}
 /* middle line on computers / sideways phones: turn label above deck + discard, phases and line over the field, buttons above the Domain slots */
 @media (orientation:landscape),(min-width:761px){
@@ -4936,6 +4937,22 @@ html body .ar.mat .g-mid>p:not(.s){grid-column:3!important;justify-self:stretch!
 html body .ar.mat .g-mid>p:not(.s) button{flex:0 1 auto;min-width:0;white-space:nowrap;margin:0!important}
 }
 html body .ar.mat .g-mid>p button.gh{opacity:1!important;background:#262f5c!important;color:#7d86ad!important;cursor:default!important;pointer-events:none}
+/* highlight colours: green (select / ready / tips) and purple (attacks / targets), never a Type colour */
+#arw .at,#arw .aim{stroke:#c25cff!important}#arw .ah.at,#arw .ah.aim{fill:#c25cff!important}
+#arw .rs{stroke:#3ee87e!important}#arw .ah.rs{fill:#3ee87e!important}
+#arw .ef{stroke:#3ee87e!important}#arw .ah.ef{fill:#3ee87e!important}
+html body .ar.mat .fc .pw .u,html body .pw .u{background:#3ee87e!important;color:#05240f!important;border-radius:4px;padding:0 3px}
+html body .fc.tarra{box-shadow:0 0 0 2px #3ee87e,0 0 14px 3px rgba(62,232,126,.75)!important}
+html body .fc.hl{outline-color:#fff!important;box-shadow:0 0 0 8px #3ee87e,0 0 26px 10px #3ee87e!important}
+html body .mat .zfd .fc.ca{box-shadow:0 0 0 3px #3ee87e,0 0 18px rgba(62,232,126,.7)!important}
+html body.play .hand .hc:hover{box-shadow:0 0 22px 4px rgba(62,232,126,.85)!important}
+html body.play .hand .hc.open{box-shadow:0 0 24px 5px #3ee87e!important}
+html body .mat .zfd .fc:has(.ab button){outline-color:rgba(62,232,126,.7)!important}
+html body.site .fc.pchl{outline-color:#3ee87e!important;box-shadow:0 0 22px #3ee87e!important}
+html body.site .fc.tgtok{outline-color:#c25cff!important}
+html body.site .fc.tgtok .tgl{border-color:#c25cff!important}
+html body .pbg.op.tgtok .pa{box-shadow:0 0 0 6px rgba(194,92,255,.5),0 0 30px #c25cff!important}
+html body .tuthl{outline-color:#3ee87e!important}
 
 </style>
 <script id="midjs">
@@ -5006,6 +5023,7 @@ html body.play .ar.mat .pk b{font-size:calc(var(--S)*.3)!important}
 html body.play .ar.mat .xm{flex-direction:row!important;width:auto!important;height:calc(var(--W)*.3)!important;padding:1px 5px!important;gap:3px!important}
 html body.play .ar.mat .xm>span{display:flex!important;flex-direction:row!important;gap:3px!important}
 html body.play .ar.mat .g-oxl,html body.play .ar.mat .g-mxl{width:auto!important}
+html body.play .ar.mat .xm .xs{--xz:calc(var(--W)*.3 - 8px)!important}
 /* middle line: turn pill only; the phase buttons go to the bottom of the screen */
 html body.play .ar.mat .g-mid{display:flex!important;justify-content:space-between!important;align-items:center!important;flex-wrap:nowrap!important;min-height:36px;padding:0 2px!important;gap:6px!important}
 html body.play .ar.mat .g-mid .phases,html body.play .ar.mat .g-mid .visrow{display:none!important}
