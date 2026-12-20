@@ -3967,8 +3967,11 @@ function card(t){var i=t&&t.closest&&t.closest('#vs img,#fV img');if(!i){var c=t
   return i&&!i.closest('.pbg')&&i.naturalWidth>40&&i.closest(CS)?i:null}
 function show(i,x){var pv=document.getElementById('pv');if(!pv)return;if(pv.getAttribute('src')!==i.src)pv.src=i.src;var r=x>innerWidth*.55;pv.classList.add('zon');pv.classList.toggle('zl',r);pv.classList.toggle('zr',!r)}
 function hide(){var pv=document.getElementById('pv');if(pv)pv.classList.remove('zon','zl','zr')}
-document.addEventListener('mouseover',function(e){if(!document.body.classList.contains('play')||!document.body.classList.contains('site'))return;var i=card(e.target);if(i)show(i,e.clientX);else hide()});
-var tT=0;document.addEventListener('touchstart',function(e){if(!document.body.classList.contains('play'))return;var t=e.touches[0],i=card(e.target);clearTimeout(tT);if(i){show(i,t.clientX);tT=setTimeout(hide,2600)}else hide()},{passive:true});
+var lastT=0,lastI=null,lastTap=0;
+document.addEventListener('mouseover',function(e){if(Date.now()-lastT<1200)return;if(!document.body.classList.contains('play')||!document.body.classList.contains('site'))return;var i=card(e.target);if(i)show(i,e.clientX);else hide()});
+var tT=0;document.addEventListener('touchstart',function(e){if(!document.body.classList.contains('play'))return;lastT=Date.now();var t=e.touches[0],i=card(e.target);clearTimeout(tT);
+  if(window.__PT&&__PT()){/* upright phones: zoom only on a double tap */var now=Date.now();if(i&&lastI&&i.src===lastI.src&&now-lastTap<420){show(i,t.clientX);tT=setTimeout(hide,4000);lastI=null;lastTap=0}else{hide();lastI=i;lastTap=now}return}
+  if(i){show(i,t.clientX);tT=setTimeout(hide,2600)}else hide()},{passive:true});
 document.addEventListener('mouseleave',hide);
 })();
 </script>
@@ -4920,8 +4923,10 @@ setInterval(fix,250)})();</script>
    arena: opponent back row (2) + front row (3), middle line, your front row (3) + back row (2)
    decks / discard and Domains in thin side columns, Mana Zones open from the diamond button */
 @media (orientation:portrait) and (max-width:760px){
+html body.play{touch-action:manipulation}
+html body.play #pv.zon{pointer-events:none!important}
 html body.play .ar.mat{
- --T:min(calc((100vw - 46px)/4.12),calc((100dvh - 290px)/6.3));
+ --T:var(--ptT,min(calc((100vw - 46px)/4.12),calc((100vh - 290px)/6.3)));
  --R:calc(var(--T)*1.435)!important;--H:calc(var(--R)*.96)!important;
  --S:calc(var(--W)*.56);
  display:grid!important;grid-template-columns:var(--S) minmax(0,1fr) var(--S)!important;
@@ -4992,7 +4997,7 @@ html body.tut #tutFC.act{top:58px!important;left:8px!important;right:8px!importa
 /* opponent's hand peeks in at the top */
 html body.play .ohand{top:-8px!important;height:58px!important;left:110px!important;right:110px!important;--hh:58px!important;--ov:22px!important}
 /* your hand between your picture and the Mana button */
-html body.play .hand{position:fixed!important;left:80px!important;right:74px!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;top:auto!important;--hh:min(15.5dvh,124px)!important;height:var(--hh)!important}
+html body.play .hand{position:fixed!important;left:80px!important;right:74px!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;top:auto!important;--hh:min(calc(var(--ptH,100vh)*.155),124px)!important;height:var(--hh)!important}
 html body.play .hand .hc,html body.play .hand .hc.dw{transform:translateY(var(--dy,0px)) rotate(var(--rot,0deg))!important;transform-origin:50% 120%}
 html body.play .hand .hc:hover{transform:translateY(-10%) scale(1.08)!important}
 html body.play .hand .hc.open{transform:translateY(-22%) scale(1.15)!important}
@@ -5022,6 +5027,11 @@ window.__ptBadge=function(A,B){var H=innerHeight;
  put(B,innerWidth-54,6,46);put(A,8,H-140,58)};
 window.__ptMz=function(B){B.style.left=(innerWidth-60)+'px';B.style.top=(innerHeight-140)+'px';
  var hd=document.querySelector('.hand');if(hd&&hd.style.right){hd.style.removeProperty('right');hd.style.removeProperty('left')}};
-
+/* upright phones: measure the screen once and keep the board that size (the browser bars sliding in and out no longer resize it) */
+(function(){var W0=0,H0=0;function size(f){if(!(window.__PT&&__PT()))return;var w=innerWidth,h=innerHeight;
+ if(!f&&w===W0&&Math.abs(h-H0)<150)return;W0=w;H0=h;var T=Math.max(40,Math.min((w-46)/4.12,(h-290)/6.3));
+ var d=document.documentElement.style;d.setProperty('--ptT',T.toFixed(1)+'px');d.setProperty('--ptH',h+'px')}
+ addEventListener('resize',function(){size()});addEventListener('orientationchange',function(){setTimeout(function(){size(true)},350)});
+ setInterval(function(){size()},1000);size(true)})();
 </script>
 </body></html>
