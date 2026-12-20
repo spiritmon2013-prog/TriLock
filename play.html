@@ -2666,7 +2666,7 @@ function after(){if(!site())return;var r=root();if(!r||!document.body.classList.
     if(src){var im=pnl.querySelector('img.rsi');if(!im||im.getAttribute('src')!==src){if(im)im.remove();im=document.createElement('img');im.className='rsi';im.src=src;im.alt=nm;pnl.insertBefore(im,pnl.firstChild);pnl.classList.add('hasrsi')}
       var ce=cr?elK(cr.k):null;if(!ce&&nm){document.querySelectorAll('#vs img').forEach(function(x){if(x.getAttribute('src')===src&&!x.closest('.pn')&&!x.closest('.hand')&&x.getBoundingClientRect().width>10)ce=x})}
       if(ce){var cb=ce.getBoundingClientRect(),pb=pnl.getBoundingClientRect();
-        if(!(cb.right<pb.left||cb.left>pb.right||cb.bottom<pb.top||cb.top>pb.bottom)){var ph=pb.height,cy=cb.top+cb.height/2,ny=cy>innerHeight/2?Math.max(6,cb.top-ph-24):Math.min(innerHeight-ph-6,cb.bottom+24);
+        if(!(window.__PT&&__PT())&&!(cb.right<pb.left||cb.left>pb.right||cb.bottom<pb.top||cb.top>pb.bottom)){var ph=pb.height,cy=cb.top+cb.height/2,ny=cy>innerHeight/2?Math.max(6,cb.top-ph-24):Math.min(innerHeight-ph-6,cb.bottom+24);
           pnl.style.setProperty('top',ny+'px','important');pnl.style.setProperty('bottom','auto','important');pnl.style.setProperty('transform','none','important');pnl.style.setProperty('margin-top','0','important')}
         var ib=im.getBoundingClientRect();cb=ce.getBoundingClientRect();var a={x:ib.left+ib.width/2,y:ib.top+ib.height/2},b={x:cb.left+cb.width/2,y:cb.top+cb.height/2};
         a=(b.y<ib.top)?{x:a.x,y:ib.top}:(b.y>ib.bottom)?{x:a.x,y:ib.bottom}:(b.x<ib.left?{x:ib.left,y:a.y}:{x:ib.right,y:a.y});
@@ -5071,6 +5071,10 @@ html body.mzo .mat .zmn .mc.r{rotate:0deg!important;filter:grayscale(.7)}
 #mzBg h5.m{top:calc(40dvh + 6px)!important;left:5vw!important}
 html body.mzo #vsBar,html body.mzo #tutMB,html body.mzo #mpM{visibility:hidden!important}
 #mzBg button{top:12px!important;right:12px!important;width:44px!important;height:44px!important}
+/* prompts (defend, respond, choices) sit at the bottom over the hand, never over the board */
+html body.play #dfbar{left:4px!important;right:4px!important;bottom:calc(4px + env(safe-area-inset-bottom,0px))!important;top:auto!important;transform:none!important;max-width:none!important;font-size:14px!important;padding:8px 10px!important;gap:10px!important;z-index:9760!important}
+html body.play #dfbar>span{flex:1;min-width:0}
+html body.play #vs .pn:not(.ov),html body.play #fV .pn:not(.ov){position:fixed!important;left:4px!important;right:4px!important;top:auto!important;bottom:calc(4px + env(safe-area-inset-bottom,0px))!important;transform:none!important;width:auto!important;max-width:none!important;max-height:44vh!important;overflow-y:auto!important;margin:0!important;box-sizing:border-box;z-index:9760!important}
 }
 
 </style>
@@ -5079,16 +5083,21 @@ html body.mzo #vsBar,html body.mzo #tutMB,html body.mzo #mpM{visibility:hidden!i
 window.__PT=function(){return innerWidth<=760&&innerHeight>=innerWidth&&!!document.body&&document.body.classList.contains('play')};
 window.__ptBadge=function(A,B){var H=innerHeight;
  function put(d,l,t,s){d.style.left=l+'px';d.style.top=t+'px';d.style.width=s+'px';d.style.height=s+'px';d.classList.add('tiny');var a=d.querySelector('.pa');if(a){a.style.width=a.style.height=s+'px';a.style.fontSize=Math.round(s*.42)+'px'}d.classList.add('vis')}
- var hh=window.__ptHHv||100,ar=document.querySelector('.ar.mat'),ab=ar?ar.getBoundingClientRect().bottom:0,bt=Math.min(window.__ptBT||H-118,ab?ab+6:9e9);window.__ptBTl=bt;document.documentElement.style.setProperty('--ptHB',Math.max(4,Math.round(H-(bt+6+hh)))+'px');var av=window.__ptAv||46;put(B,innerWidth-48,4,42);put(A,6,bt+24,av);
+ var hh=window.__ptHHv||100,ar=document.querySelector('.ar.mat'),ab=ar?ar.getBoundingClientRect().bottom:0,bt=Math.min(window.__ptBT||H-118,ab?ab+6:9e9);if(ab&&window.__ptBT&&ab+6>window.__ptBT+1&&window.__ptOver)__ptOver(ab+6-window.__ptBT);window.__ptBTl=bt;document.documentElement.style.setProperty('--ptHB',Math.max(4,Math.round(H-(bt+6+hh)))+'px');var av=window.__ptAv||46;put(B,innerWidth-48,4,42);put(A,6,bt+24,av);
  var d=document.documentElement.style;d.setProperty('--rmx','6px');d.setProperty('--rmy',bt+'px');
  var lo=document.querySelector('.lpx.op.vis'),xo=document.querySelector('.ar.mat .g-oxl');if(lo&&xo){var lr=lo.getBoundingClientRect();d.setProperty('--rox',Math.round(lr.left-6-xo.offsetWidth)+'px');d.setProperty('--roy',Math.round(lr.top+lr.height/2-10)+'px')}};
 window.__ptMz=function(B){B.style.left=(innerWidth-50)+'px';B.style.top=((window.__ptBTl||window.__ptBT||innerHeight-118)+6)+'px';
  var hd=document.querySelector('.hand');if(hd&&hd.style.right){hd.style.removeProperty('right');hd.style.removeProperty('left')}};
-/* upright phones: measure the screen once and keep the board that size (the browser bars sliding in and out no longer resize it) */
-(function(){var W0=0,H0=0;function size(f){if(!(window.__PT&&__PT()))return;var w=innerWidth,h=innerHeight;
- if(!f&&w===W0&&Math.abs(h-H0)<150)return;W0=w;H0=h;var hh=Math.min(h*.15,108),Bn=hh+10,T=Math.max(40,Math.min((w-46)/4.12,(h-50-Bn-6-76)/5.51));var lft=h-20-(50+5.51*T+76);hh=Math.max(hh,Math.min(190,lft));Bn=hh+10;window.__ptHHv=hh;var ex=Math.max(0,lft-hh);document.documentElement.style.setProperty('--ptTop',Math.round(50+ex*.5)+'px');window.__ptBT=h-Bn-4;window.__ptAv=Math.max(30,Math.min(46,Bn-58));
- var d=document.documentElement.style;d.setProperty('--ptT',T.toFixed(1)+'px');d.setProperty('--ptH',h+'px');d.setProperty('--ptHH',hh.toFixed(0)+'px');d.setProperty('--ptAv',window.__ptAv+'px')}
- addEventListener('resize',function(){size()});addEventListener('orientationchange',function(){setTimeout(function(){size(true)},350)});
- setInterval(function(){size()},1000);size(true)})();
+/* upright phones: size the board from the SMALLEST screen height seen (browser bars shown), so it never runs under the hand */
+(function(){var W0=0,H0=0,adj=0;function size(f){if(!(window.__PT&&__PT()))return;var w=innerWidth,vh=window.visualViewport?Math.min(innerHeight,Math.round(visualViewport.height)):innerHeight,h=vh;
+ if(w!==W0||f){W0=w;H0=0;adj=0}
+ if(H0&&h>=H0-2&&h<H0+150)return;if(H0&&h>=H0+150){H0=h}else{H0=H0?Math.min(H0,h):h}h=H0;
+ var hh=Math.min(h*.15,108),Bn=hh+10,T=Math.max(40,Math.min((w-46)/4.12,(h-50-Bn-6-76)/5.51)-adj);var lft=h-20-(50+5.51*T+76);hh=Math.max(hh,Math.min(190,lft));Bn=hh+10;window.__ptHHv=hh;var ex=Math.max(0,lft-hh);window.__ptBT=h-Bn-4;window.__ptAv=Math.max(30,Math.min(46,Bn-58));
+ var d=document.documentElement.style;d.setProperty('--ptTop',Math.round(50+ex*.5)+'px');d.setProperty('--ptT',T.toFixed(1)+'px');d.setProperty('--ptH',h+'px');d.setProperty('--ptHH',hh.toFixed(0)+'px');d.setProperty('--ptAv',window.__ptAv+'px')}
+ /* safety net: if the board still reaches the hand strip, make the cards a little smaller */
+ window.__ptOver=function(px){if(px>2&&adj<60){adj+=px/5.51+1;W0=0;size(true)}};
+ addEventListener('resize',function(){size()});if(window.visualViewport)visualViewport.addEventListener('resize',function(){size()});
+ addEventListener('orientationchange',function(){setTimeout(function(){size(true)},350)});
+ setInterval(function(){size()},700);size(true)})();
 </script>
 </body></html>
