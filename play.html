@@ -2684,7 +2684,7 @@ watch('vs');watch('fV');
 </script>
 <style id="land">
 @media (orientation:portrait) and (max-width:760px){
- body::after{content:"Rotate your phone to play";position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:#0a1126;color:#fff;font:800 24px/1.3 "Trebuchet MS",system-ui,sans-serif}
+ body.noportrait::after{content:"Rotate your phone to play";position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:#0a1126;color:#fff;font:800 24px/1.3 "Trebuchet MS",system-ui,sans-serif}
 }
 @media (orientation:landscape) and (max-height:520px){
  main{padding:0 6px!important;max-width:none!important}
@@ -3332,6 +3332,7 @@ function place(d,z,mat){var r=z.getBoundingClientRect(),m=mat.getBoundingClientR
 function tick(){if(!document.body||!document.body.classList.contains('play')){if(A){A.classList.remove('vis');B.classList.remove('vis')}return}
   if(!A){A=mk('me');B=mk('op')}
   var fr=document.body.classList.contains('fr'),root=document.getElementById(fr?'fV':'vs');if(!root){A.classList.remove('vis');B.classList.remove('vis');return}
+  if(window.__PT&&__PT()){var me0=window.__me||{};fill(A,me0.n||'You',me0.p||'','');if(fr)fill(B,window.__oppN||'Opponent',window.__oppP||'','');else fill(B,window.__cpuN||'CPU',window.__cpuP||'',window.__cpuP?'':'CPU');__ptBadge(A,B);var bn0=root.querySelector('.banner'),ov0=bn0&&bn0.classList.contains('over'),my0=bn0&&bn0.classList.contains('me');A.classList.toggle('on',!!bn0&&!ov0&&!!my0);B.classList.toggle('on',!!bn0&&!ov0&&!my0);return}
   var zs=Array.prototype.filter.call(root.querySelectorAll('.zmn'),function(z){return z.offsetParent&&z.getBoundingClientRect().height>0});
   if(zs.length<2){A.classList.remove('vis');B.classList.remove('vis');return}
   zs.sort(function(a,b){return a.getBoundingClientRect().top-b.getBoundingClientRect().top});
@@ -4831,7 +4832,7 @@ setInterval(function(){iconize();var bd=q('.ar.mat');if(bd&&document.body.classL
 <style id="mzocss">
 #mzB{display:none}
 #mzBg{display:none}
-@media (max-height:520px){
+@media (max-height:520px),(orientation:portrait) and (max-width:760px){
 body.play #mzB{display:flex;position:fixed;z-index:9700;width:34px;height:34px;box-sizing:border-box;align-items:center;justify-content:center;border-radius:10px;border:2px solid #000;box-shadow:0 3px 0 #000;background:#1aa6d9;color:#fff;cursor:pointer;padding:0}
 #mzB svg{width:19px;height:19px;flex:none}
 #mzB i{position:absolute;right:-8px;top:-7px;font:900 10px/1 system-ui,Arial,sans-serif;font-style:normal;background:#ffd54a;color:#1a1300;border:2px solid #000;border-radius:999px;padding:2px 4px;white-space:nowrap}
@@ -4875,7 +4876,7 @@ html body .fc .tgl{display:none!important}
  try{if(!b.classList.contains('fr')&&typeof G!=='undefined'&&G&&G.sel==null&&!G.eng&&!G.pend&&!G.gpend){var s=document.getElementById('arw');if(s)s.querySelectorAll('g:not(.fd)').forEach(function(x){x.remove()})}}catch(e){}},300)})();</script>
 <script id="mzojs">/* phones: the Mana Zones open as a big view from a button */
 (function(){var B,G,IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M12 2 20 9l-8 13L4 9z"/><path d="M4 9h16M12 2v20"/></svg>';
-function ph(){return innerHeight<=520&&document.body.classList.contains('play')}
+function ph(){return (innerHeight<=520||(window.__PT&&__PT()))&&document.body.classList.contains('play')}
 function open(o){document.body.classList.toggle('mzo',o)}
 function build(){B=document.createElement('button');B.id='mzB';B.title='Mana Zones';B.setAttribute('aria-label','Mana Zones');B.innerHTML=IC+'<i>0</i>';B.onclick=function(e){e.stopPropagation();open(!document.body.classList.contains('mzo'))};document.body.appendChild(B);
  G=document.createElement('div');G.id='mzBg';G.innerHTML='<h5 class="o">OPPONENT\u2019S MANA</h5><h5 class="m">YOUR MANA</h5><button aria-label="Close">\u2715</button>';G.onclick=function(){open(false)};document.body.appendChild(G)}
@@ -4883,7 +4884,7 @@ document.addEventListener('click',function(e){if(!ph()||document.body.classList.
 document.addEventListener('keydown',function(e){if(e.key==='Escape')open(false)});
 document.addEventListener('click',function(e){if(!document.body.classList.contains('mzo'))return;var b=e.target.closest&&e.target.closest('.g-mmn .zmn button,.g-omn .zmn button');if(b)setTimeout(function(){open(false)},60)});
 setInterval(function(){if(!B)build();if(!ph()){if(document.body.classList.contains('mzo'))open(false);var hd=document.querySelector('.hand');if(hd&&hd.style.right){hd.style.removeProperty('right');hd.style.removeProperty('left')}return}
- var fd=document.querySelector('.mat .g-mdk'),mm=document.querySelector('.mat .g-mmn');if(fd&&mm){var a=fd.getBoundingClientRect(),b=mm.getBoundingClientRect(),sw=a.width;var bd=document.querySelector('.ar.mat').getBoundingClientRect();B.style.left=Math.round(a.left+a.width/2-17)+'px';B.style.top=Math.round(Math.min(b.top+b.height/2-17,bd.bottom-34-10))+'px';var hd=document.querySelector('.hand'),xl=document.querySelector('.mat .g-mxl');if(hd){hd.style.setProperty('right',Math.round(innerWidth-(a.left+a.width/2-17)+6)+'px','important');if(xl)hd.style.setProperty('left',Math.round(xl.getBoundingClientRect().right+6)+'px','important')}}
+ if(window.__PT&&__PT())__ptMz(B);else{var fd=document.querySelector('.mat .g-mdk'),mm=document.querySelector('.mat .g-mmn');if(fd&&mm){var a=fd.getBoundingClientRect(),b=mm.getBoundingClientRect(),sw=a.width;var bd=document.querySelector('.ar.mat').getBoundingClientRect();B.style.left=Math.round(a.left+a.width/2-17)+'px';B.style.top=Math.round(Math.min(b.top+b.height/2-17,bd.bottom-34-10))+'px';var hd=document.querySelector('.hand'),xl=document.querySelector('.mat .g-mxl');if(hd){hd.style.setProperty('right',Math.round(innerWidth-(a.left+a.width/2-17)+6)+'px','important');if(xl)hd.style.setProperty('left',Math.round(xl.getBoundingClientRect().right+6)+'px','important')}}}
  var cs=document.querySelectorAll('.g-mmn .zmn .mc'),fr=document.querySelectorAll('.g-mmn .zmn .mc:not(.r)').length,i=B.querySelector('i'),s=fr+'/'+cs.length;if(i.textContent!==s)i.textContent=s;i.style.display=cs.length?'':'none';
  if(B._n!==undefined&&cs.length>B._n){B.classList.remove('pls');void B.offsetWidth;B.classList.add('pls')}B._n=cs.length;
  /* tutorials: a step that points at a Mana Zone card opens the Mana view by itself */
@@ -4896,6 +4897,7 @@ function tick(){var on=document.body.classList.contains('play');var r=document.b
  ['me','op'].forEach(function(s){var d=el[s]||(el[s]=mk(s)),b=document.querySelector('.pbg.'+s+'.vis .pa');if(!on||!b||v[s]===undefined){d.classList.remove('vis');return}
   var r=b.getBoundingClientRect();d.classList.add('vis');var bb=d.querySelector('b');if(bb.textContent!==String(v[s]))bb.textContent=v[s];if(s==='op'){var nm=document.querySelector('.pbg.op b'),ni=d.querySelector('.nm');if(nm&&ni&&ni.textContent!==nm.textContent)ni.textContent=nm.textContent}
   var w=d.offsetWidth,h=d.offsetHeight;d.style.top=(r.top+r.height/2-h/2)+'px';var ph=innerHeight<=520,gp=ph?4:8,L=s==='me'?r.right+gp:r.left-gp-w;if(s==='op'){var xo=document.querySelectorAll('.mat .xm'),zt=document.querySelector('.mat .zmn');if(xo.length&&zt){var xr=xo[0].getBoundingClientRect();if(xr.left>zt.getBoundingClientRect().left&&L<xr.right+4)L=xr.right+4}}d.style.left=L+'px';
+  if(window.__PT&&__PT()){if(s==='me'){d.style.left=Math.max(4,r.left+r.width/2-w/2)+'px';d.style.top=(r.bottom+4)+'px'}else{d.style.left=(r.right+6)+'px'}}
   if(last[s]!==undefined&&v[s]<last[s]){d.classList.remove('hit');void d.offsetWidth;d.classList.add('hit')}last[s]=v[s]})}
 setInterval(tick,200)})();</script>
 <script id="mzcjs">/* simple mana summary in the Mana Zone label: free / total for each Type */
@@ -4909,8 +4911,115 @@ function MZC(q,own){try{var K=['B','R','Y','W','G'],T={},A={},all=0,free=0;K.for
  return '</span><span class="mzv">'+h}catch(e){return ''}}
 </script>
 <script id="phshortjs">/* phones held sideways: shorter turn banner and phase button */
-(function(){function fix(){if(innerHeight>520)return;
+(function(){function fix(){if(innerHeight>520&&!(window.__PT&&__PT()))return;
  document.querySelectorAll('.mat .banner').forEach(function(b){var w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){var t=n.nodeValue,u=t.replace(/Turn (\d+)/g,'T$1').replace(/Main Phase/g,'MP').replace(/Battle Phase/g,'BP').replace(/End Phase/g,'EP');if(u!==t)n.nodeValue=u}});
  document.querySelectorAll('.mat button[data-v=bp]').forEach(function(b){if(b.textContent==='Go to Battle Phase')b.textContent='Go to BP'})}
 setInterval(fix,250)})();</script>
+<style id="ptcss">
+/* ===== phones held upright (portrait): layout "Draft A" =====
+   arena: opponent back row (2) + front row (3), middle line, your front row (3) + back row (2)
+   decks / discard and Domains in thin side columns, Mana Zones open from the diamond button */
+@media (orientation:portrait) and (max-width:760px){
+html body.play .ar.mat{
+ --T:min(calc((100vw - 46px)/4.5),calc((100dvh - 276px)/7.4));
+ --R:calc(var(--T)*1.435)!important;--H:calc(var(--R)*.96)!important;
+ --S:calc(var(--W)*.72);
+ display:grid!important;grid-template-columns:var(--S) minmax(0,1fr) var(--S)!important;
+ grid-template-rows:0 auto auto auto auto auto auto auto!important;
+ gap:4px 5px!important;margin:58px 5px 0!important;padding:6px 5px!important;
+ border-radius:22px!important;box-sizing:border-box!important;width:auto!important;max-width:none!important;min-height:0!important}
+html body.play .ar.mat>div{min-width:0!important}
+html body.play .ar.mat .g-ohr{grid-area:1/1/2/4!important;height:0!important;overflow:visible}
+html body.play .ar.mat .g-omn{grid-area:2/2!important}
+html body.play .ar.mat .g-oxl{grid-area:2/3!important;justify-self:center!important;align-self:center!important}
+html body.play .ar.mat .g-odk{grid-area:3/1/5/2!important}
+html body.play .ar.mat .g-ofd{grid-area:3/2/5/3!important}
+html body.play .ar.mat .g-odm{grid-area:3/3/5/4!important}
+html body.play .ar.mat .g-mid{grid-area:5/1/6/4!important}
+html body.play .ar.mat .g-mdm{grid-area:6/1/8/2!important}
+html body.play .ar.mat .g-mfd{grid-area:6/2/8/3!important}
+html body.play .ar.mat .g-mdk{grid-area:6/3/8/4!important}
+html body.play .ar.mat .g-mxl{grid-area:8/1!important;justify-self:center!important;align-self:center!important}
+html body.play .ar.mat .g-mmn{grid-area:8/2!important}
+/* Mana Zones: not on the board, only in the Mana view */
+html body.play:not(.mzo) .ar.mat .g-omn,html body.play:not(.mzo) .ar.mat .g-mmn{height:0!important;overflow:hidden!important}
+html body.play .ar.mat .g-omn,html body.play .ar.mat .g-mmn{min-height:0!important}
+/* field: 3 in front, 2 behind */
+html body.play .ar.mat .zfd{height:auto!important;padding:0!important}
+html body.play .ar.mat .zfd .lane{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-auto-rows:var(--H)!important;gap:6px 0!important;width:100%!important;height:auto!important;padding:0!important;margin:0!important;justify-items:center;align-items:center}
+html body.play .ar.mat .zfd .lane>*{grid-column:span 2;width:var(--W)!important;height:var(--H)!important;min-width:0!important;min-height:0!important;margin:0!important;max-width:none!important;flex:none!important}
+html body.play .ar.mat .g-mfd .lane>:nth-child(-n+3){grid-row:1}
+html body.play .ar.mat .g-mfd .lane>:nth-child(4){grid-area:2/2/3/4!important}
+html body.play .ar.mat .g-mfd .lane>:nth-child(5){grid-area:2/4/3/6!important}
+html body.play .ar.mat .g-ofd .lane>:nth-child(-n+3){grid-row:2}
+html body.play .ar.mat .g-ofd .lane>:nth-child(4){grid-area:1/2/2/4!important}
+html body.play .ar.mat .g-ofd .lane>:nth-child(5){grid-area:1/4/2/6!important}
+/* side columns: deck + discard, the 2 Domains (smaller cards, stacked) */
+html body.play .ar.mat .pile2,html body.play .ar.mat .dmr{flex-direction:column!important;height:100%!important;justify-content:space-evenly!important;align-items:center!important;gap:4px!important}
+html body.play .ar.mat .pk,html body.play .ar.mat .dmr .dm{width:var(--S)!important;height:calc(var(--S)*1.377)!important;font-size:10px!important}
+html body.play .ar.mat .pk b{font-size:calc(var(--S)*.3)!important}
+/* Extra mana reserve: a short row */
+html body.play .ar.mat .xm{flex-direction:row!important;width:auto!important;height:calc(var(--W)*.34)!important;padding:2px 5px!important;gap:3px!important}
+html body.play .ar.mat .xm>span{display:flex!important;flex-direction:row!important;gap:3px!important}
+html body.play .ar.mat .g-oxl,html body.play .ar.mat .g-mxl{width:auto!important}
+/* middle line: turn pill only; the phase buttons go to the bottom of the screen */
+html body.play .ar.mat .g-mid{display:flex!important;justify-content:center!important;align-items:center!important;flex-wrap:nowrap!important;min-height:30px;padding:0!important}
+html body.play .ar.mat .g-mid .phases,html body.play .ar.mat .g-mid .visrow{display:none!important}
+html body.play .ar.mat .g-mid .mid{position:absolute!important;left:0;right:0;top:50%;margin:0!important;z-index:0!important}
+html body.play .ar.mat .g-mid .banner{position:relative;z-index:2!important;font-size:13px!important;padding:4px 12px!important;white-space:nowrap}
+html body.play .ar.mat .g-mid>p:not(.s){position:fixed!important;z-index:40!important;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex!important;gap:8px;margin:0!important}
+html body.play .ar.mat .g-mid>p:not(.s) button{min-height:48px!important;padding:0 20px!important;border-radius:14px!important;font:900 17px/1 "Arial Black","Trebuchet MS",sans-serif!important;border:3px solid #000!important;box-shadow:0 4px 0 #000!important;white-space:nowrap}
+html body.play .ar.mat .g-mid>p:not(.s) button.o,html body.play .ar.mat .g-mid>p:not(.s) button:not([data-v]){background:#13246e!important}
+/* profile pictures and LP (placed by the scripts) */
+html body.play .pbg b{display:none!important}
+html body.play .pbg.op .pa{width:46px!important;height:46px!important;font-size:17px!important;border-width:3px!important}
+html body.play .pbg.me .pa{width:58px!important;height:58px!important;font-size:24px!important;border-width:4px!important}
+html body.play .lpx{font-size:18px!important;padding:3px 8px!important;border-radius:10px!important;border-width:2px!important;min-width:0!important}
+html body.play .lpx small{font-size:8px!important}
+html body.play .lpx .nm{display:none!important}
+html body.play .lpx,html body.play .pbg{z-index:36!important}
+/* menus top-right (the opponent's picture is top-left) */
+html body #vsBar{left:auto!important;right:8px!important;top:8px!important;align-items:flex-end!important}
+html body #mpM{left:auto!important;right:8px!important;top:8px!important}
+html body #tutMB{left:auto!important;right:60px!important;top:8px!important}
+html body #tutMB .pm{left:auto;right:0}
+html body #vsBar.mnopen{display:grid!important;grid-template-columns:repeat(2,minmax(0,168px));gap:4px 6px;justify-items:stretch;background:rgba(6,10,30,.94);padding:6px;border-radius:14px;border:2px solid #2a3a7c}
+html body #vsBar.mnopen>#mnT{grid-column:1/-1;justify-self:end!important}
+html body #vsBar.mnopen>button:not(#mnT){width:auto!important;margin:0!important;font-size:13px!important}
+html body.tut #tutFC.act{top:58px!important;left:8px!important;right:8px!important;width:auto!important;max-width:none!important}
+/* opponent's hand peeks in at the top */
+html body.play .ohand{top:-8px!important;height:58px!important;left:110px!important;right:110px!important;--hh:58px!important;--ov:22px!important}
+/* your hand between your picture and the Mana button */
+html body.play .hand{position:fixed!important;left:80px!important;right:74px!important;bottom:calc(68px + env(safe-area-inset-bottom,0px))!important;top:auto!important;--hh:min(15.5dvh,124px)!important;height:var(--hh)!important}
+html body.play .hand .hc,html body.play .hand .hc.dw{transform:translateY(var(--dy,0px)) rotate(var(--rot,0deg))!important;transform-origin:50% 120%}
+html body.play .hand .hc:hover{transform:translateY(-10%) scale(1.08)!important}
+html body.play .hand .hc.open{transform:translateY(-22%) scale(1.15)!important}
+body.mzo .hand,body.mzo .g-mhr,body.mzo .zhn{visibility:hidden}
+html body.play #mzB{width:48px!important;height:48px!important;border-radius:12px!important}
+html body.play #mzB svg{width:24px!important;height:24px!important}
+html body.play #mzB i{font-size:12px!important}
+/* Mana view (upright phones): cards in rows that wrap, scroll if many */
+html body.mzo .mat .g-omn .zmn,html body.mzo .mat .g-mmn .zmn{left:4vw!important;right:4vw!important;overflow-y:auto!important;overflow-x:hidden!important;--mh:min(31vw,150px)!important;padding:6px!important;box-sizing:border-box}
+html body.mzo .mat .g-omn .zmn{top:62px!important;height:calc(40dvh - 70px)!important}
+html body.mzo .mat .g-mmn .zmn{top:calc(40dvh + 28px)!important;height:calc(60dvh - 40px)!important}
+html body.mzo .mat .zmn .mrow,html body.mzo .mat .zmn .mg,html body.mzo .mat .zmn .ma{flex-wrap:wrap!important;height:auto!important;max-height:none!important;overflow:visible!important}
+html body.mzo .mat .zmn .mc{margin:0 6px 8px 0!important}
+html body.mzo .mat .zmn .mc.r{rotate:0deg!important;filter:grayscale(.7)}
+#mzBg h5.o{top:40px!important;left:5vw!important}
+#mzBg h5.m{top:calc(40dvh + 6px)!important;left:5vw!important}
+html body.mzo #vsBar,html body.mzo #tutMB,html body.mzo #mpM{visibility:hidden!important}
+#mzBg button{top:12px!important;right:12px!important;width:44px!important;height:44px!important}
+}
+
+</style>
+<script id="ptjs">
+/* phones held upright: helpers used by pbadgejs, lpxjs, mzojs and phshortjs */
+window.__PT=function(){return innerWidth<=760&&innerHeight>=innerWidth&&!!document.body&&document.body.classList.contains('play')};
+window.__ptBadge=function(A,B){var H=innerHeight;
+ function put(d,l,t,s){d.style.left=l+'px';d.style.top=t+'px';d.style.width=s+'px';d.style.height=s+'px';d.classList.add('tiny');var a=d.querySelector('.pa');if(a){a.style.width=a.style.height=s+'px';a.style.fontSize=Math.round(s*.42)+'px'}d.classList.add('vis')}
+ put(B,8,6,46);put(A,8,H-206,58)};
+window.__ptMz=function(B){B.style.left=(innerWidth-60)+'px';B.style.top=(innerHeight-198)+'px';
+ var hd=document.querySelector('.hand');if(hd&&hd.style.right){hd.style.removeProperty('right');hd.style.removeProperty('left')}};
+
+</script>
 </body></html>
