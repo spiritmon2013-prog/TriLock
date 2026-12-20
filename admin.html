@@ -516,5 +516,42 @@ document.addEventListener('submit',function(e){if(!e.target||e.target.id!=='bFor
  $('cfMsg').textContent='Saving…';firebase.database().ref('cfg/site').set(v).then(function(){$('cfMsg').textContent='Saved. The site uses it within a few seconds.'},function(){$('cfMsg').textContent='Could not save: add the "cfg" rule in Firebase first.'})});
 })();
 </script>
+<style id="admmodecss">
+.mode{display:inline-flex;border:2px solid #2a3a7c;border-radius:12px;overflow:hidden;margin-right:8px}
+.mode button{border:0;background:transparent;color:var(--mut,#9aa8d4);font:800 14px sans-serif;padding:8px 14px;cursor:pointer;min-height:40px}
+.mode button.on{background:#ffd23f;color:#111}
+.sec{position:relative}
+.sec>h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sec>h2 .sdt{margin-left:auto;border:2px solid #2a3a7c;background:#0d1a40;color:#dfe6ff;border-radius:10px;font:800 13px sans-serif;padding:6px 12px;cursor:pointer;min-height:36px}
+.sec>h2 .sdt:hover{border-color:#ffd23f}
+body.simple .sec:not(.open)>.sb>:not(.keep){display:none!important}
+body.simple .sec:not(.open)>.sb>.keep{margin-bottom:6px}
+body.detailed .sec.closed>.sb{display:none!important}
+.sec .ssum{font:600 13px sans-serif;color:var(--mut,#9aa8d4)}
+</style>
+<script id="admmodejs">
+(function(){
+var mode='simple';try{mode=localStorage.getItem('adm_mode')||'simple'}catch(e){}
+function set(m){mode=m;document.body.classList.toggle('simple',m==='simple');document.body.classList.toggle('detailed',m==='detailed');
+ document.querySelectorAll('.mode button').forEach(function(b){b.classList.toggle('on',b.dataset.m===m)});try{localStorage.setItem('adm_mode',m)}catch(e){}
+ document.querySelectorAll('.sec').forEach(function(x){x.classList.remove('open','closed')});lbl()}
+function lbl(){document.querySelectorAll('.sec').forEach(function(x){var b=x.querySelector('.sdt');if(!b)return;
+ var shown=mode==='detailed'?!x.classList.contains('closed'):x.classList.contains('open');b.textContent=shown?'Hide details':'Show details';b.setAttribute('aria-expanded',shown?'true':'false')})}
+function build(){var d=document.getElementById('dash');if(!d||d.dataset.secs)return;d.dataset.secs='1';
+ var kids=[].slice.call(d.children),cur=null;
+ kids.forEach(function(el){
+  if(el.tagName==='H2'){var sec=document.createElement('div');sec.className='sec';d.insertBefore(sec,el);sec.appendChild(el);var sb=document.createElement('div');sb.className='sb';sec.appendChild(sb);cur=sb;
+   var bt=document.createElement('button');bt.type='button';bt.className='sdt';el.appendChild(bt);
+   bt.addEventListener('click',function(){if(mode==='detailed')sec.classList.toggle('closed');else sec.classList.toggle('open');lbl()});return}
+  if(cur){cur.appendChild(el);if(el.classList.contains('stats'))el.classList.add('keep')}});
+ /* the first block of each section stays visible in Simple view when the section has no number tiles */
+ d.querySelectorAll('.sec').forEach(function(sec){var sb=sec.querySelector('.sb');if(!sb.querySelector('.keep')){var h=sb.querySelector('p.help');if(h)h.classList.add('keep')}});
+ var hd=document.querySelector('header .row');if(hd&&!document.querySelector('.mode')){var m=document.createElement('div');m.className='mode';m.setAttribute('role','group');m.setAttribute('aria-label','View');
+  m.innerHTML='<button type="button" data-m="simple">Simple</button><button type="button" data-m="detailed">Detailed</button>';hd.insertBefore(m,hd.firstChild);
+  m.addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(b.dataset.m)})}
+ set(mode)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+})();
+</script>
 </body>
 </html>
