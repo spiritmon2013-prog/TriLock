@@ -486,7 +486,7 @@ load(FB+'app-compat.js').then(function(){return load(FB+'auth-compat.js')}).then
 </script>
 <script id="tlcfgjs">
 /* site settings (admin page writes cfg/site): online counter range, casual bots */
-window.TLCF=window.TLCF||{on:true,min:20,max:50,bots:true,wait:5,style:'custom'};
+window.TLCF=window.TLCF||{on:true,min:40,max:60,bots:true,wait:5,style:'custom'};
 window.tlTarget=function(c,t){c=c||window.TLCF;var mn=Math.max(0,+c.min||0),mx=Math.max(mn,+c.max||0);
  var H=function(k){var x=Math.sin(k*127.1+311.7)*43758.5453;return x-Math.floor(x)};
  var m=t/60000,k=Math.floor(m/7),f=m/7-k,s=f*f*(3-2*f),nz=H(k)*(1-s)+H(k+1)*s;
