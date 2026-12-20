@@ -2994,7 +2994,7 @@ function boot(){
     if(!db||!window.firebase){useStarters();return}var u=firebase.auth().currentUser;if(!u||u.isAnonymous){useStarters();return}
     ref=firebase.database().ref('players/'+u.uid);window.__uid=u.uid;try{window.__frBoot&&window.__frBoot()}catch(e){}
     try{var D=firebase.database(),T=firebase.database.ServerValue.TIMESTAMP;D.ref('.info/connected').on('value',function(s){if(s.val()!==true)return;try{var on=D.ref('rooms/online/peers/'+u.uid).push();on.onDisconnect().remove();on.set(T).catch(function(){})}catch(e){}var mine=D.ref('profiles/'+u.uid+'/conn').push();mine.onDisconnect().remove();D.ref('profiles/'+u.uid+'/seen').onDisconnect().set(T);mine.set(true).catch(function(){})})}catch(e){}
-    ref.once('value').then(function(sn){try{var pv=sn.val()||{};window.__me={n:pv.nk||pv.name||'You',p:pv.pic||''};window.__cos=pv.cos||{}}catch(e){}importDecks(sn.val())}).catch(function(){useStarters()}).then(function(){return firebase.database().ref('profiles/'+u.uid+'/pic').once('value').then(function(s2){var v=s2.val();if(v&&window.__me)window.__me.ps=v},function(){})}).then(autoRoom,autoRoom);
+    ref.once('value').then(function(sn){try{var pv=sn.val()||{};window.__me={n:pv.nk||pv.name||'You',p:pv.pic||'',lv:Math.floor((pv.xp||0)/100)+1};try{localStorage.setItem('tl_mylv',String(window.__me.lv))}catch(e){};window.__cos=pv.cos||{}}catch(e){}importDecks(sn.val())}).catch(function(){useStarters()}).then(function(){return firebase.database().ref('profiles/'+u.uid+'/pic').once('value').then(function(s2){var v=s2.val();if(v&&window.__me)window.__me.ps=v},function(){})}).then(autoRoom,autoRoom);
     setInterval(poll,800)}).catch(function(){useStarters()})}
 if(document.readyState==='complete')boot();else window.addEventListener('load',boot)})();
 </script>
@@ -4933,18 +4933,24 @@ window.tlTarget=function(c,t){c=c||window.TLCF;var mn=Math.max(0,+c.min||0),mx=M
 (function(){var on=false;function go(){if(on)return;try{if(!window.firebase||!firebase.apps||!firebase.apps.length)return;on=true;
  firebase.database().ref('cfg/site').on('value',function(s){var v=s.val()||{};Object.keys(v).forEach(function(k){window.TLCF[k]=v[k]})},function(){})}catch(e){on=false}}
  var iv=setInterval(function(){go();if(on)clearInterval(iv)},800);go()})();
+/* bot Tamers (same list on the leaderboard and in Casual play): car names, low levels and ranks that grow slowly */
+window.TLBOTS=(function(){var N=['Supra','Civic_R','MustangGT','Skyline34','Impreza22','LancerEvo','Miata','Corolla_AE86','GolfGTI','Camaro','Charger','Corvette','ViperGTS','Carrera911','Huracan','Aventador','F40','Enzo','Chiron','Veyron','Clio_RS','Ibiza','SeatLeon','Panda4x4','Fiat500','Beetle','Cayenne','MiniCooper','Polo_GTI','FocusRS','Fiesta_ST','Celica','RX7','NSX','GTR_R35','Silvia_S15','Hilux','Defender90','Wrangler','Bronco','Model3','Cupra','Alpine_A110','MeganeRS','Accord','Yaris_GR','Integra','Stratos','Countach','Testarossa'];
+ var s=20261217;function r(){s=(s*16807)%2147483647;return (s-1)/2147483646}
+ var T0=Date.UTC(2026,11,17);return N.map(function(n,i){var lv0=1+Math.floor(r()*4),w0=Math.floor(r()*6),rate=.15+r()*.5,lr=.05+r()*.2;
+  return {n:n,i:i,lv:function(t){var d=Math.max(0,((t||Date.now())-T0)/864e5);return Math.min(12,lv0+Math.floor(d*lr))},w:function(t){var d=Math.max(0,((t||Date.now())-T0)/864e5);return Math.min(22,w0+Math.floor(d*rate))}}})})();
 </script>
 <script id="botjs">
 /* Casual bots: when nobody is found in Casual play, a bot opponent joins (play.html?bot=SEED).
    It is a CPU game shown as an online casual match: own name and picture, counts like a casual game. */
 (function(){var m=location.search.match(/[?&]bot=(\d+)/);if(!m)return;
 var seed=+m[1]||1;function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}
-var NAMES=['Kaito','mira_77','Zedd','LunaTamer','pixelfox','Rafa_CV','Nico','Sami','jules','Akemi','Tiago','Leo.R','Marta','Yuki','Dani_23','Bruno','kiki','Ana Sofia','Jorge M','Valen','Iker','luis_tcg','Noa','Hugo','Elara','RubyFang','tomas','DrakeR','Sora','nadia','Pedro','Ines','Mateo','Kenji','Lia','CaboTamer','gabi','Rui','Joana','Alex T','Momo','ZeroCool','Vic','Eli','Renata','Fabio','Oscar','Nina','Carla','Tobi','jayjay','Manu','Lucas','Kira','Diego','Yara','Ben','Sara L','Raul','Mika'];
-var name=NAMES[Math.floor(rnd()*NAMES.length)];
+var POOL=(window.TLBOTS||[]).slice(),name='Supra',myLv=1;try{var mlv=+localStorage.getItem('tl_mylv');if(mlv)myLv=mlv}catch(e){}
+function pickBot(lv){var nw=Date.now(),near=POOL.filter(function(b){return Math.abs(b.lv(nw)-lv)<=2});if(!near.length){var md=Math.min.apply(null,POOL.map(function(b){return Math.abs(b.lv(nw)-lv)}));near=POOL.filter(function(b){return Math.abs(b.lv(nw)-lv)===md})}return near.length?near[Math.floor(rnd()*near.length)].n:'Supra'}
+name=pickBot(myLv);
 window.__bot={n:name};window.__cpuN=name;window.__cpuP='';
 var $=function(i){return document.getElementById(i)},E=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 /* picture: some bots use a creature picture, the rest a letter (like players without a photo) */
-var usePic=rnd()<.4,picTry=0;function pic(){if(!usePic||window.__cpuP||picTry>40)return;picTry++;try{var ks=Object.keys(window.IMG||{}).filter(function(k){return /C\//.test(k)});if(!ks.length)return;var u=IMG[ks[Math.floor(rnd()*ks.length)]],im=new Image();im.onload=function(){try{var c=document.createElement('canvas');c.width=c.height=160;var x=c.getContext('2d'),s=im.width*.62;x.drawImage(im,(im.width-s)/2,im.height*.12,s,s,0,0,160,160);window.__cpuP=c.toDataURL('image/jpeg',.85)}catch(e){usePic=false}};im.src=u}catch(e){}}
+var usePic=false,picTry=0;function pic(){if(!usePic||window.__cpuP||picTry>40)return;picTry++;try{var ks=Object.keys(window.IMG||{}).filter(function(k){return /C\//.test(k)});if(!ks.length)return;var u=IMG[ks[Math.floor(rnd()*ks.length)]],im=new Image();im.onload=function(){try{var c=document.createElement('canvas');c.width=c.height=160;var x=c.getContext('2d'),s=im.width*.62;x.drawImage(im,(im.width-s)/2,im.height*.12,s,s,0,0,160,160);window.__cpuP=c.toDataURL('image/jpeg',.85)}catch(e){usePic=false}};im.src=u}catch(e){}}
 /* "opponent found" cover while the match starts */
 var cv=document.createElement('div');cv.id='casgo';
 function av(n,p,c){return '<div class="cga '+c+'"'+(p?' style="background-image:url('+p+')"':'')+'>'+(p?'':E((String(n).trim().charAt(0)||'?').toUpperCase()))+'</div>'}
@@ -4955,6 +4961,7 @@ var t0=Date.now(),started=false,named=false,lastP='';
 var iv=setInterval(function(){pic();var me=window.__me||{};if((!named&&me.n)||lastP!==(window.__cpuP||'')){named=!!me.n;lastP=window.__cpuP||'';paintC()}
  if(!started){var go=$('vsN');if(go&&go.offsetParent!==null&&Date.now()-t0>1600){started=true;
    try{var grp=[].slice.call(document.querySelectorAll('.dt[data-id^="site-"]'));var half=grp.slice(grp.length/2);if(half.length)half[Math.floor(rnd()*half.length)].click()}catch(e){}
+   try{var sp=$('vsS');if(sp){sp.value=rnd()<.6?'2300':'3500';sp.dispatchEvent(new Event('change',{bubbles:true}))}}catch(e){}
    try{var sel=$('vP');if(sel){var bs=(location.search.match(/[?&]bst=([a-z]+)/)||[])[1]||'custom';if(!/^(custom|aggressor|defender|opportunist)$/.test(bs))bs='custom';sel.value=bs;sel.dispatchEvent(new Event('change',{bubbles:true}))}}catch(e){}
    setTimeout(function(){var g2=$('vsN');if(g2)g2.click()},250)}}
  if(started&&($('mi')||document.body.classList.contains('play'))){clearInterval(iv);setTimeout(function(){cv.classList.add('out');document.body.classList.remove('casgo');setTimeout(function(){cv.remove()},450)},600);hello()}
@@ -4971,8 +4978,8 @@ var hs=document.createElement('style');hs.textContent='#vsU,#vsL{display:none!im
 var said={};function say(t,d){setTimeout(function(){try{window.__bubble&&window.__bubble('op',t)}catch(e){}},d)}
 function hello(){if(said.h)return;said.h=1;if(rnd()<.6)say('Hello!',2500+rnd()*2500)}
 setInterval(function(){try{if(!said.g&&typeof G!=='undefined'&&G&&G.over){said.g=1;if(rnd()<.75)say('GG!',1200+rnd()*1500)}}catch(e){}},700);
-new MutationObserver(function(ms){ms.forEach(function(x){x.addedNodes.forEach(function(n){if(n.nodeType===1&&n.classList&&n.classList.contains('ebl')&&n.classList.contains('me')){var t=(n.textContent||'').trim();
-  if(/^Hello/.test(t)&&!said.rh&&rnd()<.7){said.rh=1;say('Hello!',1300+rnd()*1500)}else if(/^GG/.test(t)&&!said.g&&rnd()<.8){said.g=1;say('GG!',1200+rnd()*1200)}}})})}).observe(document.documentElement,{childList:true,subtree:true});
+/* human-like slips: sometimes no block when one was possible */
+(function wrap(){if(typeof window.cpuDefender!=='function')return setTimeout(wrap,300);var od=window.cpuDefender;window.cpuDefender=function(g,a){var d=od.apply(this,arguments);if(d&&rnd()<.15)return null;return d}})();
 })();
 
 </script>

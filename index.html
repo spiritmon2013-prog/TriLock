@@ -1475,8 +1475,9 @@ function render(){var el=document.getElementById('lbl');if(!el)return;document.g
   if(!u||u.isAnonymous){el.innerHTML='<p class="s" style="text-align:center">Sign in with Google to see the leaderboard and climb the ranks.</p>';document.getElementById('lbme').innerHTML='';return}
   if(busy)return;busy=true;el.innerHTML='<p class="s" style="text-align:center">Loading…</p>';
   firebase.database().ref('lb').orderByChild(key).limitToLast(100).once('value').then(function(sn){busy=false;var L=[];sn.forEach(function(c){var v=c.val()||{};v.uid=c.key;L.push(v)});
+    try{var nw=Date.now();(window.TLBOTS||[]).forEach(function(b){L.push({n:b.n,p:'',lv:b.lv(nw),w:b.w(nw),uid:'bot_'+b.i})})}catch(e){}
     L.sort(function(a,b){return (b[key]||0)-(a[key]||0)||(b.w||0)-(a.w||0)});var mi=-1;L.forEach(function(v,i){if(v.uid===u.uid)mi=i});
-    el.innerHTML=L.length?L.map(function(v,i){return row(v,i,v.uid===u.uid)}).join(''):'<p class="s" style="text-align:center">No ranked Tamers yet. Win an online game to be the first!</p>';
+    el.innerHTML=L.length?L.slice(0,100).map(function(v,i){return row(v,i,v.uid===u.uid)}).join(''):'<p class="s" style="text-align:center">No ranked Tamers yet. Win an online game to be the first!</p>';
     var me=document.getElementById('lbme');if(mi>=0)me.innerHTML='<p class="s" style="text-align:center;margin:0 0 6px">Your position</p>'+row(L[mi],mi,true);else me.innerHTML='<p class="s" style="text-align:center">You’re not on the board yet. Win an online game to get ranked!</p>'},
    function(e){busy=false;el.innerHTML='<p class="s" style="text-align:center">The leaderboard isn’t available right now ('+E((e&&e.code)||e)+').</p>'})}
 window.__lb=render;
@@ -1842,6 +1843,11 @@ window.tlTarget=function(c,t){c=c||window.TLCF;var mn=Math.max(0,+c.min||0),mx=M
 (function(){var on=false;function go(){if(on)return;try{if(!window.firebase||!firebase.apps||!firebase.apps.length)return;on=true;
  firebase.database().ref('cfg/site').on('value',function(s){var v=s.val()||{};Object.keys(v).forEach(function(k){window.TLCF[k]=v[k]})},function(){})}catch(e){on=false}}
  var iv=setInterval(function(){go();if(on)clearInterval(iv)},800);go()})();
+/* bot Tamers (same list on the leaderboard and in Casual play): car names, low levels and ranks that grow slowly */
+window.TLBOTS=(function(){var N=['Supra','Civic_R','MustangGT','Skyline34','Impreza22','LancerEvo','Miata','Corolla_AE86','GolfGTI','Camaro','Charger','Corvette','ViperGTS','Carrera911','Huracan','Aventador','F40','Enzo','Chiron','Veyron','Clio_RS','Ibiza','SeatLeon','Panda4x4','Fiat500','Beetle','Cayenne','MiniCooper','Polo_GTI','FocusRS','Fiesta_ST','Celica','RX7','NSX','GTR_R35','Silvia_S15','Hilux','Defender90','Wrangler','Bronco','Model3','Cupra','Alpine_A110','MeganeRS','Accord','Yaris_GR','Integra','Stratos','Countach','Testarossa'];
+ var s=20261217;function r(){s=(s*16807)%2147483647;return (s-1)/2147483646}
+ var T0=Date.UTC(2026,11,17);return N.map(function(n,i){var lv0=1+Math.floor(r()*4),w0=Math.floor(r()*6),rate=.15+r()*.5,lr=.05+r()*.2;
+  return {n:n,i:i,lv:function(t){var d=Math.max(0,((t||Date.now())-T0)/864e5);return Math.min(12,lv0+Math.floor(d*lr))},w:function(t){var d=Math.max(0,((t||Date.now())-T0)/864e5);return Math.min(22,w0+Math.floor(d*rate))}}})})();
 </script>
 </body>
 </html>
