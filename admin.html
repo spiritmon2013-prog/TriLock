@@ -89,6 +89,27 @@ td.r,th.r{text-align:right}
       <div class="st"><b id="sBug">–</b><span>Bug reports</span></div>
     </div>
 
+    <h2>Online counter and bots</h2>
+    <p class="help">What the site shows as "players online" next to the real number, and the settings for the counter and the Casual bots. Only you see this page.</p>
+    <div class="stats" style="margin-bottom:10px">
+      <div class="st"><b id="bReal">–</b><span>Real people online now</span></div>
+      <div class="st"><b id="bShown">–</b><span>Shown on the site now</span></div>
+      <div class="st"><b id="bFake">–</b><span>Of those, bots</span></div>
+      <div class="st"><b id="bGames">–</b><span>Casual games vs bots (all)</span></div>
+      <div class="st"><b id="bReal2">–</b><span>Casual games vs real players (all)</span></div>
+    </div>
+    <div class="box" style="padding:14px 16px">
+      <form id="bForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 18px;align-items:end">
+        <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="cfOn"> Show the online counter</label>
+        <label>Lowest number shown<br><input type="number" id="cfMin" min="0" max="999" style="width:100%"></label>
+        <label>Highest number shown<br><input type="number" id="cfMax" min="0" max="999" style="width:100%"></label>
+        <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="cfBots"> Bots in Casual play</label>
+        <label>Seconds before a bot joins<br><input type="number" id="cfWait" min="1" max="120" style="width:100%"></label>
+        <label>Bot play style<br><select id="cfStyle" style="width:100%"><option value="custom">Balanced</option><option value="aggressor">Aggressive</option><option value="defender">Defensive</option><option value="opportunist">Opportunist</option></select></label>
+        <div><button class="btn" type="submit">Save settings</button> <span id="cfMsg" class="mut"></span></div>
+      </form>
+    </div>
+
     <h2><span class="live"></span>Live now <span class="mut" id="liveT" style="font-size:13px;font-weight:400"></span></h2>
     <p class="help">Everyone with the site open right now, signed in or not, and what they are doing. Click a name for the full history.</p>
     <div class="box" style="max-height:520px"><table><thead><tr><th>Who</th><th>Doing now</th><th>Device</th><th>Came from</th><th>On the site for</th></tr></thead><tbody id="tLive"></tbody></table></div>
@@ -461,6 +482,33 @@ if(window.__ADMIN_PREVIEW)return;
 var FB='https://www.gstatic.com/firebasejs/10.12.5/firebase-';
 function load(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 load(FB+'app-compat.js').then(function(){return load(FB+'auth-compat.js')}).then(function(){return load(FB+'database-compat.js')}).then(init,function(){$('gate').textContent='Could not load Firebase. Check your connection or ad blocker.'});
+})();
+</script>
+<script id="tlcfgjs">
+/* site settings (admin page writes cfg/site): online counter range, casual bots */
+window.TLCF=window.TLCF||{on:true,min:20,max:50,bots:true,wait:5,style:'custom'};
+window.tlTarget=function(c,t){c=c||window.TLCF;var mn=Math.max(0,+c.min||0),mx=Math.max(mn,+c.max||0);
+ var H=function(k){var x=Math.sin(k*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+ var m=t/60000,k=Math.floor(m/7),f=m/7-k,s=f*f*(3-2*f),nz=H(k)*(1-s)+H(k+1)*s;
+ var d=new Date(t),hr=(d.getUTCHours()+1+d.getUTCMinutes()/60)%24,day=.5+.5*Math.cos((hr-21)/24*2*Math.PI);
+ var v=.55*day+.45*nz+(H(Math.floor(m))-.5)*.06;return Math.round(mn+(mx-mn)*Math.min(1,Math.max(0,v)))};
+(function(){var on=false;function go(){if(on)return;try{if(!window.firebase||!firebase.apps||!firebase.apps.length)return;on=true;
+ firebase.database().ref('cfg/site').on('value',function(s){var v=s.val()||{};Object.keys(v).forEach(function(k){window.TLCF[k]=v[k]})},function(){})}catch(e){on=false}}
+ var iv=setInterval(function(){go();if(on)clearInterval(iv)},800);go()})();
+</script>
+<script id="botadmjs">
+(function(){var $=function(i){return document.getElementById(i)},filled=false,real=0;
+function num(id){var t=($(id)||{}).textContent;return /^\d+$/.test(t)?+t:0}
+function fill(){if(filled)return;var C=window.TLCF;if(!C||!window.firebase||!firebase.auth||!firebase.auth().currentUser)return;filled=true;
+ $('cfOn').checked=C.on!==false;$('cfMin').value=C.min;$('cfMax').value=C.max;$('cfBots').checked=C.bots!==false;$('cfWait').value=C.wait;$('cfStyle').value=C.style||'custom'}
+function paint(){if(!$('bReal'))return;fill();real=num('sOn')+num('sGu');var C=window.TLCF||{},signed=num('sOn'),tg=window.tlTarget?tlTarget(C,Date.now()):0,shown=C.on===false?Math.max(1,signed):Math.max(signed,tg);
+ $('bReal').textContent=real;$('bShown').textContent=C.on===false?'off':shown;$('bFake').textContent=C.on===false?'0':Math.max(0,shown-signed)}
+setInterval(paint,2000);
+var cnt=false;setInterval(function(){if(cnt||!window.firebase||!firebase.auth||!firebase.auth().currentUser)return;cnt=true;
+ try{firebase.database().ref('ev').orderByChild('t').limitToLast(9000).once('value',function(sn){var b=0,r=0;sn.forEach(function(c){var e=(c.val()||{}).e||'';if(/^Casual vs bot - (won|finished)/.test(e))b++;else if(/^Casual match - (won|finished)/.test(e))r++});$('bGames').textContent=b;$('bReal2').textContent=r},function(){cnt=false})}catch(e){cnt=false}},3000);
+document.addEventListener('submit',function(e){if(!e.target||e.target.id!=='bForm')return;e.preventDefault();
+ var mn=Math.max(0,parseInt($('cfMin').value,10)||0),mx=Math.max(mn,parseInt($('cfMax').value,10)||mn),v={on:$('cfOn').checked,min:mn,max:mx,bots:$('cfBots').checked,wait:Math.min(120,Math.max(1,parseInt($('cfWait').value,10)||5)),style:$('cfStyle').value};
+ $('cfMsg').textContent='Saving…';firebase.database().ref('cfg/site').set(v).then(function(){$('cfMsg').textContent='Saved. The site uses it within a few seconds.'},function(){$('cfMsg').textContent='Could not save: add the "cfg" rule in Firebase first.'})});
 })();
 </script>
 </body>

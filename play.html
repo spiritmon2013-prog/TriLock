@@ -3219,7 +3219,7 @@ function show(){document.body?(document.body.appendChild(ui)):setTimeout(show,10
 paint('wait');show();
 var start=Date.now(),tm=setInterval(function(){var s=Math.floor((Date.now()-start)/1000),t=$('mmt');try{var av=ui.querySelector('.rad .av'),m=me();if(av&&m.n&&!av.dataset.ok){av.outerHTML=avatar().replace('class="av"','class="av" data-ok="1"');var nm=$('mms');if(nm)nm.innerHTML='<b style="color:#fff">'+E(m.n)+'</b> · casual match, relaxed, no rank at stake'}}catch(e){}if(t)t.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s>=30)ui.classList.add('slow')},500);
 var go=false,room=null,myQ='',offer=null,uid=null;
-var BOTWAIT=5000;setInterval(function(){if(!go&&room&&Date.now()-start>BOTWAIT)leave('play.html?'+(deck?'deck='+deck+'&':'')+'bot='+(1+Math.floor(Math.random()*2147483000)))},400);
+setInterval(function(){var C=window.TLCF||{};if(C.bots===false)return;var w=Math.max(1,+C.wait||5)*1000;if(!go&&room&&Date.now()-start>w)leave('play.html?'+(deck?'deck='+deck+'&':'')+'bot='+(1+Math.floor(Math.random()*2147483000))+'&bst='+encodeURIComponent(C.style||'custom'))},400);
 function code(){return Array.from({length:6},function(){return 'abcdefghjkmnpqrstuvwxyz23456789'[Math.random()*31|0]}).join('')}
 function leave(to){if(go)return;go=true;clearInterval(tm);var r=$('mmr');if(r)r.classList.add('found');var h=$('mmh');if(h)h.textContent='Opponent found!';var x=$('mmx');if(x)x.remove();
   try{firebase.database().ref('rooms/casualq/peers/'+uid).remove()}catch(e){}setTimeout(function(){location.href=to},900)}
@@ -4922,6 +4922,18 @@ function MZC(q,own){try{var K=['B','R','Y','W','G'],T={},A={},all=0,free=0;K.for
  document.querySelectorAll('.mat .banner').forEach(function(b){var w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){var t=n.nodeValue,u=t.replace(/Turn (\d+)/g,'T$1').replace(/Main Phase/g,'MP').replace(/Battle Phase/g,'BP').replace(/End Phase/g,'EP');if(u!==t)n.nodeValue=u}});
  document.querySelectorAll('.mat button[data-v=bp]').forEach(function(b){if(b.textContent==='Go to Battle Phase')b.textContent='Go to BP'})}
 setInterval(fix,250)})();</script>
+<script id="tlcfgjs">
+/* site settings (admin page writes cfg/site): online counter range, casual bots */
+window.TLCF=window.TLCF||{on:true,min:20,max:50,bots:true,wait:5,style:'custom'};
+window.tlTarget=function(c,t){c=c||window.TLCF;var mn=Math.max(0,+c.min||0),mx=Math.max(mn,+c.max||0);
+ var H=function(k){var x=Math.sin(k*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+ var m=t/60000,k=Math.floor(m/7),f=m/7-k,s=f*f*(3-2*f),nz=H(k)*(1-s)+H(k+1)*s;
+ var d=new Date(t),hr=(d.getUTCHours()+1+d.getUTCMinutes()/60)%24,day=.5+.5*Math.cos((hr-21)/24*2*Math.PI);
+ var v=.55*day+.45*nz+(H(Math.floor(m))-.5)*.06;return Math.round(mn+(mx-mn)*Math.min(1,Math.max(0,v)))};
+(function(){var on=false;function go(){if(on)return;try{if(!window.firebase||!firebase.apps||!firebase.apps.length)return;on=true;
+ firebase.database().ref('cfg/site').on('value',function(s){var v=s.val()||{};Object.keys(v).forEach(function(k){window.TLCF[k]=v[k]})},function(){})}catch(e){on=false}}
+ var iv=setInterval(function(){go();if(on)clearInterval(iv)},800);go()})();
+</script>
 <script id="botjs">
 /* Casual bots: when nobody is found in Casual play, a bot opponent joins (play.html?bot=SEED).
    It is a CPU game shown as an online casual match: own name and picture, counts like a casual game. */
@@ -4943,7 +4955,7 @@ var t0=Date.now(),started=false,named=false,lastP='';
 var iv=setInterval(function(){pic();var me=window.__me||{};if((!named&&me.n)||lastP!==(window.__cpuP||'')){named=!!me.n;lastP=window.__cpuP||'';paintC()}
  if(!started){var go=$('vsN');if(go&&go.offsetParent!==null&&Date.now()-t0>1600){started=true;
    try{var grp=[].slice.call(document.querySelectorAll('.dt[data-id^="site-"]'));var half=grp.slice(grp.length/2);if(half.length)half[Math.floor(rnd()*half.length)].click()}catch(e){}
-   try{var sel=$('vP');if(sel){var st=['custom','custom','aggressor','defender','opportunist'];sel.value=st[Math.floor(rnd()*st.length)];sel.dispatchEvent(new Event('change',{bubbles:true}))}}catch(e){}
+   try{var sel=$('vP');if(sel){var bs=(location.search.match(/[?&]bst=([a-z]+)/)||[])[1]||'custom';if(!/^(custom|aggressor|defender|opportunist)$/.test(bs))bs='custom';sel.value=bs;sel.dispatchEvent(new Event('change',{bubbles:true}))}}catch(e){}
    setTimeout(function(){var g2=$('vsN');if(g2)g2.click()},250)}}
  if(started&&($('mi')||document.body.classList.contains('play'))){clearInterval(iv);setTimeout(function(){cv.classList.add('out');document.body.classList.remove('casgo');setTimeout(function(){cv.remove()},450)},600);hello()}
  if(Date.now()-t0>30000){clearInterval(iv);cv.remove();document.body.classList.remove('casgo')}},200);
