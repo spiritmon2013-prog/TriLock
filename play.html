@@ -4979,17 +4979,17 @@ watch('vs');watch('fV');setInterval(fix,500);addEventListener('resize',fix)})();
 html body.play{touch-action:manipulation}
 html body.play #pv.zon{pointer-events:none!important}
 html body.play .ar.mat{
- --T:var(--ptT,min(calc((100vw - 46px)/4.12),calc((100vh - 290px)/6.3)));
+ --T:var(--ptT,min(calc((100vw - 46px)/4.12),calc((100vh - 250px)/5.51)));
  --R:calc(var(--T)*1.435)!important;--H:calc(var(--R)*.96)!important;
  --S:calc(var(--W)*.56);
  display:grid!important;grid-template-columns:var(--S) minmax(0,1fr) var(--S)!important;
- grid-template-rows:0 auto auto auto auto auto auto auto!important;
- gap:4px 4px!important;margin:56px 4px 0!important;padding:4px 3px!important;
+ grid-template-rows:0 0 auto auto auto auto auto 0!important;
+ gap:3px 4px!important;margin:var(--ptTop,50px) 4px 0!important;padding:4px 3px!important;
  border-radius:18px!important;border:1px solid rgba(255,210,63,.35)!important;outline:0!important;box-shadow:none!important;box-sizing:border-box!important;width:auto!important;max-width:none!important;min-height:0!important}
 html body.play .ar.mat>div{min-width:0!important}
 html body.play .ar.mat .g-ohr{grid-area:1/1/2/4!important;height:0!important;overflow:visible}
 html body.play .ar.mat .g-omn{grid-area:2/2!important}
-html body.play .ar.mat .g-oxl{grid-area:2/1/3/4!important;justify-self:end!important;align-self:center!important}
+html body.play .ar.mat .g-oxl{position:fixed!important;left:var(--rox,-999px)!important;top:var(--roy,0px)!important;z-index:36!important;align-self:center!important}
 html body.play .ar.mat .g-odk{grid-area:3/1/4/4!important}
 html body.play .ar.mat .g-ofd{grid-area:3/2/5/3!important}
 html body.play .ar.mat .g-odm{grid-area:4/1/5/4!important}
@@ -4997,14 +4997,14 @@ html body.play .ar.mat .g-mid{grid-area:5/1/6/4!important}
 html body.play .ar.mat .g-mdm{grid-area:6/1/7/4!important}
 html body.play .ar.mat .g-mfd{grid-area:6/2/8/3!important}
 html body.play .ar.mat .g-mdk{grid-area:7/1/8/4!important}
-html body.play .ar.mat .g-mxl{grid-area:8/1/9/4!important;justify-self:start!important;align-self:center!important}
+html body.play .ar.mat .g-mxl{position:fixed!important;left:var(--rmx,-999px)!important;top:var(--rmy,0px)!important;z-index:36!important;align-self:center!important}
 html body.play .ar.mat .g-mmn{grid-area:8/2!important}
 /* Mana Zones: not on the board, only in the Mana view */
 html body.play:not(.mzo) .ar.mat .g-omn,html body.play:not(.mzo) .ar.mat .g-mmn{height:0!important;overflow:hidden!important}
 html body.play .ar.mat .g-omn,html body.play .ar.mat .g-mmn{min-height:0!important}
 /* field: 3 in front, 2 behind */
 html body.play .ar.mat .zfd{height:auto!important;padding:0!important}
-html body.play .ar.mat .zfd .lane{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-auto-rows:var(--H)!important;gap:10px 4px!important;width:100%!important;height:auto!important;padding:0!important;margin:0!important;justify-items:center;align-items:center}
+html body.play .ar.mat .zfd .lane{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-auto-rows:var(--H)!important;gap:6px 4px!important;width:100%!important;height:auto!important;padding:0!important;margin:0!important;justify-items:center;align-items:center}
 html body.play .ar.mat .zfd .lane>*{grid-column:span 2;width:var(--W)!important;height:var(--H)!important;min-width:0!important;min-height:0!important;margin:0!important;max-width:none!important;flex:none!important}
 html body.play .ar.mat .g-mfd .lane>:nth-child(-n+3){grid-row:1}
 html body.play .ar.mat .g-mfd .lane>:nth-child(4){grid-area:2/2/3/4!important}
@@ -5018,14 +5018,15 @@ html body.play .ar.mat .pile2,html body.play .ar.mat .dmr{flex-direction:row!imp
 html body.play .ar.mat .pile2>*,html body.play .ar.mat .dmr>*{pointer-events:auto}
 html body.play .ar.mat .g-mdk .pile2{flex-direction:row-reverse!important}
 html body.play.play .ar.mat.mat .pile2>.pk,html body.play.play .ar.mat.mat .dmr>.dm{width:var(--S)!important;min-width:0!important;max-width:none!important;height:calc(var(--S)*1.377)!important;font-size:10px!important;flex:none!important}
-html body.play .ar.mat .pk b{font-size:calc(var(--S)*.3)!important}
+html body.play.play .ar.mat.mat .pk b{font-size:calc(var(--S)*.3)!important;padding:0 calc(var(--S)*.08)!important;min-width:0!important;border-width:2px!important;line-height:1.15!important;max-width:90%;box-sizing:border-box}
+html body.play.play .ar.mat.mat .dm.empty,html body.play.play .ar.mat.mat .dthumb.empty{font-size:calc(var(--S)*.18)!important;line-height:1.1!important;overflow:hidden;word-break:break-word;padding:2px!important;text-align:center}
 /* Extra mana reserve: a short row */
-html body.play .ar.mat .xm{flex-direction:row!important;width:auto!important;height:calc(var(--W)*.3)!important;padding:1px 5px!important;gap:3px!important}
+html body.play .ar.mat .xm{flex-direction:row!important;width:auto!important;height:20px!important;padding:1px 4px!important;gap:3px!important;box-sizing:border-box}
 html body.play .ar.mat .xm>span{display:flex!important;flex-direction:row!important;gap:3px!important}
 html body.play .ar.mat .g-oxl,html body.play .ar.mat .g-mxl{width:auto!important}
-html body.play .ar.mat .xm .xs{--xz:calc(var(--W)*.3 - 8px)!important}
+html body.play .ar.mat .xm .xs{--xz:13px!important}
 /* middle line: turn pill only; the phase buttons go to the bottom of the screen */
-html body.play .ar.mat .g-mid{display:flex!important;justify-content:space-between!important;align-items:center!important;flex-wrap:nowrap!important;min-height:36px;padding:0 2px!important;gap:6px!important}
+html body.play .ar.mat .g-mid{display:flex!important;justify-content:space-between!important;align-items:center!important;flex-wrap:nowrap!important;min-height:32px;padding:0 2px!important;gap:6px!important}
 html body.play .ar.mat .g-mid .phases,html body.play .ar.mat .g-mid .visrow{display:none!important}
 html body.play .ar.mat .g-mid .mid{position:absolute!important;left:0;right:0;top:50%;margin:0!important;z-index:0!important;height:3px!important}
 html body.play .ar.mat .g-mid .banner{position:relative;z-index:2!important;font-size:12px!important;padding:5px 10px!important;white-space:nowrap;flex:none}
@@ -5034,9 +5035,9 @@ html body.play .ar.mat .g-mid>p:not(.s) button{min-height:34px!important;padding
 html body.play .ar.mat .g-mid>p:not(.s) button[data-v=end]{background:#13246e!important;color:#ffd54a!important}
 /* profile pictures and LP (placed by the scripts) */
 html body.play .pbg b{display:none!important}
-html body.play .pbg.op .pa{width:46px!important;height:46px!important;font-size:17px!important;border-width:3px!important}
-html body.play .pbg.me .pa{width:58px!important;height:58px!important;font-size:24px!important;border-width:4px!important}
-html body.play .lpx{font-size:18px!important;padding:3px 8px!important;border-radius:10px!important;border-width:2px!important;min-width:0!important}
+html body.play .pbg.op .pa{width:42px!important;height:42px!important;font-size:16px!important;border-width:3px!important}
+html body.play .pbg.me .pa{width:var(--ptAv,48px)!important;height:var(--ptAv,48px)!important;font-size:20px!important;border-width:3px!important}
+html body.play .lpx{font-size:16px!important;padding:2px 7px!important;border-radius:10px!important;border-width:2px!important;min-width:0!important}
 html body.play .lpx small{font-size:8px!important}
 html body.play .lpx .nm{display:none!important}
 html body.play .lpx,html body.play .pbg{z-index:36!important}
@@ -5051,12 +5052,12 @@ html body.tut #tutFC.act{top:58px!important;left:8px!important;right:8px!importa
 /* opponent's hand peeks in at the top */
 html body.play .ohand{top:-8px!important;height:58px!important;left:110px!important;right:110px!important;--hh:58px!important;--ov:22px!important}
 /* your hand between your picture and the Mana button */
-html body.play .hand{position:fixed!important;left:80px!important;right:74px!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;top:auto!important;--hh:min(calc(var(--ptH,100vh)*.155),124px)!important;height:var(--hh)!important}
+html body.play .hand{position:fixed!important;left:64px!important;right:56px!important;bottom:calc(4px + env(safe-area-inset-bottom,0px))!important;top:auto!important;--hh:var(--ptHH,min(15vh,108px))!important;height:var(--hh)!important}
 html body.play .hand .hc,html body.play .hand .hc.dw{transform:translateY(var(--dy,0px)) rotate(var(--rot,0deg))!important;transform-origin:50% 120%}
 html body.play .hand .hc:hover{transform:translateY(-10%) scale(1.08)!important}
 html body.play .hand .hc.open{transform:translateY(-22%) scale(1.15)!important}
 body.mzo .hand,body.mzo .g-mhr,body.mzo .zhn{visibility:hidden}
-html body.play #mzB{width:48px!important;height:48px!important;border-radius:12px!important}
+html body.play #mzB{width:44px!important;height:44px!important;border-radius:12px!important}
 html body.play #mzB svg{width:24px!important;height:24px!important}
 html body.play #mzB i{font-size:12px!important}
 /* Mana view (upright phones): cards in rows that wrap, scroll if many */
@@ -5078,13 +5079,15 @@ html body.mzo #vsBar,html body.mzo #tutMB,html body.mzo #mpM{visibility:hidden!i
 window.__PT=function(){return innerWidth<=760&&innerHeight>=innerWidth&&!!document.body&&document.body.classList.contains('play')};
 window.__ptBadge=function(A,B){var H=innerHeight;
  function put(d,l,t,s){d.style.left=l+'px';d.style.top=t+'px';d.style.width=s+'px';d.style.height=s+'px';d.classList.add('tiny');var a=d.querySelector('.pa');if(a){a.style.width=a.style.height=s+'px';a.style.fontSize=Math.round(s*.42)+'px'}d.classList.add('vis')}
- put(B,innerWidth-54,6,46);put(A,8,H-140,58)};
-window.__ptMz=function(B){B.style.left=(innerWidth-60)+'px';B.style.top=(innerHeight-140)+'px';
+ var bt=window.__ptBT||H-118,av=window.__ptAv||46;put(B,innerWidth-48,4,42);put(A,6,bt+24,av);
+ var d=document.documentElement.style;d.setProperty('--rmx','6px');d.setProperty('--rmy',bt+'px');
+ var lo=document.querySelector('.lpx.op.vis'),xo=document.querySelector('.ar.mat .g-oxl');if(lo&&xo){var lr=lo.getBoundingClientRect();d.setProperty('--rox',Math.round(lr.left-6-xo.offsetWidth)+'px');d.setProperty('--roy',Math.round(lr.top+lr.height/2-10)+'px')}};
+window.__ptMz=function(B){B.style.left=(innerWidth-50)+'px';B.style.top=((window.__ptBT||innerHeight-118)+6)+'px';
  var hd=document.querySelector('.hand');if(hd&&hd.style.right){hd.style.removeProperty('right');hd.style.removeProperty('left')}};
 /* upright phones: measure the screen once and keep the board that size (the browser bars sliding in and out no longer resize it) */
 (function(){var W0=0,H0=0;function size(f){if(!(window.__PT&&__PT()))return;var w=innerWidth,h=innerHeight;
- if(!f&&w===W0&&Math.abs(h-H0)<150)return;W0=w;H0=h;var T=Math.max(40,Math.min((w-46)/4.12,(h-290)/6.3));
- var d=document.documentElement.style;d.setProperty('--ptT',T.toFixed(1)+'px');d.setProperty('--ptH',h+'px')}
+ if(!f&&w===W0&&Math.abs(h-H0)<150)return;W0=w;H0=h;var hh=Math.min(h*.15,108),Bn=hh+10,T=Math.max(40,Math.min((w-46)/4.12,(h-50-Bn-6-76)/5.51));var lft=h-20-(50+5.51*T+76);hh=Math.max(hh,Math.min(165,lft));Bn=hh+10;var ex=Math.max(0,lft-hh);document.documentElement.style.setProperty('--ptTop',Math.round(50+ex*.45)+'px');window.__ptBT=h-Bn-4;window.__ptAv=Math.max(30,Math.min(46,Bn-58));
+ var d=document.documentElement.style;d.setProperty('--ptT',T.toFixed(1)+'px');d.setProperty('--ptH',h+'px');d.setProperty('--ptHH',hh.toFixed(0)+'px');d.setProperty('--ptAv',window.__ptAv+'px')}
  addEventListener('resize',function(){size()});addEventListener('orientationchange',function(){setTimeout(function(){size(true)},350)});
  setInterval(function(){size()},1000);size(true)})();
 </script>
