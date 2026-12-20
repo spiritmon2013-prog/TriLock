@@ -4899,6 +4899,8 @@ function tick(){var on=document.body.classList.contains('play');var r=document.b
  if(on&&r)r.querySelectorAll('.lpn').forEach(function(s){var m=(s.textContent||'').trim().match(/^(You|CPU|Opponent|.+?)\s+(-?\d+)/);if(m)v[m[1]==='You'?'me':'op']=Math.max(0,+m[2])});
  ['me','op'].forEach(function(s){var d=el[s]||(el[s]=mk(s)),b=document.querySelector('.pbg.'+s+'.vis .pa');if(!on||!b||v[s]===undefined){d.classList.remove('vis');return}
   var r=b.getBoundingClientRect();d.classList.add('vis');var bb=d.querySelector('b');if(bb.textContent!==String(v[s]))bb.textContent=v[s];if(s==='op'){var nm=document.querySelector('.pbg.op b'),ni=d.querySelector('.nm');if(nm&&ni&&ni.textContent!==nm.textContent)ni.textContent=nm.textContent}
+  if(!(window.__PT&&__PT())){d.style.fontSize='';var xa=[].slice.call(document.querySelectorAll('.mat .xm')).filter(function(x){return x.offsetParent}).sort(function(p,q){return p.getBoundingClientRect().top-q.getBoundingClientRect().top});var xx=s==='me'?xa[xa.length-1]:xa[0];
+   if(xx){var xr=xx.getBoundingClientRect(),room=s==='me'?(xr.left-4-(r.right+(innerHeight<=520?4:8))):(r.left-(innerHeight<=520?4:8)-(xr.right+4));if(xr.top<r.bottom&&xr.bottom>r.top&&room>20&&d.offsetWidth>room){var fs=parseFloat(getComputedStyle(d).fontSize)||20;d.style.fontSize=Math.max(10,Math.floor(fs*room/d.offsetWidth))+'px'}}}
   var w=d.offsetWidth,h=d.offsetHeight;d.style.top=(r.top+r.height/2-h/2)+'px';var ph=innerHeight<=520,gp=ph?4:8,L=s==='me'?r.right+gp:r.left-gp-w;if(s==='op'){var xo=document.querySelectorAll('.mat .xm'),zt=document.querySelector('.mat .zmn');if(xo.length&&zt){var xr=xo[0].getBoundingClientRect();if(xr.left>zt.getBoundingClientRect().left&&L<xr.right+4)L=xr.right+4}}d.style.left=L+'px';
   if(window.__PT&&__PT()){if(s==='me'){d.style.left=Math.max(4,r.left+r.width/2-w/2)+'px';d.style.top=(r.bottom+4)+'px'}else{d.style.left=(r.left-6-w)+'px'}}
   if(last[s]!==undefined&&v[s]<last[s]){d.classList.remove('hit');void d.offsetWidth;d.classList.add('hit')}last[s]=v[s]})}
@@ -4918,6 +4920,40 @@ function MZC(q,own){try{var K=['B','R','Y','W','G'],T={},A={},all=0,free=0;K.for
  document.querySelectorAll('.mat .banner').forEach(function(b){var w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){var t=n.nodeValue,u=t.replace(/Turn (\d+)/g,'T$1').replace(/Main Phase/g,'MP').replace(/Battle Phase/g,'BP').replace(/End Phase/g,'EP');if(u!==t)n.nodeValue=u}});
  document.querySelectorAll('.mat button[data-v=bp]').forEach(function(b){if(b.textContent==='Go to Battle Phase')b.textContent='Go to BP'})}
 setInterval(fix,250)})();</script>
+<style id="midcss">
+/* reserve circles always fit inside the reserve box */
+html body .mat .xm .xs{width:clamp(10px,min(calc(var(--H)*.22),calc((var(--mh,90px) - 18px)/3.4)),30px)!important;height:clamp(10px,min(calc(var(--H)*.22),calc((var(--mh,90px) - 18px)/3.4)),30px)!important;flex:none}
+html body .mat .xm{overflow:hidden}
+/* middle line on computers / sideways phones: turn label above deck + discard, phases and line over the field, buttons above the Domain slots */
+@media (orientation:landscape),(min-width:761px){
+html body .ar.mat .g-mid{display:grid!important;grid-template-columns:subgrid!important;align-items:center!important;flex-wrap:nowrap!important;padding:0!important}
+html body .ar.mat .g-mid>*{grid-row:1!important;min-width:0!important}
+html body .ar.mat .g-mid .banner{grid-column:1!important;justify-self:stretch!important;max-width:100%!important;overflow:hidden!important;white-space:normal!important;line-height:1.15!important;box-sizing:border-box;text-align:center;margin:0!important;font-size:clamp(11px,calc(var(--W)*.15),15px)!important;padding:4px 8px!important}
+html body .ar.mat .g-mid .phases{grid-column:2!important;justify-self:start!important;z-index:2!important;margin:0 0 0 6px!important}
+html body .ar.mat .g-mid .mid{grid-column:2!important;justify-self:stretch!important;width:auto!important;margin:0 6px!important;z-index:1!important}
+html body .ar.mat .g-mid .visrow,html body .ar.mat .g-mid>p.s,html body .ar.mat .g-mid .tick{display:none!important}
+html body .ar.mat .g-mid>p:not(.s){grid-column:3!important;justify-self:stretch!important;display:flex!important;justify-content:flex-end!important;gap:4px!important;margin:0!important;overflow:clip;overflow-clip-margin:6px}
+html body .ar.mat .g-mid>p:not(.s) button{flex:0 1 auto;min-width:0;white-space:nowrap;margin:0!important}
+}
+html body .ar.mat .g-mid>p button.gh{opacity:1!important;background:#262f5c!important;color:#7d86ad!important;cursor:default!important;pointer-events:none}
+
+</style>
+<script id="midjs">
+/* middle line: keep the phase buttons (greyed) on the opponent's turn, shorten labels that do not fit */
+(function(){var busy=0;
+function fix(){busy=1;try{document.querySelectorAll('.ar.mat .g-mid').forEach(function(m){var bn=m.querySelector('.banner'),over=bn&&bn.classList.contains('over');
+ var p=m.querySelector(':scope>p:not(.s)');if(!p&&!over){p=document.createElement('p');p.style.cssText='text-align:center;margin:0';m.appendChild(p)}
+ if(p){var real=p.querySelectorAll('button:not(.gh)').length;var gh=p.querySelectorAll('button.gh');
+  if(over){gh.forEach(function(b){b.remove()})}
+  else if(!real&&!gh.length){p.innerHTML='<button class="sm gh" disabled tabindex="-1" aria-hidden="true" style="background:#e63946;color:#fff">Go to Battle Phase</button><button class="sm gh" disabled tabindex="-1" aria-hidden="true">End turn</button>'}
+  else if(real&&gh.length){gh.forEach(function(b){b.remove()})}}
+ function shortB(){if(!bn)return;var w=document.createTreeWalker(bn,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){var t=n.nodeValue,u=t.replace(/Turn (\d+)/g,'T$1').replace(/Main Phase/g,'MP').replace(/Battle Phase/g,'BP').replace(/End Phase/g,'EP').replace(/Counter Phase/g,'CP');if(u!==t)n.nodeValue=u}}
+ if(bn&&bn.scrollWidth>bn.clientWidth+1)shortB();
+ if(p&&(function(){var t=0;p.querySelectorAll('button').forEach(function(b){t+=b.offsetWidth+4});return t>p.clientWidth+2})())p.querySelectorAll('button').forEach(function(b){if(b.textContent==='Go to Battle Phase')b.textContent='Go to BP'})})}catch(e){}busy=0}
+function watch(id){var el=document.getElementById(id);if(!el)return setTimeout(function(){watch(id)},700);new MutationObserver(function(){if(!busy)fix()}).observe(el,{childList:true,subtree:true})}
+watch('vs');watch('fV');setInterval(fix,500);addEventListener('resize',fix)})();
+
+</script>
 <style id="ptcss">
 /* ===== phones held upright (portrait): layout "Draft A" =====
    arena: opponent back row (2) + front row (3), middle line, your front row (3) + back row (2)
