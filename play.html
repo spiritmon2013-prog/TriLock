@@ -5079,8 +5079,11 @@ html body.play #vs .pn:not(.ov),html body.play #fV .pn:not(.ov){position:fixed!i
 
 </style>
 <script id="ptjs">
+/* VERTICAL PHONE VERSION SWITCH: false = locked ("Rotate your phone to play"), true = vertical layout on */
+window.TL_PORTRAIT=false;
+if(!window.TL_PORTRAIT&&document.body)document.body.classList.add('noportrait');
 /* phones held upright: helpers used by pbadgejs, lpxjs, mzojs and phshortjs */
-window.__PT=function(){return innerWidth<=760&&innerHeight>=innerWidth&&!!document.body&&document.body.classList.contains('play')};
+window.__PT=function(){return !!window.TL_PORTRAIT&&innerWidth<=760&&innerHeight>=innerWidth&&!!document.body&&document.body.classList.contains('play')};
 window.__ptBadge=function(A,B){var H=innerHeight;
  function put(d,l,t,s){d.style.left=l+'px';d.style.top=t+'px';d.style.width=s+'px';d.style.height=s+'px';d.classList.add('tiny');var a=d.querySelector('.pa');if(a){a.style.width=a.style.height=s+'px';a.style.fontSize=Math.round(s*.42)+'px'}d.classList.add('vis')}
  var hh=window.__ptHHv||100,ar=document.querySelector('.ar.mat'),ab=ar?ar.getBoundingClientRect().bottom:0,bt=Math.min(window.__ptBT||H-118,ab?ab+6:9e9);if(ab&&window.__ptBT&&ab+6>window.__ptBT+1&&window.__ptOver)__ptOver(ab+6-window.__ptBT);window.__ptBTl=bt;document.documentElement.style.setProperty('--ptHB',Math.max(4,Math.round(H-(bt+6+hh)))+'px');var av=window.__ptAv||46;put(B,innerWidth-48,4,42);put(A,6,bt+24,av);
