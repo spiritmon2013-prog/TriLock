@@ -2297,7 +2297,7 @@ var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches
 var $=function(i){return document.getElementById(i)},esc=function(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 var wait=function(ms){return new Promise(function(r){setTimeout(r,RM?Math.min(ms,250):ms)})};
 var skipped=false,ov=null;
-function av(who){if(who==='cpu')return '<div class="mi-av cpu"><svg class="ico" viewBox="0 0 24 24" width="1.15em" height="1.15em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="8" width="15" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/><circle cx="12" cy="3.5" r="1"/></svg></div>';var m=window.__me||{};
+function av(who){if(who==='cpu'&&window.__bot)return avx(window.__cpuN,window.__cpuP||'','cpu');if(who==='cpu')return '<div class="mi-av cpu"><svg class="ico" viewBox="0 0 24 24" width="1.15em" height="1.15em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="8" width="15" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/><circle cx="12" cy="3.5" r="1"/></svg></div>';var m=window.__me||{};
   if(m.p)return '<div class="mi-av me" style="background-image:url('+m.p+')"></div>';return '<div class="mi-av me">'+esc((m.n||'You').trim().charAt(0).toUpperCase()||'Y')+'</div>'}
 function avx(n,p,k){if(p)return '<div class="mi-av '+k+'" style="background-image:url('+p+')"></div>';return '<div class="mi-av '+k+'">'+esc((n||'?').trim().charAt(0).toUpperCase()||'?')+'</div>'}
 function myName(){return (window.__me&&window.__me.n)||'You'}
@@ -4938,9 +4938,10 @@ window.tlTarget=function(c,t){c=c||window.TLCF;var mn=Math.max(0,+c.min||0),mx=M
  var iv=setInterval(function(){go();if(on)clearInterval(iv)},800);go()})();
 /* bot Tamers (same list on the leaderboard and in Casual play): car names, low levels and ranks that grow slowly */
 window.TLBOTS=(function(){var N=['Cars','Kaito','mira_77','Zedd','LunaTamer','pixelfox','Rafa_CV','Nico','Sami','jules','Akemi','Tiago','Leo.R','Marta','Yuki','Dani_23','Bruno','kiki','AnaSofia','JorgeM','Valen','Iker','luis_tcg','Noa','Hugo','Elara','RubyFang','tomas','DrakeR','Sora','nadia','Pedro','Ines','Mateo','Kenji','Lia','CaboTamer','gabi','Rui','Joana','AlexT','Momo','ZeroCool','Vic','Eli','Renata','Fabio','Oscar','Nina','Tobi'];
+ var P={Bruno:'bots/bruno.jpg',Kaito:'bots/kaito.jpg',Iker:'bots/iker.jpg',Dani_23:'bots/dani_23.jpg',DrakeR:'bots/draker.jpg',ZeroCool:'bots/zerocool.jpg',Sora:'bots/sora.jpg',CaboTamer:'bots/cabotamer.jpg'};
  var s=20261217;function r(){s=(s*16807)%2147483647;return (s-1)/2147483646}
  var T0=Date.UTC(2026,11,17);return N.map(function(n,i){var lv0=1+Math.floor(r()*4),w0=Math.floor(r()*6),rate=.15+r()*.5,lr=.05+r()*.2;
-  return {n:n,i:i,lv:function(t){var d=Math.max(0,((t||Date.now())-T0)/864e5);return Math.min(12,lv0+Math.floor(d*lr))},w:function(t){var d=Math.max(0,((t||Date.now())-T0)/864e5);return Math.min(22,w0+Math.floor(d*rate))}}})})();
+  return {n:n,i:i,p:P[n]||'',lv:function(t){var d=Math.max(0,((t||Date.now())-T0)/864e5);return Math.min(12,lv0+Math.floor(d*lr))},w:function(t){var d=Math.max(0,((t||Date.now())-T0)/864e5);return Math.min(22,w0+Math.floor(d*rate))}}})})();
 </script>
 <script id="botjs">
 /* Casual bots: when nobody is found in Casual play, a bot opponent joins (play.html?bot=SEED).
@@ -4950,7 +4951,7 @@ var seed=+m[1]||1;function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/21
 var BPOOL=(window.TLBOTS||[]).slice(),name='Kaito',myLv=1;try{var mlv=+localStorage.getItem('tl_mylv');if(mlv)myLv=mlv}catch(e){}
 function pickBot(lv){var nw=Date.now(),near=BPOOL.filter(function(b){return Math.abs(b.lv(nw)-lv)<=2});if(!near.length){var md=Math.min.apply(null,BPOOL.map(function(b){return Math.abs(b.lv(nw)-lv)}));near=BPOOL.filter(function(b){return Math.abs(b.lv(nw)-lv)===md})}return near.length?near[Math.floor(rnd()*near.length)].n:'Kaito'}
 name=pickBot(myLv);
-window.__bot={n:name};window.__cpuN=name;window.__cpuP='';
+window.__bot={n:name};window.__cpuN=name;window.__cpuP=(BPOOL.filter(function(b){return b.n===name})[0]||{}).p||'';
 var $=function(i){return document.getElementById(i)},E=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 /* picture: some bots use a creature picture, the rest a letter (like players without a photo) */
 var usePic=false,picTry=0;function pic(){if(!usePic||window.__cpuP||picTry>40)return;picTry++;try{var ks=Object.keys(window.IMG||{}).filter(function(k){return /C\//.test(k)});if(!ks.length)return;var u=IMG[ks[Math.floor(rnd()*ks.length)]],im=new Image();im.onload=function(){try{var c=document.createElement('canvas');c.width=c.height=160;var x=c.getContext('2d'),s=im.width*.62;x.drawImage(im,(im.width-s)/2,im.height*.12,s,s,0,0,160,160);window.__cpuP=c.toDataURL('image/jpeg',.85)}catch(e){usePic=false}};im.src=u}catch(e){}}

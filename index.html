@@ -1477,7 +1477,7 @@ function render(){var el=document.getElementById('lbl');if(!el)return;document.g
   if(!u||u.isAnonymous){el.innerHTML='<p class="s" style="text-align:center">Sign in with Google to see the leaderboard and climb the ranks.</p>';document.getElementById('lbme').innerHTML='';return}
   if(busy)return;busy=true;el.innerHTML='<p class="s" style="text-align:center">Loading…</p>';
   firebase.database().ref('lb').orderByChild(key).limitToLast(100).once('value').then(function(sn){busy=false;var L=[];sn.forEach(function(c){var v=c.val()||{};v.uid=c.key;L.push(v)});
-    try{var nw=Date.now();(window.TLBOTS||[]).forEach(function(b){L.push({n:b.n,p:'',lv:b.lv(nw),w:b.w(nw),uid:'bot_'+b.i})})}catch(e){}
+    try{var nw=Date.now();(window.TLBOTS||[]).forEach(function(b){L.push({n:b.n,p:b.p||'',lv:b.lv(nw),w:b.w(nw),uid:'bot_'+b.i})})}catch(e){}
     L.sort(function(a,b){return (b[key]||0)-(a[key]||0)||(b.w||0)-(a.w||0)});var mi=-1;L.forEach(function(v,i){if(v.uid===u.uid)mi=i});
     el.innerHTML=L.length?L.slice(0,100).map(function(v,i){return row(v,i,v.uid===u.uid)}).join(''):'<p class="s" style="text-align:center">No ranked Tamers yet. Win an online game to be the first!</p>';
     var me=document.getElementById('lbme');if(mi>=0)me.innerHTML='<p class="s" style="text-align:center;margin:0 0 6px">Your position</p>'+row(L[mi],mi,true);else me.innerHTML='<p class="s" style="text-align:center">You’re not on the board yet. Win an online game to get ranked!</p>'},
@@ -1847,9 +1847,10 @@ window.tlTarget=function(c,t){c=c||window.TLCF;var mn=Math.max(0,+c.min||0),mx=M
  var iv=setInterval(function(){go();if(on)clearInterval(iv)},800);go()})();
 /* bot Tamers (same list on the leaderboard and in Casual play): car names, low levels and ranks that grow slowly */
 window.TLBOTS=(function(){var N=['Cars','Kaito','mira_77','Zedd','LunaTamer','pixelfox','Rafa_CV','Nico','Sami','jules','Akemi','Tiago','Leo.R','Marta','Yuki','Dani_23','Bruno','kiki','AnaSofia','JorgeM','Valen','Iker','luis_tcg','Noa','Hugo','Elara','RubyFang','tomas','DrakeR','Sora','nadia','Pedro','Ines','Mateo','Kenji','Lia','CaboTamer','gabi','Rui','Joana','AlexT','Momo','ZeroCool','Vic','Eli','Renata','Fabio','Oscar','Nina','Tobi'];
+ var P={Bruno:'bots/bruno.jpg',Kaito:'bots/kaito.jpg',Iker:'bots/iker.jpg',Dani_23:'bots/dani_23.jpg',DrakeR:'bots/draker.jpg',ZeroCool:'bots/zerocool.jpg',Sora:'bots/sora.jpg',CaboTamer:'bots/cabotamer.jpg'};
  var s=20261217;function r(){s=(s*16807)%2147483647;return (s-1)/2147483646}
  var T0=Date.UTC(2026,11,17);return N.map(function(n,i){var lv0=1+Math.floor(r()*4),w0=Math.floor(r()*6),rate=.15+r()*.5,lr=.05+r()*.2;
-  return {n:n,i:i,lv:function(t){var d=Math.max(0,((t||Date.now())-T0)/864e5);return Math.min(12,lv0+Math.floor(d*lr))},w:function(t){var d=Math.max(0,((t||Date.now())-T0)/864e5);return Math.min(22,w0+Math.floor(d*rate))}}})})();
+  return {n:n,i:i,p:P[n]||'',lv:function(t){var d=Math.max(0,((t||Date.now())-T0)/864e5);return Math.min(12,lv0+Math.floor(d*lr))},w:function(t){var d=Math.max(0,((t||Date.now())-T0)/864e5);return Math.min(22,w0+Math.floor(d*rate))}}})})();
 </script>
 <style id="gstcss">
 .gstb{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#13246e;border:3px solid #ffd23f;border-radius:16px;padding:14px 16px;margin:0 0 16px}

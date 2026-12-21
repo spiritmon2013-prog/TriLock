@@ -497,9 +497,10 @@ window.tlTarget=function(c,t){c=c||window.TLCF;var mn=Math.max(0,+c.min||0),mx=M
  var iv=setInterval(function(){go();if(on)clearInterval(iv)},800);go()})();
 /* bot Tamers (same list on the leaderboard and in Casual play): car names, low levels and ranks that grow slowly */
 window.TLBOTS=(function(){var N=['Cars','Kaito','mira_77','Zedd','LunaTamer','pixelfox','Rafa_CV','Nico','Sami','jules','Akemi','Tiago','Leo.R','Marta','Yuki','Dani_23','Bruno','kiki','AnaSofia','JorgeM','Valen','Iker','luis_tcg','Noa','Hugo','Elara','RubyFang','tomas','DrakeR','Sora','nadia','Pedro','Ines','Mateo','Kenji','Lia','CaboTamer','gabi','Rui','Joana','AlexT','Momo','ZeroCool','Vic','Eli','Renata','Fabio','Oscar','Nina','Tobi'];
+ var P={Bruno:'bots/bruno.jpg',Kaito:'bots/kaito.jpg',Iker:'bots/iker.jpg',Dani_23:'bots/dani_23.jpg',DrakeR:'bots/draker.jpg',ZeroCool:'bots/zerocool.jpg',Sora:'bots/sora.jpg',CaboTamer:'bots/cabotamer.jpg'};
  var s=20261217;function r(){s=(s*16807)%2147483647;return (s-1)/2147483646}
  var T0=Date.UTC(2026,11,17);return N.map(function(n,i){var lv0=1+Math.floor(r()*4),w0=Math.floor(r()*6),rate=.15+r()*.5,lr=.05+r()*.2;
-  return {n:n,i:i,lv:function(t){var d=Math.max(0,((t||Date.now())-T0)/864e5);return Math.min(12,lv0+Math.floor(d*lr))},w:function(t){var d=Math.max(0,((t||Date.now())-T0)/864e5);return Math.min(22,w0+Math.floor(d*rate))}}})})();
+  return {n:n,i:i,p:P[n]||'',lv:function(t){var d=Math.max(0,((t||Date.now())-T0)/864e5);return Math.min(12,lv0+Math.floor(d*lr))},w:function(t){var d=Math.max(0,((t||Date.now())-T0)/864e5);return Math.min(22,w0+Math.floor(d*rate))}}})})();
 </script>
 <script id="botadmjs">
 (function(){var $=function(i){return document.getElementById(i)},filled=false,real=0;
